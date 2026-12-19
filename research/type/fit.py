@@ -21,6 +21,7 @@ from PIL import Image, ImageDraw, ImageFont
 HERE = Path(__file__).resolve().parent
 REF = HERE.parents[1] / "reference"
 SIZE = 400
+CANON = {"TNG", "DS9", "VOY"}
 
 
 def ink_box(mask):
@@ -99,7 +100,9 @@ def main():
         for w in f.get("weights", [None]):
             font = load_font(f, {"wght": w} if w else {})
             per = {s["id"]: score(font, s, canons[s["id"]]) for s in samples}
-            mean = {k: round(float(np.mean([p[k] for p in per.values()])), 3) for k in ("tracking", "iou", "weight")}
+            # The mean ranks faces for canon scope only; other eras stay in the per-sample scores.
+            scoped = [per[s["id"]] for s in samples if s["series"] in CANON]
+            mean = {k: round(float(np.mean([p[k] for p in scoped])), 3) for k in ("tracking", "iou", "weight")}
             rows.append({"font": f["name"] + (f" {w}" if w else ""), "mean": mean, "samples": per})
     rows.sort(key=lambda r: -r["mean"]["iou"])
     (HERE / "results.json").write_text(json.dumps(rows, indent=2) + "\n")

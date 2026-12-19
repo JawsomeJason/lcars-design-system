@@ -2,9 +2,9 @@
   {
     "font": "Oswald 700",
     "mean": {
-      "tracking": -0.193,
-      "iou": 0.491,
-      "weight": 1.527
+      "tracking": -0.225,
+      "iou": 0.505,
+      "weight": 1.402
     },
     "samples": {
       "tng-descent2-title": {
@@ -40,11 +40,51 @@
     }
   },
   {
+    "font": "Sofia Sans Extra Condensed 900",
+    "mean": {
+      "tracking": -0.185,
+      "iou": 0.5,
+      "weight": 1.467
+    },
+    "samples": {
+      "tng-descent2-title": {
+        "tracking": -0.194,
+        "iou": 0.475,
+        "weight": 1.47
+      },
+      "tng-descent2-heading": {
+        "tracking": -0.157,
+        "iou": 0.52,
+        "weight": 1.34
+      },
+      "voy-msd-label": {
+        "tracking": -0.156,
+        "iou": 0.542,
+        "weight": 1.37
+      },
+      "tng-conspiracy-title": {
+        "tracking": -0.232,
+        "iou": 0.462,
+        "weight": 1.69
+      },
+      "ld-ockmenic-title": {
+        "tracking": -0.152,
+        "iou": 0.48,
+        "weight": 1.53
+      },
+      "pic-s3-transport-denied": {
+        "tracking": -0.073,
+        "iou": 0.366,
+        "weight": 2.35
+      }
+    }
+  },
+  {
     "font": "Oswald 600",
     "mean": {
-      "tracking": -0.183,
-      "iou": 0.485,
-      "weight": 1.45
+      "tracking": -0.215,
+      "iou": 0.49,
+      "weight": 1.34
     },
     "samples": {
       "tng-descent2-title": {
@@ -82,9 +122,9 @@
   {
     "font": "Big Shoulders Display 900",
     "mean": {
-      "tracking": -0.136,
-      "iou": 0.482,
-      "weight": 1.487
+      "tracking": -0.168,
+      "iou": 0.477,
+      "weight": 1.383
     },
     "samples": {
       "tng-descent2-title": {
@@ -122,9 +162,9 @@
   {
     "font": "League Gothic",
     "mean": {
-      "tracking": -0.05,
-      "iou": 0.477,
-      "weight": 1.23
+      "tracking": -0.078,
+      "iou": 0.47,
+      "weight": 1.205
     },
     "samples": {
       "tng-descent2-title": {
@@ -160,91 +200,11 @@
     }
   },
   {
-    "font": "Sofia Sans Extra Condensed 900",
-    "mean": {
-      "tracking": -0.161,
-      "iou": 0.474,
-      "weight": 1.625
-    },
-    "samples": {
-      "tng-descent2-title": {
-        "tracking": -0.194,
-        "iou": 0.475,
-        "weight": 1.47
-      },
-      "tng-descent2-heading": {
-        "tracking": -0.157,
-        "iou": 0.52,
-        "weight": 1.34
-      },
-      "voy-msd-label": {
-        "tracking": -0.156,
-        "iou": 0.542,
-        "weight": 1.37
-      },
-      "tng-conspiracy-title": {
-        "tracking": -0.232,
-        "iou": 0.462,
-        "weight": 1.69
-      },
-      "ld-ockmenic-title": {
-        "tracking": -0.152,
-        "iou": 0.48,
-        "weight": 1.53
-      },
-      "pic-s3-transport-denied": {
-        "tracking": -0.073,
-        "iou": 0.366,
-        "weight": 2.35
-      }
-    }
-  },
-  {
-    "font": "Oswald 500",
-    "mean": {
-      "tracking": -0.17,
-      "iou": 0.471,
-      "weight": 1.347
-    },
-    "samples": {
-      "tng-descent2-title": {
-        "tracking": -0.219,
-        "iou": 0.44,
-        "weight": 1.26
-      },
-      "tng-descent2-heading": {
-        "tracking": -0.173,
-        "iou": 0.471,
-        "weight": 1.14
-      },
-      "voy-msd-label": {
-        "tracking": -0.15,
-        "iou": 0.531,
-        "weight": 1.21
-      },
-      "tng-conspiracy-title": {
-        "tracking": -0.265,
-        "iou": 0.418,
-        "weight": 1.41
-      },
-      "ld-ockmenic-title": {
-        "tracking": -0.154,
-        "iou": 0.456,
-        "weight": 1.26
-      },
-      "pic-s3-transport-denied": {
-        "tracking": -0.059,
-        "iou": 0.51,
-        "weight": 1.8
-      }
-    }
-  },
-  {
     "font": "Bebas Neue",
     "mean": {
-      "tracking": -0.095,
-      "iou": 0.464,
-      "weight": 1.307
+      "tracking": -0.122,
+      "iou": 0.467,
+      "weight": 1.245
     },
     "samples": {
       "tng-descent2-title": {
@@ -280,91 +240,11 @@
     }
   },
   {
-    "font": "Fjalla One",
-    "mean": {
-      "tracking": -0.129,
-      "iou": 0.462,
-      "weight": 1.245
-    },
-    "samples": {
-      "tng-descent2-title": {
-        "tracking": -0.182,
-        "iou": 0.439,
-        "weight": 1.23
-      },
-      "tng-descent2-heading": {
-        "tracking": -0.133,
-        "iou": 0.467,
-        "weight": 1.07
-      },
-      "voy-msd-label": {
-        "tracking": -0.116,
-        "iou": 0.494,
-        "weight": 1.12
-      },
-      "tng-conspiracy-title": {
-        "tracking": -0.223,
-        "iou": 0.412,
-        "weight": 1.39
-      },
-      "ld-ockmenic-title": {
-        "tracking": -0.104,
-        "iou": 0.49,
-        "weight": 1.12
-      },
-      "pic-s3-transport-denied": {
-        "tracking": -0.017,
-        "iou": 0.471,
-        "weight": 1.54
-      }
-    }
-  },
-  {
-    "font": "Big Shoulders Display 700",
-    "mean": {
-      "tracking": -0.073,
-      "iou": 0.451,
-      "weight": 1.198
-    },
-    "samples": {
-      "tng-descent2-title": {
-        "tracking": -0.123,
-        "iou": 0.438,
-        "weight": 1.21
-      },
-      "tng-descent2-heading": {
-        "tracking": -0.075,
-        "iou": 0.422,
-        "weight": 1.04
-      },
-      "voy-msd-label": {
-        "tracking": -0.057,
-        "iou": 0.488,
-        "weight": 1.09
-      },
-      "tng-conspiracy-title": {
-        "tracking": -0.166,
-        "iou": 0.412,
-        "weight": 1.33
-      },
-      "ld-ockmenic-title": {
-        "tracking": -0.055,
-        "iou": 0.613,
-        "weight": 1.06
-      },
-      "pic-s3-transport-denied": {
-        "tracking": 0.04,
-        "iou": 0.336,
-        "weight": 1.46
-      }
-    }
-  },
-  {
     "font": "Antonio 700",
     "mean": {
-      "tracking": -0.089,
-      "iou": 0.45,
-      "weight": 1.255
+      "tracking": -0.126,
+      "iou": 0.466,
+      "weight": 1.228
     },
     "samples": {
       "tng-descent2-title": {
@@ -400,51 +280,91 @@
     }
   },
   {
-    "font": "Saira Extra Condensed",
+    "font": "Oswald 500",
     "mean": {
-      "tracking": -0.101,
-      "iou": 0.445,
-      "weight": 1.252
+      "tracking": -0.202,
+      "iou": 0.465,
+      "weight": 1.255
     },
     "samples": {
       "tng-descent2-title": {
-        "tracking": -0.142,
-        "iou": 0.394,
-        "weight": 1.21
+        "tracking": -0.219,
+        "iou": 0.44,
+        "weight": 1.26
       },
       "tng-descent2-heading": {
-        "tracking": -0.094,
-        "iou": 0.425,
-        "weight": 1.06
-      },
-      "voy-msd-label": {
-        "tracking": -0.091,
-        "iou": 0.528,
-        "weight": 1.18
-      },
-      "tng-conspiracy-title": {
-        "tracking": -0.182,
-        "iou": 0.39,
-        "weight": 1.32
-      },
-      "ld-ockmenic-title": {
-        "tracking": -0.088,
-        "iou": 0.415,
+        "tracking": -0.173,
+        "iou": 0.471,
         "weight": 1.14
       },
+      "voy-msd-label": {
+        "tracking": -0.15,
+        "iou": 0.531,
+        "weight": 1.21
+      },
+      "tng-conspiracy-title": {
+        "tracking": -0.265,
+        "iou": 0.418,
+        "weight": 1.41
+      },
+      "ld-ockmenic-title": {
+        "tracking": -0.154,
+        "iou": 0.456,
+        "weight": 1.26
+      },
       "pic-s3-transport-denied": {
-        "tracking": -0.01,
-        "iou": 0.516,
-        "weight": 1.6
+        "tracking": -0.059,
+        "iou": 0.51,
+        "weight": 1.8
+      }
+    }
+  },
+  {
+    "font": "Fjalla One",
+    "mean": {
+      "tracking": -0.164,
+      "iou": 0.453,
+      "weight": 1.202
+    },
+    "samples": {
+      "tng-descent2-title": {
+        "tracking": -0.182,
+        "iou": 0.439,
+        "weight": 1.23
+      },
+      "tng-descent2-heading": {
+        "tracking": -0.133,
+        "iou": 0.467,
+        "weight": 1.07
+      },
+      "voy-msd-label": {
+        "tracking": -0.116,
+        "iou": 0.494,
+        "weight": 1.12
+      },
+      "tng-conspiracy-title": {
+        "tracking": -0.223,
+        "iou": 0.412,
+        "weight": 1.39
+      },
+      "ld-ockmenic-title": {
+        "tracking": -0.104,
+        "iou": 0.49,
+        "weight": 1.12
+      },
+      "pic-s3-transport-denied": {
+        "tracking": -0.017,
+        "iou": 0.471,
+        "weight": 1.54
       }
     }
   },
   {
     "font": "Barlow Condensed",
     "mean": {
-      "tracking": -0.159,
-      "iou": 0.444,
-      "weight": 1.325
+      "tracking": -0.183,
+      "iou": 0.447,
+      "weight": 1.235
     },
     "samples": {
       "tng-descent2-title": {
@@ -482,9 +402,9 @@
   {
     "font": "Sofia Sans Extra Condensed 700",
     "mean": {
-      "tracking": -0.12,
-      "iou": 0.438,
-      "weight": 1.322
+      "tracking": -0.145,
+      "iou": 0.446,
+      "weight": 1.24
     },
     "samples": {
       "tng-descent2-title": {
@@ -520,51 +440,51 @@
     }
   },
   {
-    "font": "Oswald 400",
+    "font": "Big Shoulders Display 700",
     "mean": {
-      "tracking": -0.145,
-      "iou": 0.428,
-      "weight": 1.112
+      "tracking": -0.105,
+      "iou": 0.44,
+      "weight": 1.167
     },
     "samples": {
       "tng-descent2-title": {
-        "tracking": -0.194,
-        "iou": 0.377,
-        "weight": 1.05
+        "tracking": -0.123,
+        "iou": 0.438,
+        "weight": 1.21
       },
       "tng-descent2-heading": {
-        "tracking": -0.15,
-        "iou": 0.392,
-        "weight": 0.94
+        "tracking": -0.075,
+        "iou": 0.422,
+        "weight": 1.04
       },
       "voy-msd-label": {
-        "tracking": -0.124,
-        "iou": 0.48,
-        "weight": 1.01
+        "tracking": -0.057,
+        "iou": 0.488,
+        "weight": 1.09
       },
       "tng-conspiracy-title": {
-        "tracking": -0.241,
-        "iou": 0.371,
-        "weight": 1.23
+        "tracking": -0.166,
+        "iou": 0.412,
+        "weight": 1.33
       },
       "ld-ockmenic-title": {
-        "tracking": -0.128,
-        "iou": 0.416,
-        "weight": 1.0
+        "tracking": -0.055,
+        "iou": 0.613,
+        "weight": 1.06
       },
       "pic-s3-transport-denied": {
-        "tracking": -0.032,
-        "iou": 0.531,
-        "weight": 1.44
+        "tracking": 0.04,
+        "iou": 0.336,
+        "weight": 1.46
       }
     }
   },
   {
     "font": "Antonio 600",
     "mean": {
-      "tracking": -0.078,
-      "iou": 0.426,
-      "weight": 1.12
+      "tracking": -0.115,
+      "iou": 0.435,
+      "weight": 1.108
     },
     "samples": {
       "tng-descent2-title": {
@@ -600,11 +520,51 @@
     }
   },
   {
+    "font": "Saira Extra Condensed",
+    "mean": {
+      "tracking": -0.127,
+      "iou": 0.434,
+      "weight": 1.193
+    },
+    "samples": {
+      "tng-descent2-title": {
+        "tracking": -0.142,
+        "iou": 0.394,
+        "weight": 1.21
+      },
+      "tng-descent2-heading": {
+        "tracking": -0.094,
+        "iou": 0.425,
+        "weight": 1.06
+      },
+      "voy-msd-label": {
+        "tracking": -0.091,
+        "iou": 0.528,
+        "weight": 1.18
+      },
+      "tng-conspiracy-title": {
+        "tracking": -0.182,
+        "iou": 0.39,
+        "weight": 1.32
+      },
+      "ld-ockmenic-title": {
+        "tracking": -0.088,
+        "iou": 0.415,
+        "weight": 1.14
+      },
+      "pic-s3-transport-denied": {
+        "tracking": -0.01,
+        "iou": 0.516,
+        "weight": 1.6
+      }
+    }
+  },
+  {
     "font": "Antonio 500",
     "mean": {
-      "tracking": -0.074,
-      "iou": 0.418,
-      "weight": 1.072
+      "tracking": -0.111,
+      "iou": 0.43,
+      "weight": 1.06
     },
     "samples": {
       "tng-descent2-title": {
@@ -642,9 +602,9 @@
   {
     "font": "Antonio 400",
     "mean": {
-      "tracking": -0.07,
-      "iou": 0.401,
-      "weight": 1.003
+      "tracking": -0.107,
+      "iou": 0.418,
+      "weight": 0.995
     },
     "samples": {
       "tng-descent2-title": {
@@ -680,11 +640,51 @@
     }
   },
   {
+    "font": "Oswald 400",
+    "mean": {
+      "tracking": -0.177,
+      "iou": 0.405,
+      "weight": 1.058
+    },
+    "samples": {
+      "tng-descent2-title": {
+        "tracking": -0.194,
+        "iou": 0.377,
+        "weight": 1.05
+      },
+      "tng-descent2-heading": {
+        "tracking": -0.15,
+        "iou": 0.392,
+        "weight": 0.94
+      },
+      "voy-msd-label": {
+        "tracking": -0.124,
+        "iou": 0.48,
+        "weight": 1.01
+      },
+      "tng-conspiracy-title": {
+        "tracking": -0.241,
+        "iou": 0.371,
+        "weight": 1.23
+      },
+      "ld-ockmenic-title": {
+        "tracking": -0.128,
+        "iou": 0.416,
+        "weight": 1.0
+      },
+      "pic-s3-transport-denied": {
+        "tracking": -0.032,
+        "iou": 0.531,
+        "weight": 1.44
+      }
+    }
+  },
+  {
     "font": "Sofia Sans Extra Condensed 500",
     "mean": {
-      "tracking": -0.095,
-      "iou": 0.383,
-      "weight": 1.063
+      "tracking": -0.12,
+      "iou": 0.392,
+      "weight": 1.025
     },
     "samples": {
       "tng-descent2-title": {
@@ -722,9 +722,9 @@
   {
     "font": "Big Shoulders Display 500",
     "mean": {
-      "tracking": -0.027,
-      "iou": 0.376,
-      "weight": 0.893
+      "tracking": -0.06,
+      "iou": 0.375,
+      "weight": 0.89
     },
     "samples": {
       "tng-descent2-title": {
@@ -762,9 +762,9 @@
   {
     "font": "Six Caps",
     "mean": {
-      "tracking": 0.119,
-      "iou": 0.263,
-      "weight": 0.62
+      "tracking": 0.085,
+      "iou": 0.274,
+      "weight": 0.623
     },
     "samples": {
       "tng-descent2-title": {

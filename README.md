@@ -16,16 +16,22 @@ into `docs/`, which GitHub Pages serves from `main`.
 | `tokens/themes/*.tokens.json` | Themes (eras): each role's color, light-mode measurements, sources |
 | `tokens/modes/*.tokens.json` | Modes: shared `light` and `print` values                 |
 | `spec/anatomy.md`        | Frame geometry: gap, arm, sidebar, elbow radii, cut, end cap    |
+| `spec/canon.md`          | What canon measures: elbows, gaps, color and type per series, with sources |
 | `spec/pill.md`           | The pill component: anatomy, states, roles                      |
 | `tokens/type.tokens.json`, `spec/type.md` | Typography: faces, weights, tracking, cap ratio, levels |
 | `spec/guidelines.md`     | What colors mean, escalation, shape rules                       |
 | `impl/shell/`            | Terminal implementation: generated theme files and the renderer |
 | `docs/`                  | The guide: `index.html` and `roles.css` generated, `lcars.css` hand-written |
 | `scripts/build.mjs`      | Generates every committed output from the tokens                |
+| `scripts/audit.mjs`      | Gap audit: unused, duplicate and hard-coded tokens, spec and canon drift |
+| `research/`              | Measurement scripts, experiments and round findings; frames stay in git-ignored `reference/` |
+| `examples/`              | Real screens rebuilt on the system                              |
 
 Tokens use the [Design Tokens Community Group format](https://www.designtokens.org/tr/drafts/format/)
 (`$value`, `$type`). Themes: `tng` (default), `pic`, `voy`, `fc`, `nem` and `ld`, measured or reconstructed
 in the thejase.com LCARS lab; each file cites its sources. Modes: `dark` (default), `light`, `print`.
+Canon scope is TNG, DS9 and VOY; `pic`, `fc`, `nem` and `ld` ship unchanged outside it, and
+[`spec/canon.md`](spec/canon.md) measures how far each sits from its own frames.
 
 ## Implementations
 
@@ -96,6 +102,16 @@ Edit `tokens/` or `scripts/build.mjs`, then:
 node scripts/build.mjs   # regenerate outputs
 sh test/run.sh           # tests (node and zsh needed)
 sh demo/pills.sh         # look at it
+npm run audit            # gap audit
+```
+
+To rerun the canon measurements, fetch the frames and fonts first (they stay out of git), then run
+the scripts under `research/` with Python 3, Pillow and NumPy:
+
+```sh
+node research/fetch.mjs
+python3 -I research/canon/measure.py && python3 -I research/canon/palette.py && python3 -I research/canon/drift.py
+python3 -I research/type/fit.py
 ```
 
 ## Credit
