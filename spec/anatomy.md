@@ -32,10 +32,10 @@ track. The elbow fills the sidebar and tab columns across the arm row and the ta
 elbow. The sidebar starts one gap below the elbow. The field starts below the elbow and right of
 the tab column.
 
-- **Elbow.** One element that paints only its own shape: the arm, the leg and the fillet's corner,
-  as three backgrounds under `r-outer`. Nothing covers the page, so the elbow works over any
+- **Elbow.** One element that paints only its own shape. The arm, the leg and the fillet's corner are
+  three backgrounds under `r-outer`. Nothing covers the page, so the elbow works over any
   ground. Never build it from two halves or mirror it with a transform. Both leave seams.
-- **Title.** The title cut hangs from the arm: its cap top sits on the arm's top edge, and its cap
+- **Title.** The title cut hangs from the arm. Its cap top sits on the arm's top edge, and its cap
   height is the larger of the arm and 32u. A thin TNG arm keeps a legible title this way.
 - **Top bar.** A row of segments a gap apart, starting with the title cut. One `stub` segment may
   break a long run. A run that stops ends in a separate end cap; an end that meets an elbow or a bar

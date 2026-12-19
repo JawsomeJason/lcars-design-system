@@ -9,7 +9,7 @@ the default geometry changes.
 
 - **Geometry per theme.** Each theme sets `arm`, `sidebar`, `r-out`, `r-in` and `gap` in units u,
   in its token file under `geometry`, in `dist/tokens.json` and as `--lcars-arm` and its siblings
-  in `css/roles.css`. TNG, the default, takes its measured thin arm: a sidebar of 10 arms and radii
+  in `css/roles.css`. TNG, the default, takes its measured thin arm, with a sidebar of 10 arms and radii
   of 5 and 4 arms. VOY and DS9 take theirs. `pic`, `fc`, `nem` and `ld` keep the reference layout.
 - **DS9 theme**, `ds9`: hues from three DVD episodes, lightness and chroma matched to TNG. Its
   confidence is lower than TNG's and VOY's, and the theme file says why.
@@ -26,7 +26,7 @@ the default geometry changes.
 - **Package.** `lcars-design-system/css` loads `css/roles.css` and `css/lcars.css` in the cascade
   layers `lcars.tokens` and `lcars.components`. `import` gives `dist/index.js`, typed by
   `dist/index.d.ts`, and `require` still gives `dist/tokens.json`, typed by `dist/tokens.d.cts`. `docs/roles.css` and
-  `docs/lcars.css` are gone: use `lcars-design-system/css`.
+  `docs/lcars.css` are gone. Use `lcars-design-system/css` instead.
 
 ## 0.7.0
 

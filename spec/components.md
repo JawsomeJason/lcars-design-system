@@ -47,7 +47,7 @@ Pairs flow into as many columns of at least 5.5rem as fit.
 
 ## List
 
-Rows of one line each: a label on the left and an optional trailing slot on the right, in `text`
+Each row is one line, with a label on the left and an optional trailing slot on the right, in `text`
 and the mono face, ruled with a 1px `unlit` line.
 
 ```html
