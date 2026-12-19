@@ -132,7 +132,6 @@ site_check() {
 }
 t "docs site covers every theme, mode and role" site_check
 
-# The audit reports, never fails; this checks that it still finds the tokens and the CSS it reads.
 audit_check() {
   node scripts/audit.mjs --json | node -e '
     const r = JSON.parse(require("fs").readFileSync(0, "utf8"));

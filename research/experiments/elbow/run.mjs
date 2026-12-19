@@ -1,6 +1,4 @@
 #!/usr/bin/env node
-// Screenshots every elbow construction in Chromium, Firefox and WebKit into reference/experiments/elbow/
-// (git-ignored), and records which CSS features each engine supports. analyze.py scores the shots.
 import { chromium, firefox, webkit } from 'playwright';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';

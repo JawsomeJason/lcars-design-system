@@ -1,7 +1,6 @@
 #!/usr/bin/env node
 // Downloads the reference frames (research/canon/frames.json) and candidate fonts (research/type/fonts.json)
 // into reference/, which git ignores. Frames are Paramount's and fonts are third-party: never commit them.
-// Skips files already present, so a rerun only fetches what is missing.
 import { mkdir, readFile, writeFile, access } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';

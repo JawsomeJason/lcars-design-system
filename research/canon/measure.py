@@ -32,7 +32,6 @@ def load(name):
 
 
 def flood(mask, seed):
-    """The connected region of mask that holds seed (4-connected)."""
     h, w = mask.shape
     out = np.zeros_like(mask)
     stack = [seed]
@@ -45,7 +44,6 @@ def flood(mask, seed):
 
 
 def fit_circle(points):
-    """Algebraic (Kasa) least-squares circle: returns cx, cy, r."""
     p = np.asarray(points, dtype=float)
     if len(p) < 4:
         return None
@@ -72,7 +70,6 @@ def region(spec):
 
 
 def edges(mask):
-    """Per row: first and last lit column. Per column: first and last lit row. -1 where unlit."""
     h, w = mask.shape
     lit_r, lit_c = mask.any(1), mask.any(0)
     left = np.where(lit_r, mask.argmax(1), -1)
@@ -83,14 +80,12 @@ def edges(mask):
 
 
 def curve_points(index, edge, straight, tol=1.5):
-    """Points of edge that leave the straight line fitted over the indices in straight."""
     ok = edge >= 0
     s = straight & ok
     if s.sum() < 3:
         return []
     k, m = np.polyfit(index[s], edge[s], 1)
     off = ok & (np.abs(edge - (k * index + m)) > tol)
-    # Keep only the run that starts nearest the corner (low indices): later strays are text or blur.
     hits = np.nonzero(off)[0]
     if not len(hits):
         return []
@@ -104,7 +99,6 @@ def curve_points(index, edge, straight, tol=1.5):
 
 
 def robust_circle(points):
-    """Kasa fit, then refit without points more than 1.5 px off the circle."""
     f = fit_circle(points)
     if not f:
         return None
@@ -120,13 +114,11 @@ def measure_elbow(spec):
     y0, x0, y1, x1 = ys.min(), xs.min(), ys.max(), xs.max()
     left, right, top, bottom = edges(mask)
     rows, cols = np.arange(mask.shape[0]), np.arange(mask.shape[1])
-    # Extents, not run lengths, so a label cut into a block does not shorten it.
     far_c = (cols > x1 - max(3, (x1 - x0) // 8)) & (cols <= x1) & (top >= 0)
     arm = float(np.median(bottom[far_c] - top[far_c] + 1))
     far_r = (rows > y1 - max(3, (y1 - y0) // 8)) & (rows <= y1) & (left >= 0)
     sidebar = float(np.median(right[far_r] - left[far_r] + 1))
 
-    # Each corner is where an edge leaves the straight line it follows far from the corner.
     leg_rows = rows > y1 - (y1 - y0) // 3
     arm_cols = cols > x1 - (x1 - x0) // 3
     outer = [(x, y) for y, x in curve_points(rows, left, leg_rows)]
@@ -189,7 +181,6 @@ def main():
     out = {"elbows": [], "bars": []}
     for spec in elbows:
         m = measure_elbow(spec)
-        # Values the overlay check rejected stay out of every ratio and summary.
         for key in spec["qa"]["reject"]:
             m[key] = None
         out["elbows"].append({**m, "series": spec["series"], "frame": spec["frame"], "qa": spec["qa"]})

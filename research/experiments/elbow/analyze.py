@@ -42,7 +42,6 @@ def main():
                 px = np.asarray(Image.open(path).convert("RGB")).astype(int)[:H, :W]
                 painted = np.abs(px - COLOR).sum(2) < 60
                 iou = (painted & ref).sum() / (painted | ref).sum()
-                # Stripes are blue-dominant; a painted patch (black or color) is not.
                 empty = ~ref
                 stripes = (px[..., 2] > px[..., 0] + 20)[empty]
                 rows.append({"engine": engine, "geometry": geo, "variant": v,

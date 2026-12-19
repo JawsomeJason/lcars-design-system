@@ -1,8 +1,4 @@
 #!/usr/bin/env node
-// Loads the docs guide at several viewport widths and reads back how the frame scales: the unit, the
-// arm, the sidebar, the elbow radii, the title's size, and whether anything overflows. Also shows
-// that the unit follows the viewport, not the container, by measuring a mini panel in two widths of
-// column on one page. Screenshots go to reference/experiments/scale/ (git-ignored).
 import { chromium } from 'playwright';
 import { mkdir } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
@@ -44,10 +40,10 @@ for (const width of [360, 768, 1280, 1920, 2560]) {
 }
 console.table(rows);
 
-// Same viewport, two column widths: does a panel's arm follow its container?
 const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
 await page.goto(pathToFileURL(join(root, 'docs/index.html')).href);
 const panels = await page.evaluate(() => {
+  const px = (el, p) => { const i = el.appendChild(document.createElement('i')); i.style.cssText = `position:absolute;width:var(${p})`; const w = i.getBoundingClientRect().width; i.remove(); return w; };
   const panel = document.querySelector('.panel');
   const result = {};
   for (const w of [280, 900]) {
@@ -57,7 +53,7 @@ const panels = await page.evaluate(() => {
     document.body.append(box);
     const p = box.firstElementChild;
     result[w] = { arm: Math.round(p.querySelector('.top').getBoundingClientRect().height),
-      sidebar: Math.round(parseFloat(getComputedStyle(p).getPropertyValue('--sidebar'))) };
+      sidebar: Math.round(px(p, '--sidebar')) };
   }
   return result;
 });

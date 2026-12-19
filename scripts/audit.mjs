@@ -1,8 +1,4 @@
 #!/usr/bin/env node
-// Gap audit: finds unused roles, roles that never differ, hard-coded values in the CSS, drift between
-// spec/anatomy.md and docs/lcars.css, drift between the spec and the canon measurements in
-// research/canon/measurements.json, and CSS components with no spec. Prints Markdown, or JSON with
-// --json. Reports only; it never fails the build.
 import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -15,28 +11,25 @@ const tokens = json('dist/tokens.json');
 const css = read('docs/lcars.css');
 const roleNames = Object.keys(Object.values(tokens.themes)[0].modes.dark);
 
-// Unused: a role no hand-written consumer reads. roles.css is generated for every role, so it does not count.
-const consumers = {
+const handWrittenConsumers = {
   'docs/lcars.css': css,
   'scripts/site.mjs': read('scripts/site.mjs'),
   'impl/shell/pill.sh': read('impl/shell/pill.sh'),
   'demo/pills.sh': read('demo/pills.sh'),
 };
 const usedBy = (role) =>
-  Object.entries(consumers)
+  Object.entries(handWrittenConsumers)
     .filter(([file, src]) =>
       file.endsWith('.sh') ? new RegExp(`lcars_pill(_\\w+)? ${role}\\b`).test(src) : src.includes(`--lcars-${role})`) || src.includes(`--lcars-${role},`))
     .map(([file]) => file);
 const unused = roleNames.filter((r) => usedBy(r).length === 0);
 
-// Duplicates: pairs of roles equal in every theme and mode. Either an alias that never diverges or two names for one thing.
 const resolved = Object.values(tokens.themes).flatMap((t) => Object.values(t.modes));
 const duplicates = [];
 for (let i = 0; i < roleNames.length; i++)
   for (let j = i + 1; j < roleNames.length; j++)
     if (resolved.every((m) => m[roleNames[i]] === m[roleNames[j]])) duplicates.push([roleNames[i], roleNames[j]]);
 
-// Hard-coded: color literals and px lengths in declarations, outside the :root unit and font stacks.
 const hardCoded = [];
 css.split('\n').forEach((line, i) => {
   const decl = line.replace(/\/\*.*?\*\//g, '');
@@ -47,7 +40,6 @@ css.split('\n').forEach((line, i) => {
     hardCoded.push({ line: i + 1, kind: 'length', value: m[0], text: line.trim().slice(0, 90) });
 });
 
-// Spec vs CSS: every length the anatomy table gives in u against the :root declaration of the same name.
 const anatomy = read('spec/anatomy.md');
 const cssName = { arm: 'bar', 'bar-section': 'bar-s' };
 const specLengths = [...anatomy.matchAll(/^\| `([a-z-]+)`\s*\|\s*([\d.]+)u\s*\|/gm)].map(([, name, u]) => {
@@ -56,7 +48,6 @@ const specLengths = [...anatomy.matchAll(/^\| `([a-z-]+)`\s*\|\s*([\d.]+)u\s*\|/
 });
 const specDrift = specLengths.filter((l) => l.css !== l.spec);
 
-// Spec vs canon: the reference layout's ratios against the measured ranges per series.
 const L = Object.fromEntries(specLengths.map((l) => [l.name, l.spec]));
 const spec = {
   'sidebar/arm': L.sidebar / L.arm,
@@ -79,7 +70,6 @@ const canonDrift = Object.entries(spec).map(([ratio, value]) => ({
   ),
 }));
 
-// Components: top-level classes in the CSS that draw something, against the specs that exist.
 const specs = readdirSync(join(root, 'spec')).map((f) => f.replace(/\.md$/, ''));
 const components = ['frame', 'panel', 'elbow', 'bar', 'seg', 'cut', 'block', 'sh', 'btn', 'pill', 'meter', 'note', 'chip', 'strip'];
 const covered = { frame: 'anatomy', panel: 'anatomy', elbow: 'anatomy', bar: 'anatomy', seg: 'anatomy', cut: 'anatomy', block: 'anatomy', sh: 'anatomy', pill: 'pill' };

@@ -33,7 +33,6 @@ def canon_mask(spec):
     img = Image.open(REF / "frames" / spec["frame"]).convert("L")
     x, y, w, h = spec["crop"]
     a = np.asarray(img.crop((x, y, x + w, y + h)), dtype=float)
-    # Otsu threshold: text is the bright class.
     hist = np.bincount(a.astype(int).ravel(), minlength=256)
     best, t_best = 0, 128
     for t in range(1, 255):
@@ -74,10 +73,9 @@ def score(font, sample, canon):
     text = sample["text"]
     plain = render(font, text)
     cap = plain.shape[0]
-    # Width canon would have at this cap height; solve for the tracking that reaches it.
-    target = canon.shape[1] * cap / canon.shape[0]
+    canon_width_at_cap = canon.shape[1] * cap / canon.shape[0]
     gaps = len(text) - 1
-    tracking_px = (target - plain.shape[1]) / gaps
+    tracking_px = (canon_width_at_cap - plain.shape[1]) / gaps
     fitted = render(font, text, tracking_px)
     resized = np.asarray(
         Image.fromarray(fitted.astype(np.uint8) * 255).resize(canon.shape[::-1], Image.BILINEAR)
@@ -96,11 +94,9 @@ def main():
     canons = {s["id"]: canon_mask(s) for s in samples}
     rows = []
     for f in fonts:
-        # A variable face runs at every weight it lists; a static face once.
         for w in f.get("weights", [None]):
             font = load_font(f, {"wght": w} if w else {})
             per = {s["id"]: score(font, s, canons[s["id"]]) for s in samples}
-            # The mean ranks faces for canon scope only; other eras stay in the per-sample scores.
             scoped = [per[s["id"]] for s in samples if s["series"] in CANON]
             mean = {k: round(float(np.mean([p[k] for p in scoped])), 3) for k in ("tracking", "iou", "weight")}
             rows.append({"font": f["name"] + (f" {w}" if w else ""), "mean": mean, "samples": per})

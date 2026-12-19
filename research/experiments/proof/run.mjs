@@ -1,7 +1,4 @@
 #!/usr/bin/env node
-// Checks the proof screen (examples/hud) and the docs guide: screenshots at three widths, an axe scan
-// per theme, horizontal overflow, and whether sidebar labels fit their blocks. Screenshots go to
-// reference/proof/ (git-ignored); the numbers print as JSON.
 import { chromium } from 'playwright';
 import { mkdir, readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
@@ -24,7 +21,6 @@ for (const [name, path] of Object.entries(pages)) {
     await page.screenshot({ path: join(out, `${name}-${width}.png`) });
     report[name][width] = await page.evaluate(() => ({
       overflow: document.documentElement.scrollWidth > innerWidth,
-      // A label wider than its block spills past the shape: the bar no longer holds its text.
       spilledLabels: [...document.querySelectorAll('.block')].filter((b) => b.scrollWidth > b.clientWidth + 1).length,
       hiddenLabels: [...document.querySelectorAll('.block > span')].filter((s) => getComputedStyle(s).display === 'none').length,
     }));
