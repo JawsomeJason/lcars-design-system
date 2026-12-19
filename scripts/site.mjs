@@ -5,7 +5,8 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 
 // Site copy per era, in air order. Colors and sources come from the theme files.
 const ERAS = {
-  tng: { show: 'The Next Generation', years: '1987–1994', stardate: ['Stardate', '41153.7'], blurb: 'Okuda’s original: almond, butterscotch, violet and bluey shapes on black. No production hex values survive, so this theme is the thelcars.com Classic reconstruction.' },
+  tng: { show: 'The Next Generation', years: '1987–1994', stardate: ['Stardate', '41153.7'], blurb: 'Okuda’s original: almond, butterscotch, violet and bluey shapes on black. No production hex values survive, so this theme is the thelcars.com Classic reconstruction, with the accent moved to the violet measured from the remastered frames.' },
+  ds9: { show: 'Deep Space Nine', years: '1993–1999', stardate: ['Stardate', '47457.1'], blurb: 'The station repaints the grammar in Cardassian-era browns: tan frames, slate blocks and a khaki accent. Its hues come from three DVD episodes, with lightness matched to TNG, so it carries less confidence than TNG and VOY.' },
   voy: { show: 'Voyager', years: '1995–2001', stardate: ['Stardate', '48315.6'], blurb: 'The same grammar, repainted in pastels: frost-blue frames, gold blocks and peach headings. Measured from screen captures, which run far softer than the fan palettes.' },
   fc: { show: 'First Contact', years: '1996', stardate: ['Stardate', '50893.5'], blurb: 'The Enterprise-E arrives with darker, film-graded panels: bronze frames, lavender blocks, pale cyan headings and a deep red alert. Measured from the 2023 Blu-ray.' },
   nem: { show: 'Nemesis', years: '2002', stardate: ['Stardate', '56844.9'], blurb: 'The Enterprise-E regraded toward blue: deep blue frames, cyan headings, a hard red alert. Measured from the 2023 Blu-ray with the blue grade cast removed.' },

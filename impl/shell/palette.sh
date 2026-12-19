@@ -4,8 +4,74 @@
 # of its colors and roles, lcars_colors and lcars_roles (the names), and lcars_rgb NAME, which sets
 # lcars_rgb_out to the R;G;B of a color or role name, or returns 1.
 lcars_dim_percent=40 lcars_dim_step=51 lcars_blink_seconds=1
-lcars_themes='tng fc ld nem pic voy' lcars_palettes=$lcars_themes
+lcars_themes='tng ds9 fc ld nem pic voy' lcars_palettes=$lcars_themes
 case ${LCARS_THEME:-${LCARS_PALETTE:-tng}} in
+  ds9)
+    lcars_theme=ds9 lcars_palette=ds9
+    lcars_colors='bg ink frame block accent stub text meter-on meter-off alert focus data data-hi display alert-text unlit label-ink emphasis-ink value muted ok warning added removed accent-2 accent-3 accent-4 accent-5'
+    lcars_roles='bg ink frame block accent stub text meter-on meter-off alert focus data data-hi display alert-text unlit label-ink emphasis-ink value muted ok warning added removed accent-2 accent-3 accent-4 accent-5'
+    lcars_bg='0;0;0'
+    lcars_ink='0;0;0'
+    lcars_frame='228;161;102'
+    lcars_block='171;173;214'
+    lcars_accent='209;230;128'
+    lcars_stub='215;158;104'
+    lcars_text='193;164;131'
+    lcars_meter_on='110;193;217'
+    lcars_meter_off='193;164;131'
+    lcars_alert='255;34;0'
+    lcars_focus='255;255;153'
+    lcars_data='155;240;255'
+    lcars_data_hi='255;255;255'
+    lcars_display='209;230;128'
+    lcars_alert_text='255;34;0'
+    lcars_unlit='51;51;51'
+    lcars_label_ink='0;0;0'
+    lcars_emphasis_ink='255;255;153'
+    lcars_value='155;240;255'
+    lcars_muted='193;164;131'
+    lcars_ok='209;230;128'
+    lcars_warning='215;158;104'
+    lcars_added='155;240;255'
+    lcars_removed='255;34;0'
+    lcars_accent_2='171;173;214'
+    lcars_accent_3='228;161;102'
+    lcars_accent_4='110;193;217'
+    lcars_accent_5='215;158;104'
+    lcars_rgb() {
+      case $1 in
+        bg) lcars_rgb_out='0;0;0' ;;
+        ink) lcars_rgb_out='0;0;0' ;;
+        frame) lcars_rgb_out='228;161;102' ;;
+        block) lcars_rgb_out='171;173;214' ;;
+        accent) lcars_rgb_out='209;230;128' ;;
+        stub) lcars_rgb_out='215;158;104' ;;
+        text) lcars_rgb_out='193;164;131' ;;
+        meter-on) lcars_rgb_out='110;193;217' ;;
+        meter-off) lcars_rgb_out='193;164;131' ;;
+        alert) lcars_rgb_out='255;34;0' ;;
+        focus) lcars_rgb_out='255;255;153' ;;
+        data) lcars_rgb_out='155;240;255' ;;
+        data-hi) lcars_rgb_out='255;255;255' ;;
+        display) lcars_rgb_out='209;230;128' ;;
+        alert-text) lcars_rgb_out='255;34;0' ;;
+        unlit) lcars_rgb_out='51;51;51' ;;
+        label-ink) lcars_rgb_out='0;0;0' ;;
+        emphasis-ink) lcars_rgb_out='255;255;153' ;;
+        value) lcars_rgb_out='155;240;255' ;;
+        muted) lcars_rgb_out='193;164;131' ;;
+        ok) lcars_rgb_out='209;230;128' ;;
+        warning) lcars_rgb_out='215;158;104' ;;
+        added) lcars_rgb_out='155;240;255' ;;
+        removed) lcars_rgb_out='255;34;0' ;;
+        accent-2) lcars_rgb_out='171;173;214' ;;
+        accent-3) lcars_rgb_out='228;161;102' ;;
+        accent-4) lcars_rgb_out='110;193;217' ;;
+        accent-5) lcars_rgb_out='215;158;104' ;;
+        *) return 1 ;;
+      esac
+    }
+    ;;
   fc)
     lcars_theme=fc lcars_palette=fc
     lcars_colors='bg ink frame block accent stub text meter-on meter-off alert focus data data-hi display alert-text unlit label-ink emphasis-ink value muted ok warning added removed accent-2 accent-3 accent-4 accent-5'

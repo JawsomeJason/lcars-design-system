@@ -95,6 +95,100 @@
   --lcars-accent-4: #000000; --lcars-accent-4-dim: #000000;
   --lcars-accent-5: #000000; --lcars-accent-5-dim: #000000;
 }
+[data-theme="ds9"] { --lcars-arm: 44; --lcars-sidebar: 110; --lcars-r-out: 30; --lcars-r-in: 15; --lcars-gap: 3; }
+[data-theme="ds9"][data-mode="dark"] {
+  color-scheme: dark;
+  --lcars-bg: #000000; --lcars-bg-dim: #000000;
+  --lcars-ink: #000000; --lcars-ink-dim: #000000;
+  --lcars-frame: #e4a166; --lcars-frame-dim: #663333;
+  --lcars-block: #abadd6; --lcars-block-dim: #333366;
+  --lcars-accent: #d1e680; --lcars-accent-dim: #666633;
+  --lcars-stub: #d79e68; --lcars-stub-dim: #663333;
+  --lcars-text: #c1a483; --lcars-text-dim: #663333;
+  --lcars-meter-on: #6ec1d9; --lcars-meter-on-dim: #336666;
+  --lcars-meter-off: #c1a483; --lcars-meter-off-dim: #663333;
+  --lcars-alert: #ff2200; --lcars-alert-dim: #660000;
+  --lcars-focus: #ffff99; --lcars-focus-dim: #666633;
+  --lcars-data: #9bf0ff; --lcars-data-dim: #336666;
+  --lcars-data-hi: #ffffff; --lcars-data-hi-dim: #666666;
+  --lcars-display: #d1e680; --lcars-display-dim: #666633;
+  --lcars-alert-text: #ff2200; --lcars-alert-text-dim: #660000;
+  --lcars-unlit: #333333; --lcars-unlit-dim: #000000;
+  --lcars-label-ink: #000000; --lcars-label-ink-dim: #000000;
+  --lcars-emphasis-ink: #ffff99; --lcars-emphasis-ink-dim: #666633;
+  --lcars-value: #9bf0ff; --lcars-value-dim: #336666;
+  --lcars-muted: #c1a483; --lcars-muted-dim: #663333;
+  --lcars-ok: #d1e680; --lcars-ok-dim: #666633;
+  --lcars-warning: #d79e68; --lcars-warning-dim: #663333;
+  --lcars-added: #9bf0ff; --lcars-added-dim: #336666;
+  --lcars-removed: #ff2200; --lcars-removed-dim: #660000;
+  --lcars-accent-2: #abadd6; --lcars-accent-2-dim: #333366;
+  --lcars-accent-3: #e4a166; --lcars-accent-3-dim: #663333;
+  --lcars-accent-4: #6ec1d9; --lcars-accent-4-dim: #336666;
+  --lcars-accent-5: #d79e68; --lcars-accent-5-dim: #663333;
+}
+[data-theme="ds9"][data-mode="light"] {
+  color-scheme: light;
+  --lcars-bg: #f2f0ea; --lcars-bg-dim: #666666;
+  --lcars-ink: #000000; --lcars-ink-dim: #000000;
+  --lcars-frame: #e4a166; --lcars-frame-dim: #663333;
+  --lcars-block: #abadd6; --lcars-block-dim: #333366;
+  --lcars-accent: #d1e680; --lcars-accent-dim: #666633;
+  --lcars-stub: #d79e68; --lcars-stub-dim: #663333;
+  --lcars-text: #1d1f1f; --lcars-text-dim: #000000;
+  --lcars-meter-on: #6ec1d9; --lcars-meter-on-dim: #336666;
+  --lcars-meter-off: #c1a483; --lcars-meter-off-dim: #663333;
+  --lcars-alert: #ff2200; --lcars-alert-dim: #660000;
+  --lcars-focus: #b45309; --lcars-focus-dim: #333300;
+  --lcars-data: #426a71; --lcars-data-dim: #333333;
+  --lcars-data-hi: #000000; --lcars-data-hi-dim: #000000;
+  --lcars-display: #654529; --lcars-display-dim: #333300;
+  --lcars-alert-text: #800b00; --lcars-alert-text-dim: #330000;
+  --lcars-unlit: #cccccc; --lcars-unlit-dim: #666666;
+  --lcars-label-ink: #000000; --lcars-label-ink-dim: #000000;
+  --lcars-emphasis-ink: #b45309; --lcars-emphasis-ink-dim: #333300;
+  --lcars-value: #426a71; --lcars-value-dim: #333333;
+  --lcars-muted: #c1a483; --lcars-muted-dim: #663333;
+  --lcars-ok: #d1e680; --lcars-ok-dim: #666633;
+  --lcars-warning: #d79e68; --lcars-warning-dim: #663333;
+  --lcars-added: #426a71; --lcars-added-dim: #333333;
+  --lcars-removed: #ff2200; --lcars-removed-dim: #660000;
+  --lcars-accent-2: #abadd6; --lcars-accent-2-dim: #333366;
+  --lcars-accent-3: #e4a166; --lcars-accent-3-dim: #663333;
+  --lcars-accent-4: #6ec1d9; --lcars-accent-4-dim: #336666;
+  --lcars-accent-5: #d79e68; --lcars-accent-5-dim: #663333;
+}
+[data-theme="ds9"][data-mode="print"] {
+  color-scheme: light;
+  --lcars-bg: #ffffff; --lcars-bg-dim: #666666;
+  --lcars-ink: #ffffff; --lcars-ink-dim: #666666;
+  --lcars-frame: #000000; --lcars-frame-dim: #000000;
+  --lcars-block: #000000; --lcars-block-dim: #000000;
+  --lcars-accent: #000000; --lcars-accent-dim: #000000;
+  --lcars-stub: #000000; --lcars-stub-dim: #000000;
+  --lcars-text: #000000; --lcars-text-dim: #000000;
+  --lcars-meter-on: #000000; --lcars-meter-on-dim: #000000;
+  --lcars-meter-off: #000000; --lcars-meter-off-dim: #000000;
+  --lcars-alert: #000000; --lcars-alert-dim: #000000;
+  --lcars-focus: #000000; --lcars-focus-dim: #000000;
+  --lcars-data: #000000; --lcars-data-dim: #000000;
+  --lcars-data-hi: #000000; --lcars-data-hi-dim: #000000;
+  --lcars-display: #000000; --lcars-display-dim: #000000;
+  --lcars-alert-text: #000000; --lcars-alert-text-dim: #000000;
+  --lcars-unlit: #cccccc; --lcars-unlit-dim: #666666;
+  --lcars-label-ink: #ffffff; --lcars-label-ink-dim: #666666;
+  --lcars-emphasis-ink: #000000; --lcars-emphasis-ink-dim: #000000;
+  --lcars-value: #000000; --lcars-value-dim: #000000;
+  --lcars-muted: #000000; --lcars-muted-dim: #000000;
+  --lcars-ok: #000000; --lcars-ok-dim: #000000;
+  --lcars-warning: #000000; --lcars-warning-dim: #000000;
+  --lcars-added: #000000; --lcars-added-dim: #000000;
+  --lcars-removed: #000000; --lcars-removed-dim: #000000;
+  --lcars-accent-2: #000000; --lcars-accent-2-dim: #000000;
+  --lcars-accent-3: #000000; --lcars-accent-3-dim: #000000;
+  --lcars-accent-4: #000000; --lcars-accent-4-dim: #000000;
+  --lcars-accent-5: #000000; --lcars-accent-5-dim: #000000;
+}
 [data-theme="fc"] { --lcars-arm: 36; --lcars-sidebar: 112.8; --lcars-r-out: 36; --lcars-r-in: 12; --lcars-gap: 3; }
 [data-theme="fc"][data-mode="dark"] {
   color-scheme: dark;

@@ -4,6 +4,38 @@
 typeset -g lcars_dim_percent=40 lcars_dim_step=51 lcars_blink_seconds=1
 typeset -gA LCARS
 case ${LCARS_THEME:-${LCARS_PALETTE:-tng}} in
+  ds9)
+    typeset -g lcars_theme=ds9 lcars_palette=ds9
+    LCARS=(
+      bg '#000000'
+      ink '#000000'
+      frame '#e4a166'
+      block '#abadd6'
+      accent '#d1e680'
+      stub '#d79e68'
+      text '#c1a483'
+      meter-on '#6ec1d9'
+      meter-off '#c1a483'
+      alert '#ff2200'
+      focus '#ffff99'
+      data '#9bf0ff'
+      data-hi '#ffffff'
+      display '#d1e680'
+      alert-text '#ff2200'
+      unlit '#333333'
+      label-ink '#000000'
+      emphasis-ink '#ffff99'
+      value '#9bf0ff'
+      muted '#c1a483'
+      ok '#d1e680'
+      warning '#d79e68'
+      added '#9bf0ff'
+      removed '#ff2200'
+      accent-2 '#abadd6'
+      accent-3 '#e4a166'
+      accent-4 '#6ec1d9'
+      accent-5 '#d79e68'
+    ) ;;
   fc)
     typeset -g lcars_theme=fc lcars_palette=fc
     LCARS=(

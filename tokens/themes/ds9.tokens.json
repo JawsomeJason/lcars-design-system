@@ -1,0 +1,175 @@
+{
+  "$description": "Deep Space Nine. Lower confidence than TNG and VOY: hues come from three episodes on DVD (The Maquis I, Paradise Lost, The Nagus), captured off set monitors, and lightness and chroma are matched to the TNG roles, because the captures read darker and greyer than the panels. Alert, focus and the inks are TNG stand-ins; no DS9 value was measured. Built by research/canon/ds9.mjs.",
+  "$extensions": {
+    "lcars.theme": {
+      "name": "DS9",
+      "era": "Deep Space Nine, station tans and slate",
+      "standIn": "alert, focus and inks are TNG values"
+    }
+  },
+  "role": {
+    "$type": "color",
+    "bg": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "hex": "#000000"
+      }
+    },
+    "ink": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "hex": "#000000"
+      }
+    },
+    "frame": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.8941,
+          0.6314,
+          0.4
+        ],
+        "hex": "#e4a166"
+      }
+    },
+    "block": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.6706,
+          0.6784,
+          0.8392
+        ],
+        "hex": "#abadd6"
+      }
+    },
+    "accent": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.8196,
+          0.902,
+          0.502
+        ],
+        "hex": "#d1e680"
+      }
+    },
+    "stub": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.8431,
+          0.6196,
+          0.4078
+        ],
+        "hex": "#d79e68"
+      }
+    },
+    "text": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.7569,
+          0.6431,
+          0.5137
+        ],
+        "hex": "#c1a483"
+      }
+    },
+    "meter-on": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.4314,
+          0.7569,
+          0.851
+        ],
+        "hex": "#6ec1d9"
+      }
+    },
+    "meter-off": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.7569,
+          0.6431,
+          0.5137
+        ],
+        "hex": "#c1a483"
+      }
+    },
+    "alert": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1.0,
+          0.1333,
+          0.0
+        ],
+        "hex": "#ff2200"
+      }
+    },
+    "focus": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1.0,
+          1.0,
+          0.6
+        ],
+        "hex": "#ffff99"
+      }
+    },
+    "data": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.6078,
+          0.9412,
+          1.0
+        ],
+        "hex": "#9bf0ff"
+      }
+    },
+    "data-hi": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "hex": "#ffffff"
+      }
+    }
+  },
+  "geometry": {
+    "$type": "number",
+    "$description": "Elbow and bar geometry in units u. Measured, spec/canon.md, from one partial elbow and two sidebars: sidebar 2.5 arms (canon 1.7 to 3.4), outer radius 0.7 arms (0.6). No inner radius was accepted, so it takes a third of the arm, as in the reference layout.",
+    "arm": {
+      "$value": 44
+    },
+    "sidebar": {
+      "$value": 110
+    },
+    "r-out": {
+      "$value": 30
+    },
+    "r-in": {
+      "$value": 15
+    },
+    "gap": {
+      "$value": 3
+    }
+  }
+}
