@@ -1,0 +1,6 @@
+[
+  {"id": "tng-descent2-sidebar", "series": "TNG", "frame": "Metaphasic_shield_LCARS_remastered.jpg", "from": [90, 25], "to": [90, 700]},
+  {"id": "tng-conspiracy-sidebar", "series": "TNG", "frame": "Starbase_Ops_Status_display.jpg", "from": [205, 130], "to": [215, 745]},
+  {"id": "voy-msd-bottom-bar", "series": "VOY", "frame": "Master_Replicas_USS_Voyager_light_up_master_system_display_replica.jpg", "from": [830, 545], "to": [1810, 545]},
+  {"id": "voy-msd-right-column", "series": "VOY", "frame": "Master_Replicas_USS_Voyager_light_up_master_system_display_replica.jpg", "from": [1700, 270], "to": [1700, 560]}
+]

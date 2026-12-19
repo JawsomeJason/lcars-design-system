@@ -1,0 +1,11 @@
+[
+  {"id": "tng-descent2", "series": "TNG", "frame": "Metaphasic_shield_LCARS_remastered.jpg", "crop": [20, 20, 1000, 320]},
+  {"id": "tng-conspiracy", "series": "TNG", "frame": "Starbase_Ops_Status_display.jpg", "crop": [140, 120, 860, 630]},
+  {"id": "tng-pacelli", "series": "TNG", "frame": "Alfonse_D_Pacelli_personnel_file_remastered.jpg"},
+  {"id": "ds9-paradise-lost", "series": "DS9", "frame": "Command_assignment_log.jpg"},
+  {"id": "ds9-maquis1", "series": "DS9", "frame": "Federation_merchant_vessel_display.jpg"},
+  {"id": "ds9-nagus", "series": "DS9", "frame": "Comparative_Xenobiology.jpg", "crop": [60, 40, 900, 800]},
+  {"id": "voy-msd", "series": "VOY", "frame": "Master_Replicas_USS_Voyager_light_up_master_system_display_replica.jpg", "crop": [140, 180, 1680, 380], "k": 8},
+  {"id": "voy-riddles", "series": "VOY", "frame": "Tuvok_s_personnel_file.jpg"},
+  {"id": "voy-equinox2", "series": "VOY", "frame": "Intrepid-class_shield_frenquency_remodulation.jpg"}
+]

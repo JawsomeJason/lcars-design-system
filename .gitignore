@@ -1,3 +1,5 @@
 node_modules/
 .DS_Store
 .omc/
+# Reference frames and font files are copyrighted or third-party: fetch them, never commit them.
+reference/

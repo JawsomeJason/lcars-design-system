@@ -1,0 +1,84 @@
+[
+  {
+    "name": "Antonio",
+    "file": "Antonio[wght].ttf",
+    "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/antonio/Antonio%5Bwght%5D.ttf",
+    "license": "OFL-1.1",
+    "weights": [
+      400,
+      500,
+      600,
+      700
+    ]
+  },
+  {
+    "name": "Oswald",
+    "file": "Oswald[wght].ttf",
+    "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/oswald/Oswald%5Bwght%5D.ttf",
+    "license": "OFL-1.1",
+    "weights": [
+      400,
+      500,
+      600,
+      700
+    ]
+  },
+  {
+    "name": "League Gothic",
+    "file": "LeagueGothic[wdth].ttf",
+    "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/leaguegothic/LeagueGothic%5Bwdth%5D.ttf",
+    "license": "OFL-1.1"
+  },
+  {
+    "name": "Fjalla One",
+    "file": "FjallaOne-Regular.ttf",
+    "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/fjallaone/FjallaOne-Regular.ttf",
+    "license": "OFL-1.1"
+  },
+  {
+    "name": "Bebas Neue",
+    "file": "BebasNeue-Regular.ttf",
+    "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/bebasneue/BebasNeue-Regular.ttf",
+    "license": "OFL-1.1"
+  },
+  {
+    "name": "Six Caps",
+    "file": "SixCaps.ttf",
+    "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/sixcaps/SixCaps.ttf",
+    "license": "OFL-1.1"
+  },
+  {
+    "name": "Sofia Sans Extra Condensed",
+    "file": "SofiaSansExtraCondensed[wght].ttf",
+    "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/sofiasansextracondensed/SofiaSansExtraCondensed%5Bwght%5D.ttf",
+    "license": "OFL-1.1",
+    "weights": [
+      500,
+      700,
+      900
+    ]
+  },
+  {
+    "name": "Barlow Condensed",
+    "file": "BarlowCondensed-SemiBold.ttf",
+    "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/barlowcondensed/BarlowCondensed-SemiBold.ttf",
+    "license": "OFL-1.1"
+  },
+  {
+    "name": "Saira Extra Condensed",
+    "file": "SairaExtraCondensed-SemiBold.ttf",
+    "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/sairaextracondensed/SairaExtraCondensed-SemiBold.ttf",
+    "license": "OFL-1.1"
+  },
+  {
+    "name": "Big Shoulders Display",
+    "file": "BigShouldersDisplay[wght].ttf",
+    "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/bigshouldersdisplay/BigShouldersDisplay%5Bwght%5D.ttf",
+    "license": "OFL-1.1",
+    "weights": [
+      500,
+      700,
+      900
+    ]
+  }
+]

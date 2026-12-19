@@ -1,0 +1,435 @@
+{
+  "elbows": [
+    {
+      "id": "tng-descent2-upper",
+      "arm": 15.0,
+      "sidebar": 121.0,
+      "r_out": 90.4,
+      "r_in": null,
+      "color": "#ae8b5e",
+      "series": "TNG",
+      "frame": "Metaphasic_shield_LCARS_remastered.jpg",
+      "qa": {
+        "reject": [
+          "r_in"
+        ],
+        "why": "shading leaves holes in the mask; inner fit lands on a label"
+      },
+      "ratios": {
+        "sidebar/arm": 8.07,
+        "r_out/arm": 6.03,
+        "r_in/arm": null,
+        "r_out/sidebar": 0.75,
+        "r_in/sidebar": null
+      }
+    },
+    {
+      "id": "tng-descent2-lower",
+      "arm": 14.0,
+      "sidebar": 117.0,
+      "r_out": 92.9,
+      "r_in": 49.1,
+      "color": "#a086b1",
+      "series": "TNG",
+      "frame": "Metaphasic_shield_LCARS_remastered.jpg",
+      "qa": {
+        "reject": [],
+        "why": "clean remastered frame; both fits sit on the edge"
+      },
+      "ratios": {
+        "sidebar/arm": 8.36,
+        "r_out/arm": 6.64,
+        "r_in/arm": 3.51,
+        "r_out/sidebar": 0.79,
+        "r_in/sidebar": 0.42
+      }
+    },
+    {
+      "id": "tng-conspiracy-upper",
+      "arm": 9.0,
+      "sidebar": 105.0,
+      "r_out": 41.4,
+      "r_in": 52.4,
+      "color": "#ab9fac",
+      "series": "TNG",
+      "frame": "Starbase_Ops_Status_display.jpg",
+      "qa": {
+        "reject": [],
+        "why": "slight keystone; fits sit on the edge"
+      },
+      "ratios": {
+        "sidebar/arm": 11.67,
+        "r_out/arm": 4.6,
+        "r_in/arm": 5.82,
+        "r_out/sidebar": 0.39,
+        "r_in/sidebar": 0.5
+      }
+    },
+    {
+      "id": "tng-conspiracy-lower",
+      "arm": 7.0,
+      "sidebar": 105.0,
+      "r_out": null,
+      "r_in": null,
+      "color": "#a99faa",
+      "series": "TNG",
+      "frame": "Starbase_Ops_Status_display.jpg",
+      "qa": {
+        "reject": [
+          "r_out",
+          "r_in"
+        ],
+        "why": "keystone and a label pull both fits off the corner"
+      },
+      "ratios": {
+        "sidebar/arm": 15.0,
+        "r_out/arm": null,
+        "r_in/arm": null,
+        "r_out/sidebar": null,
+        "r_in/sidebar": null
+      }
+    },
+    {
+      "id": "ds9-nagus-center",
+      "arm": null,
+      "sidebar": null,
+      "r_out": null,
+      "r_in": null,
+      "color": "#a8b279",
+      "series": "DS9",
+      "frame": "Comparative_Xenobiology.jpg",
+      "qa": {
+        "reject": [
+          "arm",
+          "sidebar",
+          "r_out",
+          "r_in"
+        ],
+        "why": "blur joins the elbow to the bar above"
+      },
+      "ratios": {
+        "sidebar/arm": null,
+        "r_out/arm": null,
+        "r_in/arm": null,
+        "r_out/sidebar": null,
+        "r_in/sidebar": null
+      }
+    },
+    {
+      "id": "ds9-nagus-left",
+      "arm": 20.0,
+      "sidebar": 34.0,
+      "r_out": 12.1,
+      "r_in": null,
+      "color": "#b2bd87",
+      "series": "DS9",
+      "frame": "Comparative_Xenobiology.jpg",
+      "qa": {
+        "reject": [
+          "r_in"
+        ],
+        "why": "blur; inner fit runs along the slanted leg"
+      },
+      "ratios": {
+        "sidebar/arm": 1.7,
+        "r_out/arm": 0.6,
+        "r_in/arm": null,
+        "r_out/sidebar": 0.36,
+        "r_in/sidebar": null
+      }
+    },
+    {
+      "id": "ds9-maquis1",
+      "arm": 16.0,
+      "sidebar": 55.0,
+      "r_out": null,
+      "r_in": null,
+      "color": "#6f6258",
+      "series": "DS9",
+      "frame": "Federation_merchant_vessel_display.jpg",
+      "qa": {
+        "reject": [
+          "r_out",
+          "r_in"
+        ],
+        "why": "camera shear; the leg is not vertical"
+      },
+      "ratios": {
+        "sidebar/arm": 3.44,
+        "r_out/arm": null,
+        "r_in/arm": null,
+        "r_out/sidebar": null,
+        "r_in/sidebar": null
+      }
+    },
+    {
+      "id": "voy-msd-tl",
+      "arm": 29.0,
+      "sidebar": 99.0,
+      "r_out": 40.6,
+      "r_in": 15.3,
+      "color": "#aed1e7",
+      "series": "VOY",
+      "frame": "Master_Replicas_USS_Voyager_light_up_master_system_display_replica.jpg",
+      "qa": {
+        "reject": [],
+        "why": "flat replica of the production art; both fits sit on the edge"
+      },
+      "ratios": {
+        "sidebar/arm": 3.41,
+        "r_out/arm": 1.4,
+        "r_in/arm": 0.53,
+        "r_out/sidebar": 0.41,
+        "r_in/sidebar": 0.15
+      }
+    },
+    {
+      "id": "voy-msd-tr",
+      "arm": 28.0,
+      "sidebar": 57.0,
+      "r_out": 37.3,
+      "r_in": 14.5,
+      "color": "#a6ccdf",
+      "series": "VOY",
+      "frame": "Master_Replicas_USS_Voyager_light_up_master_system_display_replica.jpg",
+      "qa": {
+        "reject": [],
+        "why": "flat replica; both fits sit on the edge"
+      },
+      "ratios": {
+        "sidebar/arm": 2.04,
+        "r_out/arm": 1.33,
+        "r_in/arm": 0.52,
+        "r_out/sidebar": 0.65,
+        "r_in/sidebar": 0.25
+      }
+    },
+    {
+      "id": "voy-msd-bl",
+      "arm": null,
+      "sidebar": 168.0,
+      "r_out": 28.6,
+      "r_in": null,
+      "color": "#9bbcce",
+      "series": "VOY",
+      "frame": "Master_Replicas_USS_Voyager_light_up_master_system_display_replica.jpg",
+      "qa": {
+        "reject": [
+          "arm",
+          "r_in"
+        ],
+        "why": "arm band reaches the block below"
+      },
+      "ratios": {
+        "sidebar/arm": null,
+        "r_out/arm": null,
+        "r_in/arm": null,
+        "r_out/sidebar": 0.17,
+        "r_in/sidebar": null
+      }
+    },
+    {
+      "id": "voy-msd-br",
+      "arm": null,
+      "sidebar": 57.0,
+      "r_out": 21.2,
+      "r_in": 9.5,
+      "color": "#95b9c8",
+      "series": "VOY",
+      "frame": "Master_Replicas_USS_Voyager_light_up_master_system_display_replica.jpg",
+      "qa": {
+        "reject": [
+          "arm"
+        ],
+        "why": "arm band clipped by the crop"
+      },
+      "ratios": {
+        "sidebar/arm": null,
+        "r_out/arm": null,
+        "r_in/arm": null,
+        "r_out/sidebar": 0.37,
+        "r_in/sidebar": 0.17
+      }
+    },
+    {
+      "id": "voy-msd-thin",
+      "arm": 6.0,
+      "sidebar": 19.0,
+      "r_out": 15.2,
+      "r_in": 15.3,
+      "color": "#e9a574",
+      "series": "VOY",
+      "frame": "Master_Replicas_USS_Voyager_light_up_master_system_display_replica.jpg",
+      "qa": {
+        "reject": [],
+        "why": "thin bar into a block; fits sit on the edge"
+      },
+      "ratios": {
+        "sidebar/arm": 3.17,
+        "r_out/arm": 2.53,
+        "r_in/arm": 2.55,
+        "r_out/sidebar": 0.8,
+        "r_in/sidebar": 0.81
+      }
+    }
+  ],
+  "bars": [
+    {
+      "id": "tng-descent2-sidebar",
+      "segments": [
+        65,
+        21,
+        112,
+        84,
+        117,
+        12,
+        19,
+        15,
+        14,
+        148
+      ],
+      "gaps": [
+        2,
+        1,
+        18,
+        3,
+        10,
+        3,
+        7,
+        3,
+        12
+      ],
+      "series": "TNG",
+      "frame": "Metaphasic_shield_LCARS_remastered.jpg"
+    },
+    {
+      "id": "tng-conspiracy-sidebar",
+      "segments": [
+        96,
+        8,
+        10,
+        85,
+        171,
+        44,
+        20,
+        148
+      ],
+      "gaps": [
+        3,
+        2,
+        1,
+        7,
+        2,
+        2,
+        7
+      ],
+      "series": "TNG",
+      "frame": "Starbase_Ops_Status_display.jpg"
+    },
+    {
+      "id": "voy-msd-bottom-bar",
+      "segments": [
+        175,
+        619,
+        160
+      ],
+      "gaps": [
+        5,
+        7
+      ],
+      "series": "VOY",
+      "frame": "Master_Replicas_USS_Voyager_light_up_master_system_display_replica.jpg"
+    },
+    {
+      "id": "voy-msd-right-column",
+      "segments": [
+        4,
+        6,
+        5,
+        6,
+        11
+      ],
+      "gaps": [
+        88,
+        45,
+        92,
+        23
+      ],
+      "series": "VOY",
+      "frame": "Master_Replicas_USS_Voyager_light_up_master_system_display_replica.jpg"
+    }
+  ],
+  "summary": {
+    "DS9": {
+      "sidebar/arm": [
+        1.7,
+        3.44,
+        2
+      ],
+      "r_out/arm": [
+        0.6,
+        0.6,
+        1
+      ],
+      "r_out/sidebar": [
+        0.36,
+        0.36,
+        1
+      ]
+    },
+    "TNG": {
+      "sidebar/arm": [
+        8.07,
+        15.0,
+        4
+      ],
+      "r_out/arm": [
+        4.6,
+        6.64,
+        3
+      ],
+      "r_in/arm": [
+        3.51,
+        5.82,
+        2
+      ],
+      "r_out/sidebar": [
+        0.39,
+        0.79,
+        3
+      ],
+      "r_in/sidebar": [
+        0.42,
+        0.5,
+        2
+      ]
+    },
+    "VOY": {
+      "sidebar/arm": [
+        2.04,
+        3.41,
+        3
+      ],
+      "r_out/arm": [
+        1.33,
+        2.53,
+        3
+      ],
+      "r_in/arm": [
+        0.52,
+        2.55,
+        3
+      ],
+      "r_out/sidebar": [
+        0.17,
+        0.8,
+        5
+      ],
+      "r_in/sidebar": [
+        0.15,
+        0.81,
+        4
+      ]
+    }
+  }
+}
