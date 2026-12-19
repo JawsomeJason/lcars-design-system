@@ -8,11 +8,12 @@ const read = (p) => readFileSync(join(root, p), 'utf8');
 const json = (p) => JSON.parse(read(p));
 
 const tokens = json('dist/tokens.json');
-const css = read('docs/lcars.css');
+const css = read('css/lcars.css');
 const roleNames = Object.keys(Object.values(tokens.themes)[0].modes.dark);
 
 const handWrittenConsumers = {
-  'docs/lcars.css': css,
+  'css/lcars.css': css,
+  'docs/site.css': read('docs/site.css'),
   'scripts/site.mjs': read('scripts/site.mjs'),
   'impl/shell/pill.sh': read('impl/shell/pill.sh'),
   'demo/pills.sh': read('demo/pills.sh'),
@@ -74,7 +75,7 @@ const canonDrift = Object.entries(spec).map(([ratio, value]) => ({
 }));
 
 const specs = readdirSync(join(root, 'spec')).map((f) => f.replace(/\.md$/, ''));
-const components = ['frame', 'panel', 'elbow', 'bar', 'seg', 'cut', 'block', 'sh', 'btn', 'pill', 'meter', 'note', 'chip', 'strip'];
+const components = ['frame', 'panel', 'elbow', 'bar', 'seg', 'cut', 'block', 'sh', 'btn', 'pill', 'meter', 'note', 'readout', 'list', 'input'];
 const covered = { frame: 'anatomy', panel: 'anatomy', elbow: 'anatomy', bar: 'anatomy', seg: 'anatomy', cut: 'anatomy', block: 'anatomy', sh: 'anatomy', pill: 'pill' };
 const componentGaps = components
   .filter((c) => new RegExp(`\\.${c}\\b`).test(css))
@@ -90,7 +91,7 @@ if (process.argv.includes('--json')) {
   out.push(``, `## Roles equal in every theme and mode (${duplicates.length})`, ``, duplicates.map(([a, b]) => `- \`${a}\` = \`${b}\``).join('\n') || 'None.');
   const colors = hardCoded.filter((h) => h.kind === 'color');
   const lengths = hardCoded.filter((h) => h.kind === 'length');
-  out.push(``, `## Hard-coded values in docs/lcars.css (${colors.length} colors, ${lengths.length} px lengths)`, ``);
+  out.push(``, `## Hard-coded values in css/lcars.css (${colors.length} colors, ${lengths.length} px lengths)`, ``);
   out.push(...hardCoded.map((h) => `- line ${h.line}, ${h.kind} \`${h.value}\`: \`${h.text}\``));
   out.push(``, `## Spec vs CSS (${specDrift.length} drifts)`, ``, specDrift.map((d) => `- \`${d.name}\`: spec ${d.spec}u, CSS ${d.css ?? 'missing'}`).join('\n') || 'None.');
   out.push(``, `## Spec vs canon`, ``, `| Ratio | Spec | ${Object.keys(canon).join(' | ')} |`, `| --- | --- | ${Object.keys(canon).map(() => '---').join(' | ')} |`);

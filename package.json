@@ -1,18 +1,37 @@
 {
   "name": "lcars-design-system",
-  "version": "0.7.0",
-  "description": "LCARS-inspired design system: design tokens, component specs and a docs site. dist/tokens.json is the resolved form for consumers.",
-  "main": "./dist/tokens.json",
+  "version": "0.8.0",
+  "description": "LCARS design system measured from TNG, DS9 and VOY screens: design tokens, a layered CSS component sheet, component specs and a docs site.",
+  "keywords": [
+    "lcars",
+    "star-trek",
+    "design-system",
+    "design-tokens",
+    "css"
+  ],
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "style": "./css/index.css",
+  "sideEffects": [
+    "*.css"
+  ],
   "exports": {
-    ".": "./dist/tokens.json",
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
     "./tokens.json": "./dist/tokens.json",
+    "./css": "./css/index.css",
+    "./css/*": "./css/*",
     "./tokens/*": "./tokens/*",
     "./spec/*": "./spec/*",
-    "./package.json": "./package.json",
-    "./docs/*": "./docs/*"
+    "./docs/*": "./docs/*",
+    "./package.json": "./package.json"
   },
   "files": [
     "dist",
+    "css",
     "tokens",
     "spec",
     "docs",

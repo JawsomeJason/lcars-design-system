@@ -1,0 +1,5 @@
+/* The whole package in two cascade layers: roles first, components over them. Your own unlayered
+   styles beat both. */
+@layer lcars.tokens, lcars.components;
+@import url("./roles.css") layer(lcars.tokens);
+@import url("./lcars.css") layer(lcars.components);

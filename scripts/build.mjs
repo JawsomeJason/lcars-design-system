@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Generates every committed output from tokens/: dist/tokens.json, impl/shell/palette.sh,
-// impl/shell/palette.zsh, docs/index.html and docs/roles.css. `node scripts/build.mjs --check` exits 1 when a committed output is stale.
+// impl/shell/palette.zsh, dist/index.js, dist/index.d.ts, css/roles.css, docs/index.html and docs/css/ (a
+// copy of css/ for GitHub Pages, which serves docs/ only). `node scripts/build.mjs --check` exits 1 when a committed output is stale.
 import { readFileSync, writeFileSync, readdirSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -222,11 +223,55 @@ function tokensJson() {
   return JSON.stringify(out, null, 2) + '\n';
 }
 
-const outputs = {
+const generated = {
   'dist/tokens.json': tokensJson(),
+  'dist/index.js': `// ${header('').trim()}\nexport default ${tokensJson().trimEnd()};\n`,
+  'dist/index.d.ts': tokensDts(),
   'impl/shell/palette.sh': paletteSh(),
   'impl/shell/palette.zsh': paletteZsh(),
   ...site({ themes, roles, type: resolvedType(), version: readJson('package.json').version, dimmed, blinkSeconds, dim, snap, header }),
+};
+function tokensDts() {
+  const union = (xs) => xs.map((x) => `'${x}'`).join(' | ');
+  return `// ${header('').trim()}
+export type ThemeId = ${union(themes.map((t) => t.id))};
+export type Mode = ${union(MODES)};
+export type Role = ${union(roleNames)};
+export type Geometry = Record<${union(GEOMETRY)}, number>;
+export interface Theme {
+  name: string;
+  era?: string;
+  source?: string;
+  standIn?: string;
+  /** Elbow and bar geometry in units u. */
+  geometry: Geometry;
+  /** Every role as a 6-digit hex color, per mode. */
+  modes: Record<Mode, Record<Role, string>>;
+}
+export interface Tokens {
+  $description: string;
+  default: { theme: ThemeId; mode: Mode };
+  state: { dim: number; dimSnap: number; blinkPeriodMs: number };
+  type: {
+    font: Record<string, string>;
+    weight: Record<string, number>;
+    tracking: Record<string, string>;
+    capRatio: number;
+    bodyLeading: number;
+    level: Record<string, Record<string, string | number>>;
+  };
+  themes: Record<ThemeId, Theme>;
+}
+declare const tokens: Tokens;
+export default tokens;
+`;
+}
+
+const outputs = {
+  ...generated,
+  'docs/css/roles.css': generated['css/roles.css'],
+  'docs/css/lcars.css': readFileSync(join(root, 'css/lcars.css'), 'utf8'),
+  'docs/css/index.css': readFileSync(join(root, 'css/index.css'), 'utf8'),
 };
 
 const check = process.argv.includes('--check');

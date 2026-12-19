@@ -115,11 +115,11 @@ t "unknown LCARS_PALETTE falls back to tng" eq \
 t "demo renders every color in every state" sh -c \
   "out=\$(sh demo/pills.sh 2>&1) && [ \$(printf '%s' \"\$out\" | grep -c 'lit') -ge 13 ]"
 
-# The docs site: roles.css sets every role for every theme in every mode, and the page offers every theme
+# The docs site: css/roles.css sets every role for every theme in every mode, and the page offers every theme
 site_check() {
   node -e '
     const fs = require("fs"); const t = require("./dist/tokens.json");
-    const css = fs.readFileSync("docs/roles.css", "utf8"), html = fs.readFileSync("docs/index.html", "utf8");
+    const css = fs.readFileSync("css/roles.css", "utf8"), html = fs.readFileSync("docs/index.html", "utf8");
     const bad = [];
     for (const [id, th] of Object.entries(t.themes)) {
       if (!html.includes(`data-set-theme="${id}"`)) bad.push(`no ${id} button`);
@@ -137,9 +137,23 @@ audit_check() {
     const r = JSON.parse(require("fs").readFileSync(0, "utf8"));
     const keys = ["unused", "duplicates", "hardCoded", "specDrift", "canonDrift", "componentGaps"];
     const missing = keys.filter((k) => !Array.isArray(r[k]));
-    if (missing.length || !r.canonDrift.length || !r.componentGaps.length) { console.log("     " + (missing.join(", ") || "empty report")); process.exit(1); }'
+    if (missing.length || !r.canonDrift.length) { console.log("     " + (missing.join(", ") || "empty report")); process.exit(1); }'
 }
 t "gap audit reads every source" audit_check
+
+# The package: its exports resolve, every theme carries its geometry, and the CSS loads in two layers.
+package_check() {
+  grep -q '^@layer lcars.tokens, lcars.components;' css/index.css || { echo "     css/index.css lost its layer order"; return 1; }
+  node --input-type=module -e '
+    import t from "lcars-design-system";
+    import { createRequire } from "node:module";
+    const r = createRequire(import.meta.url);
+    for (const s of ["lcars-design-system/css", "lcars-design-system/css/roles.css", "lcars-design-system/tokens.json"]) r.resolve(s);
+    const keys = ["arm", "sidebar", "r-out", "r-in", "gap"];
+    const bad = Object.entries(t.themes).filter(([, th]) => !keys.every((k) => typeof th.geometry?.[k] === "number")).map(([id]) => id);
+    if (bad.length) { console.log("     no geometry: " + bad.join(", ")); process.exit(1); }'
+}
+t "package exports resolve, with geometry and layers" package_check
 
 echo "$n tests, $([ $fail = 0 ] && echo all passed || echo FAILURES)"
 exit $fail

@@ -10,8 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;700&family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="roles.css">
-<link rel="stylesheet" href="lcars.css">
+<link rel="stylesheet" href="css/index.css">
+<link rel="stylesheet" href="site.css">
 <style>
   .dia { width: 100%; height: auto; max-width: 52rem; overflow: visible; }
   .dia .f-frame { fill: var(--lcars-frame); } .dia .f-block { fill: var(--lcars-block); } .dia .f-accent { fill: var(--lcars-accent); }
@@ -30,7 +30,7 @@
 <body>
 <div class="frame">
   <div class="elbow"></div>
-  <header class="top bar"><h1 class="cut">LCARS Design System</h1><span class="seg"></span><span class="seg stub"></span><span class="seg"></span><span class="seg cap"><span>V0.7.0</span></span></header>
+  <header class="top bar"><h1 class="cut">LCARS Design System</h1><span class="seg"></span><span class="seg stub"></span><span class="seg"></span><span class="seg cap"><span>V0.8.0</span></span></header>
   <div class="side"><div class="side-inner">
     <span class="block accent"><span>DS-09</span></span>
     <nav aria-label="Sections"><a class="block" href="#primer"><span>01 Primer</span></a><a class="block" href="#anatomy"><span>02 Anatomy</span></a><a class="block" href="#eras"><span>03 Eras</span></a><a class="block" href="#color"><span>04 Color</span></a><a class="block" href="#modes"><span>05 Modes</span></a><a class="block" href="#type"><span>06 Type</span></a><a class="block" href="#pill"><span>07 Pill</span></a><a class="block" href="#use"><span>08 Use it</span></a><a class="block" href="#sources"><span>09 Sources</span></a></nav>
@@ -394,7 +394,7 @@
   <h3><span>From JavaScript</span></h3>
   <p>Pin a release straight from GitHub; the package is not on npm.</p>
   <pre><code>"devDependencies": {
-  "lcars-design-system": "github:JawsomeJason/lcars-design-system#semver:^0.7.0"
+  "lcars-design-system": "github:JawsomeJason/lcars-design-system#semver:^0.8.0"
 }</code></pre>
   <pre><code>const tokens = require('lcars-design-system'); // dist/tokens.json
 const { theme, mode } = tokens.default;        // 'tng', 'dark'
@@ -412,7 +412,7 @@ tokens.type.capRatio;                           // 0.859375</code></pre>
   }</code></pre>
   <p>The DTCG source is exported too (<code>lcars-design-system/tokens/*</code>), but read the resolved file: it has no aliases to follow.</p>
   <h3><span>From CSS</span></h3>
-  <p>This page runs on two stylesheets you can copy: <a href="roles.css"><code>roles.css</code></a>, generated, sets <code>--lcars-&lt;role&gt;</code> for any element with <code>data-theme</code> and <code>data-mode</code>; <a href="lcars.css"><code>lcars.css</code></a> draws frames, elbows, cut headings, blocks and pills from them. Both ship in the package under <code>docs/</code>.</p>
+  <p>This page runs on the package's stylesheet, <a href="css/index.css"><code>lcars-design-system/css</code></a>. It loads <a href="css/roles.css"><code>roles.css</code></a>, generated, which sets <code>--lcars-&lt;role&gt;</code> and the theme's geometry for any element with <code>data-theme</code> and <code>data-mode</code>, in the cascade layer <code>lcars.tokens</code>. It then loads <a href="css/lcars.css"><code>lcars.css</code></a>, which draws frames, elbows, cut headings, blocks, readouts, lists, fields and pills from them, in the layer <code>lcars.components</code>. Your own unlayered rules beat both.</p>
   <pre><code>&lt;html data-theme="voy" data-mode="dark"&gt;
   &lt;div class="frame"&gt;&lt;div class="elbow"&gt;&lt;/div&gt;…&lt;/div&gt;</code></pre>
   <h3><span>From a shell</span></h3>

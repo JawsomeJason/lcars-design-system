@@ -1,5 +1,5 @@
-// The docs site: docs/index.html and docs/roles.css, generated from the resolved themes by build.mjs.
-// docs/lcars.css is hand-written; it draws the grammar and reads the role variables written here.
+// The docs site, docs/index.html, and the package's css/roles.css, generated from the resolved themes by
+// build.mjs. css/lcars.css is hand-written; it draws the grammar and reads the role variables written here.
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
@@ -332,7 +332,7 @@ tokens.type.capRatio;                           // ${type.capRatio}</code></pre>
   <pre><code>tokens.themes.tng.modes.dark = ${esc(jsonSample)}</code></pre>
   <p>The DTCG source is exported too (<code>lcars-design-system/tokens/*</code>), but read the resolved file: it has no aliases to follow.</p>
   ${h3('From CSS')}
-  <p>This page runs on two stylesheets you can copy: <a href="roles.css"><code>roles.css</code></a>, generated, sets <code>--lcars-&lt;role&gt;</code> for any element with <code>data-theme</code> and <code>data-mode</code>; <a href="lcars.css"><code>lcars.css</code></a> draws frames, elbows, cut headings, blocks and pills from them. Both ship in the package under <code>docs/</code>.</p>
+  <p>This page runs on the package's stylesheet, <a href="css/index.css"><code>lcars-design-system/css</code></a>. It loads <a href="css/roles.css"><code>roles.css</code></a>, generated, which sets <code>--lcars-&lt;role&gt;</code> and the theme's geometry for any element with <code>data-theme</code> and <code>data-mode</code>, in the cascade layer <code>lcars.tokens</code>. It then loads <a href="css/lcars.css"><code>lcars.css</code></a>, which draws frames, elbows, cut headings, blocks, readouts, lists, fields and pills from them, in the layer <code>lcars.components</code>. Your own unlayered rules beat both.</p>
   <pre><code>&lt;html data-theme="voy" data-mode="dark"&gt;
   &lt;div class="frame"&gt;&lt;div class="elbow"&gt;&lt;/div&gt;…&lt;/div&gt;</code></pre>
   ${h3('From a shell')}
@@ -369,8 +369,8 @@ lcars_pill accent PATH "$PWD" &amp;&amp; printf '%s\\n' "$lcars_pill_out"</code>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;700&family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="roles.css">
-<link rel="stylesheet" href="lcars.css">
+<link rel="stylesheet" href="css/index.css">
+<link rel="stylesheet" href="site.css">
 <style>
   .dia { width: 100%; height: auto; max-width: 52rem; overflow: visible; }
   .dia .f-frame { fill: var(--lcars-frame); } .dia .f-block { fill: var(--lcars-block); } .dia .f-accent { fill: var(--lcars-accent); }
@@ -441,5 +441,5 @@ lcars_pill accent PATH "$PWD" &amp;&amp; printf '%s\\n' "$lcars_pill_out"</code>
 </html>
 `;
 
-  return { 'docs/index.html': indexHtml, 'docs/roles.css': rolesCss() };
+  return { 'docs/index.html': indexHtml, 'css/roles.css': rolesCss() };
 }
