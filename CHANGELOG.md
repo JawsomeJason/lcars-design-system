@@ -11,6 +11,9 @@ the default geometry changes.
   Paramount. `package.json` sets `"license": "MIT"`.
 - **`frame-ink` role.** End cap labels use `frame-ink`, which aliases `ink`. `nem` and `pic` set it
   to white, which lifts their caps from 4.38:1 and 3.97:1 to 4.79:1 and 4.64:1.
+- **`alert-ink` role.** Labels on an `alert` block use `alert-ink`, which aliases `label-ink`.
+  `fc`, `nem` and `voy` set it to white. Every theme and mode reaches 4.5:1 on its alert red, which
+  stays. `emphasis-ink` no longer applies to alert blocks.
 - **Off pills.** The docs mark off pills `aria-disabled="true"`.
 - **Geometry per theme.** Each theme sets `arm`, `sidebar`, `r-out`, `r-in` and `gap` in units u,
   in its token file under `geometry`, in `dist/tokens.json` and as `--lcars-arm` and its siblings

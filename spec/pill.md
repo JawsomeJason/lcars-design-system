@@ -45,5 +45,5 @@ change color part-way, as when a count of additions in `added` sits next to remo
 | Part        | Role                                              |
 | ----------- | ------------------------------------------------- |
 | Block, caps | Any color role; `unlit` when off                  |
-| Label       | `label-ink`; `emphasis-ink` on an `alert` block   |
+| Label       | `label-ink`, or `alert-ink` on an `alert` block   |
 | Value       | `value` by default; `ok`, `warning` or `alert` when the value itself carries the meaning; `muted` when off |

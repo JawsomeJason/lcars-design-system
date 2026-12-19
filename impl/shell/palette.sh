@@ -8,8 +8,8 @@ lcars_themes='tng ds9 fc ld nem pic voy' lcars_palettes=$lcars_themes
 case ${LCARS_THEME:-${LCARS_PALETTE:-tng}} in
   ds9)
     lcars_theme=ds9 lcars_palette=ds9
-    lcars_colors='bg ink frame frame-ink block accent stub text meter-on meter-off alert focus data data-hi display alert-text unlit label-ink emphasis-ink value muted ok warning added removed accent-2 accent-3 accent-4 accent-5'
-    lcars_roles='bg ink frame frame-ink block accent stub text meter-on meter-off alert focus data data-hi display alert-text unlit label-ink emphasis-ink value muted ok warning added removed accent-2 accent-3 accent-4 accent-5'
+    lcars_colors='bg ink frame frame-ink block accent stub text meter-on meter-off alert focus data data-hi display alert-text unlit label-ink emphasis-ink alert-ink value muted ok warning added removed accent-2 accent-3 accent-4 accent-5'
+    lcars_roles='bg ink frame frame-ink block accent stub text meter-on meter-off alert focus data data-hi display alert-text unlit label-ink emphasis-ink alert-ink value muted ok warning added removed accent-2 accent-3 accent-4 accent-5'
     lcars_bg='0;0;0'
     lcars_ink='0;0;0'
     lcars_frame='228;161;102'
@@ -29,6 +29,7 @@ case ${LCARS_THEME:-${LCARS_PALETTE:-tng}} in
     lcars_unlit='51;51;51'
     lcars_label_ink='0;0;0'
     lcars_emphasis_ink='255;255;153'
+    lcars_alert_ink='0;0;0'
     lcars_value='155;240;255'
     lcars_muted='193;164;131'
     lcars_ok='209;230;128'
@@ -60,6 +61,7 @@ case ${LCARS_THEME:-${LCARS_PALETTE:-tng}} in
         unlit) lcars_rgb_out='51;51;51' ;;
         label-ink) lcars_rgb_out='0;0;0' ;;
         emphasis-ink) lcars_rgb_out='255;255;153' ;;
+        alert-ink) lcars_rgb_out='0;0;0' ;;
         value) lcars_rgb_out='155;240;255' ;;
         muted) lcars_rgb_out='193;164;131' ;;
         ok) lcars_rgb_out='209;230;128' ;;
@@ -76,8 +78,8 @@ case ${LCARS_THEME:-${LCARS_PALETTE:-tng}} in
     ;;
   fc)
     lcars_theme=fc lcars_palette=fc
-    lcars_colors='bg ink frame frame-ink block accent stub text meter-on meter-off alert focus data data-hi display alert-text unlit label-ink emphasis-ink value muted ok warning added removed accent-2 accent-3 accent-4 accent-5'
-    lcars_roles='bg ink frame frame-ink block accent stub text meter-on meter-off alert focus data data-hi display alert-text unlit label-ink emphasis-ink value muted ok warning added removed accent-2 accent-3 accent-4 accent-5'
+    lcars_colors='bg ink frame frame-ink block accent stub text meter-on meter-off alert focus data data-hi display alert-text unlit label-ink emphasis-ink alert-ink value muted ok warning added removed accent-2 accent-3 accent-4 accent-5'
+    lcars_roles='bg ink frame frame-ink block accent stub text meter-on meter-off alert focus data data-hi display alert-text unlit label-ink emphasis-ink alert-ink value muted ok warning added removed accent-2 accent-3 accent-4 accent-5'
     lcars_bg='0;0;0'
     lcars_ink='0;0;0'
     lcars_frame='170;119;68'
@@ -97,6 +99,7 @@ case ${LCARS_THEME:-${LCARS_PALETTE:-tng}} in
     lcars_unlit='51;51;51'
     lcars_label_ink='0;0;0'
     lcars_emphasis_ink='153;119;51'
+    lcars_alert_ink='255;255;255'
     lcars_value='68;255;238'
     lcars_muted='119;119;153'
     lcars_ok='153;204;221'
@@ -128,6 +131,7 @@ case ${LCARS_THEME:-${LCARS_PALETTE:-tng}} in
         unlit) lcars_rgb_out='51;51;51' ;;
         label-ink) lcars_rgb_out='0;0;0' ;;
         emphasis-ink) lcars_rgb_out='153;119;51' ;;
+        alert-ink) lcars_rgb_out='255;255;255' ;;
         value) lcars_rgb_out='68;255;238' ;;
         muted) lcars_rgb_out='119;119;153' ;;
         ok) lcars_rgb_out='153;204;221' ;;
@@ -144,8 +148,8 @@ case ${LCARS_THEME:-${LCARS_PALETTE:-tng}} in
     ;;
   ld)
     lcars_theme=ld lcars_palette=ld
-    lcars_colors='bg ink frame frame-ink block accent stub text meter-on meter-off alert focus data data-hi display alert-text unlit label-ink emphasis-ink value muted ok warning added removed accent-2 accent-3 accent-4 accent-5'
-    lcars_roles='bg ink frame frame-ink block accent stub text meter-on meter-off alert focus data data-hi display alert-text unlit label-ink emphasis-ink value muted ok warning added removed accent-2 accent-3 accent-4 accent-5'
+    lcars_colors='bg ink frame frame-ink block accent stub text meter-on meter-off alert focus data data-hi display alert-text unlit label-ink emphasis-ink alert-ink value muted ok warning added removed accent-2 accent-3 accent-4 accent-5'
+    lcars_roles='bg ink frame frame-ink block accent stub text meter-on meter-off alert focus data data-hi display alert-text unlit label-ink emphasis-ink alert-ink value muted ok warning added removed accent-2 accent-3 accent-4 accent-5'
     lcars_bg='0;0;0'
     lcars_ink='0;0;0'
     lcars_frame='255;153;17'
@@ -165,6 +169,7 @@ case ${LCARS_THEME:-${LCARS_PALETTE:-tng}} in
     lcars_unlit='51;51;51'
     lcars_label_ink='0;0;0'
     lcars_emphasis_ink='255;238;204'
+    lcars_alert_ink='0;0;0'
     lcars_value='255;170;68'
     lcars_muted='204;85;0'
     lcars_ok='255;238;204'
@@ -196,6 +201,7 @@ case ${LCARS_THEME:-${LCARS_PALETTE:-tng}} in
         unlit) lcars_rgb_out='51;51;51' ;;
         label-ink) lcars_rgb_out='0;0;0' ;;
         emphasis-ink) lcars_rgb_out='255;238;204' ;;
+        alert-ink) lcars_rgb_out='0;0;0' ;;
         value) lcars_rgb_out='255;170;68' ;;
         muted) lcars_rgb_out='204;85;0' ;;
         ok) lcars_rgb_out='255;238;204' ;;
@@ -212,8 +218,8 @@ case ${LCARS_THEME:-${LCARS_PALETTE:-tng}} in
     ;;
   nem)
     lcars_theme=nem lcars_palette=nem
-    lcars_colors='bg ink frame frame-ink block accent stub text meter-on meter-off alert focus data data-hi display alert-text unlit label-ink emphasis-ink value muted ok warning added removed accent-2 accent-3 accent-4 accent-5'
-    lcars_roles='bg ink frame frame-ink block accent stub text meter-on meter-off alert focus data data-hi display alert-text unlit label-ink emphasis-ink value muted ok warning added removed accent-2 accent-3 accent-4 accent-5'
+    lcars_colors='bg ink frame frame-ink block accent stub text meter-on meter-off alert focus data data-hi display alert-text unlit label-ink emphasis-ink alert-ink value muted ok warning added removed accent-2 accent-3 accent-4 accent-5'
+    lcars_roles='bg ink frame frame-ink block accent stub text meter-on meter-off alert focus data data-hi display alert-text unlit label-ink emphasis-ink alert-ink value muted ok warning added removed accent-2 accent-3 accent-4 accent-5'
     lcars_bg='0;0;0'
     lcars_ink='0;0;0'
     lcars_frame='17;119;187'
@@ -233,6 +239,7 @@ case ${LCARS_THEME:-${LCARS_PALETTE:-tng}} in
     lcars_unlit='51;51;51'
     lcars_label_ink='0;0;0'
     lcars_emphasis_ink='204;102;0'
+    lcars_alert_ink='255;255;255'
     lcars_value='68;204;238'
     lcars_muted='119;153;170'
     lcars_ok='68;204;238'
@@ -264,6 +271,7 @@ case ${LCARS_THEME:-${LCARS_PALETTE:-tng}} in
         unlit) lcars_rgb_out='51;51;51' ;;
         label-ink) lcars_rgb_out='0;0;0' ;;
         emphasis-ink) lcars_rgb_out='204;102;0' ;;
+        alert-ink) lcars_rgb_out='255;255;255' ;;
         value) lcars_rgb_out='68;204;238' ;;
         muted) lcars_rgb_out='119;153;170' ;;
         ok) lcars_rgb_out='68;204;238' ;;
@@ -280,8 +288,8 @@ case ${LCARS_THEME:-${LCARS_PALETTE:-tng}} in
     ;;
   pic)
     lcars_theme=pic lcars_palette=pic
-    lcars_colors='bg ink frame frame-ink block accent stub text meter-on meter-off alert focus data data-hi display alert-text unlit label-ink emphasis-ink value muted ok warning added removed accent-2 accent-3 accent-4 accent-5'
-    lcars_roles='bg ink frame frame-ink block accent stub text meter-on meter-off alert focus data data-hi display alert-text unlit label-ink emphasis-ink value muted ok warning added removed accent-2 accent-3 accent-4 accent-5'
+    lcars_colors='bg ink frame frame-ink block accent stub text meter-on meter-off alert focus data data-hi display alert-text unlit label-ink emphasis-ink alert-ink value muted ok warning added removed accent-2 accent-3 accent-4 accent-5'
+    lcars_roles='bg ink frame frame-ink block accent stub text meter-on meter-off alert focus data data-hi display alert-text unlit label-ink emphasis-ink alert-ink value muted ok warning added removed accent-2 accent-3 accent-4 accent-5'
     lcars_bg='17;20;25'
     lcars_ink='17;20;25'
     lcars_frame='109;116;140'
@@ -301,6 +309,7 @@ case ${LCARS_THEME:-${LCARS_PALETTE:-tng}} in
     lcars_unlit='51;51;51'
     lcars_label_ink='17;20;25'
     lcars_emphasis_ink='65;196;247'
+    lcars_alert_ink='17;20;25'
     lcars_value='255;151;123'
     lcars_muted='109;116;140'
     lcars_ok='55;166;209'
@@ -332,6 +341,7 @@ case ${LCARS_THEME:-${LCARS_PALETTE:-tng}} in
         unlit) lcars_rgb_out='51;51;51' ;;
         label-ink) lcars_rgb_out='17;20;25' ;;
         emphasis-ink) lcars_rgb_out='65;196;247' ;;
+        alert-ink) lcars_rgb_out='17;20;25' ;;
         value) lcars_rgb_out='255;151;123' ;;
         muted) lcars_rgb_out='109;116;140' ;;
         ok) lcars_rgb_out='55;166;209' ;;
@@ -348,8 +358,8 @@ case ${LCARS_THEME:-${LCARS_PALETTE:-tng}} in
     ;;
   voy)
     lcars_theme=voy lcars_palette=voy
-    lcars_colors='bg ink frame frame-ink block accent stub text meter-on meter-off alert focus data data-hi display alert-text unlit label-ink emphasis-ink value muted ok warning added removed accent-2 accent-3 accent-4 accent-5'
-    lcars_roles='bg ink frame frame-ink block accent stub text meter-on meter-off alert focus data data-hi display alert-text unlit label-ink emphasis-ink value muted ok warning added removed accent-2 accent-3 accent-4 accent-5'
+    lcars_colors='bg ink frame frame-ink block accent stub text meter-on meter-off alert focus data data-hi display alert-text unlit label-ink emphasis-ink alert-ink value muted ok warning added removed accent-2 accent-3 accent-4 accent-5'
+    lcars_roles='bg ink frame frame-ink block accent stub text meter-on meter-off alert focus data data-hi display alert-text unlit label-ink emphasis-ink alert-ink value muted ok warning added removed accent-2 accent-3 accent-4 accent-5'
     lcars_bg='0;0;0'
     lcars_ink='0;0;0'
     lcars_frame='187;204;221'
@@ -369,6 +379,7 @@ case ${LCARS_THEME:-${LCARS_PALETTE:-tng}} in
     lcars_unlit='51;51;51'
     lcars_label_ink='0;0;0'
     lcars_emphasis_ink='204;221;170'
+    lcars_alert_ink='255;255;255'
     lcars_value='204;204;153'
     lcars_muted='153;153;204'
     lcars_ok='136;187;221'
@@ -400,6 +411,7 @@ case ${LCARS_THEME:-${LCARS_PALETTE:-tng}} in
         unlit) lcars_rgb_out='51;51;51' ;;
         label-ink) lcars_rgb_out='0;0;0' ;;
         emphasis-ink) lcars_rgb_out='204;221;170' ;;
+        alert-ink) lcars_rgb_out='255;255;255' ;;
         value) lcars_rgb_out='204;204;153' ;;
         muted) lcars_rgb_out='153;153;204' ;;
         ok) lcars_rgb_out='136;187;221' ;;
@@ -416,8 +428,8 @@ case ${LCARS_THEME:-${LCARS_PALETTE:-tng}} in
     ;;
   *)
     lcars_theme=tng lcars_palette=tng
-    lcars_colors='bg ink frame frame-ink block accent stub text meter-on meter-off alert focus data data-hi display alert-text unlit label-ink emphasis-ink value muted ok warning added removed accent-2 accent-3 accent-4 accent-5'
-    lcars_roles='bg ink frame frame-ink block accent stub text meter-on meter-off alert focus data data-hi display alert-text unlit label-ink emphasis-ink value muted ok warning added removed accent-2 accent-3 accent-4 accent-5'
+    lcars_colors='bg ink frame frame-ink block accent stub text meter-on meter-off alert focus data data-hi display alert-text unlit label-ink emphasis-ink alert-ink value muted ok warning added removed accent-2 accent-3 accent-4 accent-5'
+    lcars_roles='bg ink frame frame-ink block accent stub text meter-on meter-off alert focus data data-hi display alert-text unlit label-ink emphasis-ink alert-ink value muted ok warning added removed accent-2 accent-3 accent-4 accent-5'
     lcars_bg='0;0;0'
     lcars_ink='0;0;0'
     lcars_frame='234;156;114'
@@ -437,6 +449,7 @@ case ${LCARS_THEME:-${LCARS_PALETTE:-tng}} in
     lcars_unlit='51;51;51'
     lcars_label_ink='0;0;0'
     lcars_emphasis_ink='255;255;153'
+    lcars_alert_ink='0;0;0'
     lcars_value='235;148;58'
     lcars_muted='210;155;127'
     lcars_ok='149;113;198'
@@ -468,6 +481,7 @@ case ${LCARS_THEME:-${LCARS_PALETTE:-tng}} in
         unlit) lcars_rgb_out='51;51;51' ;;
         label-ink) lcars_rgb_out='0;0;0' ;;
         emphasis-ink) lcars_rgb_out='255;255;153' ;;
+        alert-ink) lcars_rgb_out='0;0;0' ;;
         value) lcars_rgb_out='235;148;58' ;;
         muted) lcars_rgb_out='210;155;127' ;;
         ok) lcars_rgb_out='149;113;198' ;;

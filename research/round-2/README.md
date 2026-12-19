@@ -43,7 +43,7 @@ and `results.json` holds this round's.
 | HUD labels hidden at 390 px      | 9                          | 0                              |
 | Docs labels hidden at 390 px     | 11                         | 0                              |
 | HUD axe, TNG, DS9 and VOY        | 1 moderate `region` each   | None                           |
-| Docs axe `color-contrast`, TNG   | 10 nodes                   | 3 nodes                        |
+| Docs axe `color-contrast`, TNG   | 10 nodes                   | None                           |
 | Docs axe `color-contrast`, VOY   | 11 nodes, incl. `#873421` text | None                       |
 | Docs axe `region`                | 2 nodes                    | None                           |
 
@@ -52,8 +52,9 @@ The TNG ratios are 10 sidebar per arm (canon 8.1 to 15), 5 outer radius per arm 
 radius is 0.6 arms, as measured. Its other measurement, 0.36 sidebars, disagrees with that, so the
 rendered 0.24 sidebars falls below it.
 
-The 3 remaining TNG nodes predate this round. They are the pill's emphasis ink `#ffff99` on the TNG
-alert red, at 3.65:1. Off pills are marked `aria-disabled`, so axe no longer counts their 1.66:1
+Labels on an alert block take the new `alert-ink` role. It is `label-ink` by default, black at
+5.48:1 on the TNG red, and white in `fc`, `nem` and `voy`, whose reds are dark. The canon red fills
+stay. The old emphasis ink `#ffff99` gave 3.65:1. Off pills are marked `aria-disabled`, so axe no longer counts their 1.66:1
 label. The `nem` and `pic` end caps take the new `frame-ink` role, white, at 4.79:1 and 4.64:1.
 
 ## Decisions

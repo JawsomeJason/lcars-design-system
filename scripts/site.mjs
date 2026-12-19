@@ -261,8 +261,8 @@ ${RATIOS.map(([key, label, f]) => `      <tr><th scope="row">${label}</th>${CANO
   <div class="scroll"><table><tbody>
     <tr><th scope="row">1 · Normal</th><td>${pill('Shields', '100%', { c: 'accent', v: 'ok' })}</td><td>Lit, value in <code>value</code> or <code>ok</code>.</td></tr>
     <tr><th scope="row">2 · Approaching</th><td>${pill('Shields', '38%', { c: 'accent', v: 'warning' })}</td><td>The value turns <code>warning</code>, or the block does.</td></tr>
-    <tr><th scope="row">3 · Critical</th><td>${pill('Shields', '9%', { c: 'alert', v: 'alert-text', ink: 'emphasis-ink' })}</td><td>The value or the block turns <code>alert</code>.</td></tr>
-    <tr><th scope="row">4 · Act now</th><td>${pill('Shields', 'down', { c: 'alert', v: 'alert-text', ink: 'emphasis-ink', state: 'blink' })}</td><td>The pill blinks. Keep blinking pills rare; two at once compete.</td></tr>
+    <tr><th scope="row">3 · Critical</th><td>${pill('Shields', '9%', { c: 'alert', v: 'alert-text', ink: 'alert-ink' })}</td><td>The value or the block turns <code>alert</code>.</td></tr>
+    <tr><th scope="row">4 · Act now</th><td>${pill('Shields', 'down', { c: 'alert', v: 'alert-text', ink: 'alert-ink', state: 'blink' })}</td><td>The pill blinks. Keep blinking pills rare; two at once compete.</td></tr>
   </tbody></table></div>
   <p>The reverse holds too: a reading with nothing to say goes off rather than disappearing, when its absence would itself confuse.</p>
 </section>`;
@@ -313,7 +313,7 @@ ${RATIOS.map(([key, label, f]) => `      <tr><th scope="row">${label}</th>${CANO
   <p class="muted">A system readout:</p>
   <div class="row">${pill('CTX', '42%', { c: 'accent-4', v: 'ok' })}${pill('5H', '8%')}${pill('7D', '91% ↻Tue', { v: 'alert-text', state: 'blink' })}${pill('Disk', '▓▓▓▓▓▓░░░░ 120G free', { c: 'ok' })}${pill('Model', 'Opus', { c: 'accent-3' })}${pill('BR', 'main', { c: 'accent-2' })}${pill('Diff', 'clean', { c: 'muted', state: 'off' })}</div>
   <p class="muted">A navigation row with an alert indicator:</p>
-  <div class="row">${pill('Path', '~/code/lcars')}${pill('BR', 'feature', { c: 'accent-2' })}${pill('PR', '#12 APPR', { c: 'accent-4', v: 'ok' })}${pill('Diff', `${span('added', '+12')} ${span('removed', '-3')}`, { c: 'muted' })}${pill('Err', '1', { c: 'alert', ink: 'emphasis-ink' })}</div>
+  <div class="row">${pill('Path', '~/code/lcars')}${pill('BR', 'feature', { c: 'accent-2' })}${pill('PR', '#12 APPR', { c: 'accent-4', v: 'ok' })}${pill('Diff', `${span('added', '+12')} ${span('removed', '-3')}`, { c: 'muted' })}${pill('Err', '1', { c: 'alert', ink: 'alert-ink' })}</div>
   <p>Terminals draw the caps with the Nerd Font half-circle glyphs U+E0B6 and U+E0B4; see <a href="${REPO}/blob/main/impl/shell/README.md"><code>impl/shell</code></a>.</p>
 </section>`;
 

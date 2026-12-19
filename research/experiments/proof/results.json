@@ -55,22 +55,8 @@
       "spilledLabels": 0,
       "hiddenLabels": 0
     },
-    "axe-tng": [
-      {
-        "id": "color-contrast",
-        "impact": "serious",
-        "nodes": 3,
-        "sample": "Element has insufficient color contrast of 3.65 (foreground color: #ffff99, background color: #ff2200, font size: 11.9pt (15.872px), font we"
-      }
-    ],
-    "axe-ds9": [
-      {
-        "id": "color-contrast",
-        "impact": "serious",
-        "nodes": 3,
-        "sample": "Element has insufficient color contrast of 3.65 (foreground color: #ffff99, background color: #ff2200, font size: 11.9pt (15.872px), font we"
-      }
-    ],
+    "axe-tng": [],
+    "axe-ds9": [],
     "axe-voy": []
   }
 }

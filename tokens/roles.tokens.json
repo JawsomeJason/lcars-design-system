@@ -83,8 +83,12 @@
       "$value": "{role.ink}"
     },
     "emphasis-ink": {
-      "$description": "Label text that must read louder than label-ink, such as on an alert block.",
+      "$description": "Label text that must read louder than label-ink.",
       "$value": "{role.focus}"
+    },
+    "alert-ink": {
+      "$description": "Label text on an alert block, at 4.5:1 or more on alert.",
+      "$value": "{role.label-ink}"
     },
     "value": {
       "$description": "Default color of a value.",

@@ -23,6 +23,7 @@
   --lcars-unlit: #333333; --lcars-unlit-dim: #000000;
   --lcars-label-ink: #000000; --lcars-label-ink-dim: #000000;
   --lcars-emphasis-ink: #ffff99; --lcars-emphasis-ink-dim: #666633;
+  --lcars-alert-ink: #000000; --lcars-alert-ink-dim: #000000;
   --lcars-value: #eb943a; --lcars-value-dim: #663300;
   --lcars-muted: #d29b7f; --lcars-muted-dim: #663333;
   --lcars-ok: #9571c6; --lcars-ok-dim: #333366;
@@ -55,6 +56,7 @@
   --lcars-unlit: #cccccc; --lcars-unlit-dim: #666666;
   --lcars-label-ink: #000000; --lcars-label-ink-dim: #000000;
   --lcars-emphasis-ink: #b45309; --lcars-emphasis-ink-dim: #333300;
+  --lcars-alert-ink: #000000; --lcars-alert-ink-dim: #000000;
   --lcars-value: #683f14; --lcars-value-dim: #330000;
   --lcars-muted: #d29b7f; --lcars-muted-dim: #663333;
   --lcars-ok: #9571c6; --lcars-ok-dim: #333366;
@@ -87,6 +89,7 @@
   --lcars-unlit: #cccccc; --lcars-unlit-dim: #666666;
   --lcars-label-ink: #ffffff; --lcars-label-ink-dim: #666666;
   --lcars-emphasis-ink: #000000; --lcars-emphasis-ink-dim: #000000;
+  --lcars-alert-ink: #ffffff; --lcars-alert-ink-dim: #666666;
   --lcars-value: #000000; --lcars-value-dim: #000000;
   --lcars-muted: #000000; --lcars-muted-dim: #000000;
   --lcars-ok: #000000; --lcars-ok-dim: #000000;
@@ -120,6 +123,7 @@
   --lcars-unlit: #333333; --lcars-unlit-dim: #000000;
   --lcars-label-ink: #000000; --lcars-label-ink-dim: #000000;
   --lcars-emphasis-ink: #ffff99; --lcars-emphasis-ink-dim: #666633;
+  --lcars-alert-ink: #000000; --lcars-alert-ink-dim: #000000;
   --lcars-value: #9bf0ff; --lcars-value-dim: #336666;
   --lcars-muted: #c1a483; --lcars-muted-dim: #663333;
   --lcars-ok: #d1e680; --lcars-ok-dim: #666633;
@@ -152,6 +156,7 @@
   --lcars-unlit: #cccccc; --lcars-unlit-dim: #666666;
   --lcars-label-ink: #000000; --lcars-label-ink-dim: #000000;
   --lcars-emphasis-ink: #b45309; --lcars-emphasis-ink-dim: #333300;
+  --lcars-alert-ink: #000000; --lcars-alert-ink-dim: #000000;
   --lcars-value: #426a71; --lcars-value-dim: #333333;
   --lcars-muted: #c1a483; --lcars-muted-dim: #663333;
   --lcars-ok: #d1e680; --lcars-ok-dim: #666633;
@@ -184,6 +189,7 @@
   --lcars-unlit: #cccccc; --lcars-unlit-dim: #666666;
   --lcars-label-ink: #ffffff; --lcars-label-ink-dim: #666666;
   --lcars-emphasis-ink: #000000; --lcars-emphasis-ink-dim: #000000;
+  --lcars-alert-ink: #ffffff; --lcars-alert-ink-dim: #666666;
   --lcars-value: #000000; --lcars-value-dim: #000000;
   --lcars-muted: #000000; --lcars-muted-dim: #000000;
   --lcars-ok: #000000; --lcars-ok-dim: #000000;
@@ -217,6 +223,7 @@
   --lcars-unlit: #333333; --lcars-unlit-dim: #000000;
   --lcars-label-ink: #000000; --lcars-label-ink-dim: #000000;
   --lcars-emphasis-ink: #997733; --lcars-emphasis-ink-dim: #333300;
+  --lcars-alert-ink: #ffffff; --lcars-alert-ink-dim: #666666;
   --lcars-value: #44ffee; --lcars-value-dim: #336666;
   --lcars-muted: #777799; --lcars-muted-dim: #333333;
   --lcars-ok: #99ccdd; --lcars-ok-dim: #336666;
@@ -249,6 +256,7 @@
   --lcars-unlit: #cccccc; --lcars-unlit-dim: #666666;
   --lcars-label-ink: #000000; --lcars-label-ink-dim: #000000;
   --lcars-emphasis-ink: #bb5500; --lcars-emphasis-ink-dim: #333300;
+  --lcars-alert-ink: #ffffff; --lcars-alert-ink-dim: #666666;
   --lcars-value: #117766; --lcars-value-dim: #003333;
   --lcars-muted: #777799; --lcars-muted-dim: #333333;
   --lcars-ok: #99ccdd; --lcars-ok-dim: #336666;
@@ -281,6 +289,7 @@
   --lcars-unlit: #cccccc; --lcars-unlit-dim: #666666;
   --lcars-label-ink: #ffffff; --lcars-label-ink-dim: #666666;
   --lcars-emphasis-ink: #000000; --lcars-emphasis-ink-dim: #000000;
+  --lcars-alert-ink: #ffffff; --lcars-alert-ink-dim: #666666;
   --lcars-value: #000000; --lcars-value-dim: #000000;
   --lcars-muted: #000000; --lcars-muted-dim: #000000;
   --lcars-ok: #000000; --lcars-ok-dim: #000000;
@@ -314,6 +323,7 @@
   --lcars-unlit: #333333; --lcars-unlit-dim: #000000;
   --lcars-label-ink: #000000; --lcars-label-ink-dim: #000000;
   --lcars-emphasis-ink: #ffeecc; --lcars-emphasis-ink-dim: #666666;
+  --lcars-alert-ink: #000000; --lcars-alert-ink-dim: #000000;
   --lcars-value: #ffaa44; --lcars-value-dim: #663333;
   --lcars-muted: #cc5500; --lcars-muted-dim: #663300;
   --lcars-ok: #ffeecc; --lcars-ok-dim: #666666;
@@ -346,6 +356,7 @@
   --lcars-unlit: #cccccc; --lcars-unlit-dim: #666666;
   --lcars-label-ink: #000000; --lcars-label-ink-dim: #000000;
   --lcars-emphasis-ink: #b45309; --lcars-emphasis-ink-dim: #333300;
+  --lcars-alert-ink: #000000; --lcars-alert-ink-dim: #000000;
   --lcars-value: #714919; --lcars-value-dim: #333300;
   --lcars-muted: #cc5500; --lcars-muted-dim: #663300;
   --lcars-ok: #ffeecc; --lcars-ok-dim: #666666;
@@ -378,6 +389,7 @@
   --lcars-unlit: #cccccc; --lcars-unlit-dim: #666666;
   --lcars-label-ink: #ffffff; --lcars-label-ink-dim: #666666;
   --lcars-emphasis-ink: #000000; --lcars-emphasis-ink-dim: #000000;
+  --lcars-alert-ink: #ffffff; --lcars-alert-ink-dim: #666666;
   --lcars-value: #000000; --lcars-value-dim: #000000;
   --lcars-muted: #000000; --lcars-muted-dim: #000000;
   --lcars-ok: #000000; --lcars-ok-dim: #000000;
@@ -411,6 +423,7 @@
   --lcars-unlit: #333333; --lcars-unlit-dim: #000000;
   --lcars-label-ink: #000000; --lcars-label-ink-dim: #000000;
   --lcars-emphasis-ink: #cc6600; --lcars-emphasis-ink-dim: #663300;
+  --lcars-alert-ink: #ffffff; --lcars-alert-ink-dim: #666666;
   --lcars-value: #44ccee; --lcars-value-dim: #336666;
   --lcars-muted: #7799aa; --lcars-muted-dim: #333333;
   --lcars-ok: #44ccee; --lcars-ok-dim: #336666;
@@ -443,6 +456,7 @@
   --lcars-unlit: #cccccc; --lcars-unlit-dim: #666666;
   --lcars-label-ink: #000000; --lcars-label-ink-dim: #000000;
   --lcars-emphasis-ink: #bb5500; --lcars-emphasis-ink-dim: #333300;
+  --lcars-alert-ink: #ffffff; --lcars-alert-ink-dim: #666666;
   --lcars-value: #225566; --lcars-value-dim: #003333;
   --lcars-muted: #7799aa; --lcars-muted-dim: #333333;
   --lcars-ok: #44ccee; --lcars-ok-dim: #336666;
@@ -475,6 +489,7 @@
   --lcars-unlit: #cccccc; --lcars-unlit-dim: #666666;
   --lcars-label-ink: #ffffff; --lcars-label-ink-dim: #666666;
   --lcars-emphasis-ink: #000000; --lcars-emphasis-ink-dim: #000000;
+  --lcars-alert-ink: #ffffff; --lcars-alert-ink-dim: #666666;
   --lcars-value: #000000; --lcars-value-dim: #000000;
   --lcars-muted: #000000; --lcars-muted-dim: #000000;
   --lcars-ok: #000000; --lcars-ok-dim: #000000;
@@ -508,6 +523,7 @@
   --lcars-unlit: #333333; --lcars-unlit-dim: #000000;
   --lcars-label-ink: #111419; --lcars-label-ink-dim: #000000;
   --lcars-emphasis-ink: #41c4f7; --lcars-emphasis-ink-dim: #336666;
+  --lcars-alert-ink: #111419; --lcars-alert-ink-dim: #000000;
   --lcars-value: #ff977b; --lcars-value-dim: #663333;
   --lcars-muted: #6d748c; --lcars-muted-dim: #333333;
   --lcars-ok: #37a6d1; --lcars-ok-dim: #003366;
@@ -540,6 +556,7 @@
   --lcars-unlit: #cccccc; --lcars-unlit-dim: #666666;
   --lcars-label-ink: #111419; --lcars-label-ink-dim: #000000;
   --lcars-emphasis-ink: #b45309; --lcars-emphasis-ink-dim: #333300;
+  --lcars-alert-ink: #111419; --lcars-alert-ink-dim: #000000;
   --lcars-value: #714033; --lcars-value-dim: #333300;
   --lcars-muted: #6d748c; --lcars-muted-dim: #333333;
   --lcars-ok: #37a6d1; --lcars-ok-dim: #003366;
@@ -572,6 +589,7 @@
   --lcars-unlit: #cccccc; --lcars-unlit-dim: #666666;
   --lcars-label-ink: #ffffff; --lcars-label-ink-dim: #666666;
   --lcars-emphasis-ink: #000000; --lcars-emphasis-ink-dim: #000000;
+  --lcars-alert-ink: #ffffff; --lcars-alert-ink-dim: #666666;
   --lcars-value: #000000; --lcars-value-dim: #000000;
   --lcars-muted: #000000; --lcars-muted-dim: #000000;
   --lcars-ok: #000000; --lcars-ok-dim: #000000;
@@ -605,6 +623,7 @@
   --lcars-unlit: #333333; --lcars-unlit-dim: #000000;
   --lcars-label-ink: #000000; --lcars-label-ink-dim: #000000;
   --lcars-emphasis-ink: #ccddaa; --lcars-emphasis-ink-dim: #666633;
+  --lcars-alert-ink: #ffffff; --lcars-alert-ink-dim: #666666;
   --lcars-value: #cccc99; --lcars-value-dim: #666633;
   --lcars-muted: #9999cc; --lcars-muted-dim: #333366;
   --lcars-ok: #88bbdd; --lcars-ok-dim: #333366;
@@ -637,6 +656,7 @@
   --lcars-unlit: #cccccc; --lcars-unlit-dim: #666666;
   --lcars-label-ink: #000000; --lcars-label-ink-dim: #000000;
   --lcars-emphasis-ink: #bb5500; --lcars-emphasis-ink-dim: #333300;
+  --lcars-alert-ink: #ffffff; --lcars-alert-ink-dim: #666666;
   --lcars-value: #555544; --lcars-value-dim: #333333;
   --lcars-muted: #9999cc; --lcars-muted-dim: #333366;
   --lcars-ok: #88bbdd; --lcars-ok-dim: #333366;
@@ -669,6 +689,7 @@
   --lcars-unlit: #cccccc; --lcars-unlit-dim: #666666;
   --lcars-label-ink: #ffffff; --lcars-label-ink-dim: #666666;
   --lcars-emphasis-ink: #000000; --lcars-emphasis-ink-dim: #000000;
+  --lcars-alert-ink: #ffffff; --lcars-alert-ink-dim: #666666;
   --lcars-value: #000000; --lcars-value-dim: #000000;
   --lcars-muted: #000000; --lcars-muted-dim: #000000;
   --lcars-ok: #000000; --lcars-ok-dim: #000000;
