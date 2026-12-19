@@ -22,7 +22,12 @@
   ],
   "scripts": {
     "build": "node scripts/build.mjs",
-    "test": "sh test/run.sh"
+    "test": "sh test/run.sh",
+    "audit": "node scripts/audit.mjs"
   },
-  "repository": "github:JawsomeJason/lcars-design-system"
+  "repository": "github:JawsomeJason/lcars-design-system",
+  "devDependencies": {
+    "axe-core": "^4.14.1",
+    "playwright": "^1.66.1"
+  }
 }
