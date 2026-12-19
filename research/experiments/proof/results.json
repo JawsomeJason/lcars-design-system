@@ -1,0 +1,80 @@
+{
+  "hud": {
+    "390": {
+      "overflow": false,
+      "spilledLabels": 0,
+      "hiddenLabels": 9
+    },
+    "1024": {
+      "overflow": false,
+      "spilledLabels": 0,
+      "hiddenLabels": 0
+    },
+    "1440": {
+      "overflow": false,
+      "spilledLabels": 0,
+      "hiddenLabels": 0
+    },
+    "axe-tng": [
+      {
+        "id": "region",
+        "impact": "moderate",
+        "nodes": 2,
+        "sample": "Some page content is not contained by landmarks"
+      }
+    ],
+    "axe-voy": [
+      {
+        "id": "region",
+        "impact": "moderate",
+        "nodes": 2,
+        "sample": "Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  "docs": {
+    "390": {
+      "overflow": false,
+      "spilledLabels": 0,
+      "hiddenLabels": 11
+    },
+    "1024": {
+      "overflow": false,
+      "spilledLabels": 0,
+      "hiddenLabels": 0
+    },
+    "1440": {
+      "overflow": false,
+      "spilledLabels": 0,
+      "hiddenLabels": 0
+    },
+    "axe-tng": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nodes": 10,
+        "sample": "Element has insufficient color contrast of 2.54 (foreground color: #873421, background color: #000000, font size: 12.7pt (16.96px), font wei"
+      },
+      {
+        "id": "region",
+        "impact": "moderate",
+        "nodes": 2,
+        "sample": "Some page content is not contained by landmarks"
+      }
+    ],
+    "axe-voy": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nodes": 11,
+        "sample": "Element has insufficient color contrast of 2.54 (foreground color: #873421, background color: #000000, font size: 12.7pt (16.96px), font wei"
+      },
+      {
+        "id": "region",
+        "impact": "moderate",
+        "nodes": 2,
+        "sample": "Some page content is not contained by landmarks"
+      }
+    ]
+  }
+}

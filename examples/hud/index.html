@@ -1,0 +1,76 @@
+<!doctype html>
+<!-- Proof screen: claude-hud-lcars' Skill Registry view rebuilt on the system's CSS. The page-local
+     rules below are what the system could not express; research/round-1/proof.md ranks them. -->
+<html lang="en" data-theme="tng" data-mode="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Claude HUD: skill registry</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../docs/roles.css">
+<link rel="stylesheet" href="../../docs/lcars.css">
+<style>
+  .hud-count { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--gap); }
+  .hud-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(5.5rem, 1fr)); gap: var(--gap); margin: 0 0 var(--bar-s); padding: 0; list-style: none; }
+  .hud-stats li { display: flex; flex-direction: column-reverse; padding: var(--gap) calc(var(--gap) * 2); border-inline-start: var(--gap) solid var(--lcars-block); }
+  .hud-stats .k { font: 400 max(0.7rem, calc(8 * var(--u))) / 1 var(--display); color: var(--lcars-muted); text-transform: uppercase; letter-spacing: 0.06em; }
+  .hud-stats .v { font: 700 max(1.6rem, calc(28 * var(--u))) / 1 var(--display); color: var(--lcars-value); font-variant-numeric: tabular-nums; }
+  .hud-list { margin: 0; padding: 0; list-style: none; }
+  .hud-list a { display: flex; justify-content: space-between; padding: calc(var(--gap) * 3) calc(var(--gap) * 2); border-block-end: 1px solid var(--lcars-unlit); color: var(--lcars-text); font-family: var(--mono); text-decoration: none; }
+  .hud-list a:hover { color: var(--lcars-data-hi); }
+  .hud-ask { display: flex; gap: var(--gap); margin-top: var(--bar-s); }
+  .hud-ask label { display: flex; align-items: flex-end; padding: 0 calc(var(--gap) * 3) var(--inset); background: var(--lcars-accent); color: var(--lcars-ink); font: 400 max(0.875rem, calc(11 * var(--u))) / 1 var(--display); text-transform: uppercase; border-radius: 100vmax 0 0 100vmax; }
+  .hud-ask input { flex: 1; min-width: 0; min-height: max(32px, calc(var(--row) * 1.4)); border: 0; background: var(--lcars-unlit); color: var(--lcars-text); font: inherit; padding-inline: calc(var(--gap) * 3); }
+  .hud-ask .btn { border-radius: 0 100vmax 100vmax 0; }
+</style>
+</head>
+<body>
+<div class="frame">
+  <div class="elbow"></div>
+  <header class="top bar"><h1 class="cut">Claude HUD</h1><span class="seg"></span><span class="seg stub"></span><span class="seg"></span><span class="seg cap"><span>2026.12.19</span></span></header>
+  <div class="side"><div class="side-inner">
+    <span class="block accent"><span>HUD-11</span></span>
+    <nav aria-label="Registries">
+      <a class="block" href="#skills" aria-current="page"><span class="hud-count"><span>Skills</span><span>085</span></span></a>
+      <a class="block" href="#mcp"><span class="hud-count"><span>MCP servers</span><span>000</span></span></a>
+      <a class="block" href="#hooks"><span class="hud-count"><span>Hooks</span><span>026</span></span></a>
+      <a class="block" href="#plugins"><span class="hud-count"><span>Plugins</span><span>026</span></span></a>
+      <a class="block" href="#agents"><span class="hud-count"><span>Agents</span><span>000</span></span></a>
+      <a class="block" href="#memory"><span class="hud-count"><span>Memory</span><span>013</span></span></a>
+      <a class="block" href="#sessions"><span class="hud-count"><span>Sessions</span><span>297</span></span></a>
+    </nav>
+    <span class="block grow"><span>47</span></span>
+  </div></div>
+  <main>
+    <ul class="hud-stats" aria-label="Totals">
+      <li><span class="v">085</span><span class="k">Skills</span></li>
+      <li><span class="v">000</span><span class="k">MCP</span></li>
+      <li><span class="v">026</span><span class="k">Hooks</span></li>
+      <li><span class="v">026</span><span class="k">Plugins</span></li>
+      <li><span class="v">013</span><span class="k">Memory</span></li>
+      <li><span class="v">297</span><span class="k">Sessions</span></li>
+    </ul>
+    <section id="skills">
+      <h2 class="sh"><span class="cut">Skill registry</span><span class="seg"></span><span class="seg cap"><span>085</span></span></h2>
+      <ul class="hud-list">
+        <li><a href="#s1"><span>archive</span><span aria-hidden="true">›</span></a></li>
+        <li><a href="#s2"><span>brand-guidelines</span><span aria-hidden="true">›</span></a></li>
+        <li><a href="#s3"><span>canvas-design</span><span aria-hidden="true">›</span></a></li>
+        <li><a href="#s4"><span>clean</span><span aria-hidden="true">›</span></a></li>
+        <li><a href="#s5"><span>design-systems-monthly</span><span aria-hidden="true">›</span></a></li>
+        <li><a href="#s6"><span>doc-coauthoring</span><span aria-hidden="true">›</span></a></li>
+        <li><a href="#s7"><span>frontend-design</span><span aria-hidden="true">›</span></a></li>
+        <li><a href="#s8"><span>modern-web-guidance</span><span aria-hidden="true">›</span></a></li>
+      </ul>
+    </section>
+    <form class="hud-ask" action="#" role="search">
+      <label for="ask">Computer</label>
+      <input id="ask" name="q" placeholder="Ask the computer anything">
+      <button class="btn" type="submit"><span>Send</span></button>
+    </form>
+  </main>
+</div>
+</body>
+</html>
