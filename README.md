@@ -68,7 +68,7 @@ tokens.type.capRatio;                           // 0.859375
 
 `require('lcars-design-system')` still returns `dist/tokens.json`. Each theme has `name`, `era`,
 `source`, an optional `standIn`, `geometry` (arm, sidebar, radii and gap in units u), and
-`modes.{dark,light,print}` (role to hex). `type` holds typography; `state` holds
+`modes.{dark,light,print}` (role to hex). `type` holds typography, and `state` holds
 `dim`, `dimSnap` and `blinkPeriodMs`.
 
 ## Use it from CSS

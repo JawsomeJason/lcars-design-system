@@ -1,7 +1,7 @@
 # Anatomy
 
 The geometry of an LCARS frame. Every length is a multiple of the unit `u`, so a frame scales as one
-piece. Colors are roles; see `guidelines.md`.
+piece. Colors are roles, which `guidelines.md` defines.
 
 `u` is `clamp(0.0625rem, 0.025rem + 0.09cqi, 0.109375rem)`: 1 to 1.75 CSS pixels at the default font
 size, set in rem so it follows the reader's font size, and in `cqi` so it follows the nearest
