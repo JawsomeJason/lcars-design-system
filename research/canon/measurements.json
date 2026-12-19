@@ -271,6 +271,76 @@
         "r_out/sidebar": 0.8,
         "r_in/sidebar": 0.81
       }
+    },
+    {
+      "id": "nem-red-alert",
+      "arm": null,
+      "sidebar": 185.0,
+      "r_out": 124.3,
+      "r_in": 37.4,
+      "color": "#7b0912",
+      "series": "NEM",
+      "frame": "Red_alert_sovereign_class.jpg",
+      "qa": {
+        "reject": [
+          "arm"
+        ],
+        "why": "the arm continues as separate dark segments; the crop's far column lands on the leg's top block"
+      },
+      "ratios": {
+        "sidebar/arm": null,
+        "r_out/arm": null,
+        "r_in/arm": null,
+        "r_out/sidebar": 0.67,
+        "r_in/sidebar": 0.2
+      }
+    },
+    {
+      "id": "ld-ockmenic",
+      "arm": 14.0,
+      "sidebar": 19.0,
+      "r_out": 42.9,
+      "r_in": null,
+      "color": "#f5e676",
+      "series": "LD",
+      "frame": "Ockmenic_9_planetary_data.jpg",
+      "qa": {
+        "reject": [
+          "r_in"
+        ],
+        "why": "outline bracket; the inner fit runs along the inner frame"
+      },
+      "ratios": {
+        "sidebar/arm": 1.36,
+        "r_out/arm": 3.06,
+        "r_in/arm": null,
+        "r_out/sidebar": 2.26,
+        "r_in/sidebar": null
+      }
+    },
+    {
+      "id": "pic-s3-transport-denied",
+      "arm": 18.0,
+      "sidebar": 14.0,
+      "r_out": null,
+      "r_in": null,
+      "color": "#de4038",
+      "series": "PIC",
+      "frame": "Transport_denied_alert.jpg",
+      "qa": {
+        "reject": [
+          "r_out",
+          "r_in"
+        ],
+        "why": "thin line elbow, a few px thick; both fits overshoot the corner"
+      },
+      "ratios": {
+        "sidebar/arm": 0.78,
+        "r_out/arm": null,
+        "r_in/arm": null,
+        "r_out/sidebar": null,
+        "r_in/sidebar": null
+      }
     }
   ],
   "bars": [
@@ -374,6 +444,42 @@
       "r_out/sidebar": [
         0.36,
         0.36,
+        1
+      ]
+    },
+    "LD": {
+      "sidebar/arm": [
+        1.36,
+        1.36,
+        1
+      ],
+      "r_out/arm": [
+        3.06,
+        3.06,
+        1
+      ],
+      "r_out/sidebar": [
+        2.26,
+        2.26,
+        1
+      ]
+    },
+    "NEM": {
+      "r_out/sidebar": [
+        0.67,
+        0.67,
+        1
+      ],
+      "r_in/sidebar": [
+        0.2,
+        0.2,
+        1
+      ]
+    },
+    "PIC": {
+      "sidebar/arm": [
+        0.78,
+        0.78,
         1
       ]
     },

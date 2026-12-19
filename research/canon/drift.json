@@ -1,0 +1,632 @@
+{
+  "tng": {
+    "roles": [
+      {
+        "role": "frame",
+        "theme": "#ea9c72",
+        "canon": "#ba8574",
+        "hue": 10,
+        "dL": 10,
+        "dE": 4,
+        "drift": false
+      },
+      {
+        "role": "block",
+        "theme": "#baa4e5",
+        "canon": "#b08fdc",
+        "hue": 4,
+        "dL": 5,
+        "dE": 2,
+        "drift": false
+      },
+      {
+        "role": "accent",
+        "theme": "#8899ff",
+        "canon": "#9571c6",
+        "hue": 27,
+        "dL": 9,
+        "dE": 7,
+        "drift": true
+      },
+      {
+        "role": "stub",
+        "theme": "#eb943a",
+        "canon": "#b08e63",
+        "hue": 10,
+        "dL": 7,
+        "dE": 8,
+        "drift": false
+      },
+      {
+        "role": "text",
+        "theme": "#d29b7f",
+        "canon": "#ba8574",
+        "hue": 10,
+        "dL": 7,
+        "dE": 1,
+        "drift": false
+      },
+      {
+        "role": "meter-on",
+        "theme": "#8899ff",
+        "canon": "#9571c6",
+        "hue": 27,
+        "dL": 9,
+        "dE": 7,
+        "drift": true
+      },
+      {
+        "role": "meter-off",
+        "theme": "#d29b7f",
+        "canon": "#ba8574",
+        "hue": 10,
+        "dL": 7,
+        "dE": 1,
+        "drift": false
+      },
+      {
+        "role": "alert",
+        "theme": "#ff2200",
+        "canon": "#b6041a",
+        "hue": 5,
+        "dL": 15,
+        "dE": 6,
+        "drift": false
+      },
+      {
+        "role": "focus",
+        "theme": "#ffff99",
+        "canon": "#7f6137",
+        "hue": 34,
+        "dL": 46,
+        "dE": 8,
+        "drift": true
+      },
+      {
+        "role": "data",
+        "theme": "#eb943a",
+        "canon": "#b08e63",
+        "hue": 10,
+        "dL": 7,
+        "dE": 8,
+        "drift": false
+      }
+    ],
+    "missing": [
+      "#aa88a5",
+      "#c8a1c3"
+    ],
+    "frames": [
+      "tng-conspiracy",
+      "tng-descent2",
+      "tng-pacelli"
+    ]
+  },
+  "voy": {
+    "roles": [
+      {
+        "role": "frame",
+        "theme": "#bbccdd",
+        "canon": "#b6cee9",
+        "hue": 3,
+        "dL": 0,
+        "dE": 2,
+        "drift": false
+      },
+      {
+        "role": "block",
+        "theme": "#eebb77",
+        "canon": "#d49d55",
+        "hue": 2,
+        "dL": 9,
+        "dE": 1,
+        "drift": false
+      },
+      {
+        "role": "accent",
+        "theme": "#eeaa66",
+        "canon": "#dcad85",
+        "hue": 3,
+        "dL": 1,
+        "dE": 4,
+        "drift": false
+      },
+      {
+        "role": "stub",
+        "theme": "#cc8877",
+        "canon": "#7d534a",
+        "hue": 2,
+        "dL": 21,
+        "dE": 3,
+        "drift": false
+      },
+      {
+        "role": "text",
+        "theme": "#cccccc",
+        "canon": "#d5be9b",
+        "hue": 12,
+        "dL": 3,
+        "dE": 5,
+        "drift": false
+      },
+      {
+        "role": "meter-on",
+        "theme": "#88bbdd",
+        "canon": "#9dc9e0",
+        "hue": 7,
+        "dL": -4,
+        "dE": 2,
+        "drift": false
+      },
+      {
+        "role": "meter-off",
+        "theme": "#9999cc",
+        "canon": "#50587d",
+        "hue": 10,
+        "dL": 23,
+        "dE": 2,
+        "drift": false
+      },
+      {
+        "role": "alert",
+        "theme": "#873421",
+        "canon": "#7d534a",
+        "hue": 2,
+        "dL": -5,
+        "dE": 6,
+        "drift": false
+      },
+      {
+        "role": "focus",
+        "theme": "#ccddaa",
+        "canon": "#d9bc91",
+        "hue": 45,
+        "dL": 6,
+        "dE": 5,
+        "drift": true
+      },
+      {
+        "role": "data",
+        "theme": "#cccc99",
+        "canon": "#d9bc91",
+        "hue": 30,
+        "dL": 2,
+        "dE": 4,
+        "drift": true
+      }
+    ],
+    "missing": [
+      "#5d3f6a"
+    ],
+    "frames": [
+      "voy-equinox2",
+      "voy-msd",
+      "voy-riddles"
+    ]
+  },
+  "pic": {
+    "roles": [
+      {
+        "role": "frame",
+        "theme": "#6d748c",
+        "canon": "#5c697e",
+        "hue": 12,
+        "dL": 4,
+        "dE": 1,
+        "drift": false
+      },
+      {
+        "role": "block",
+        "theme": "#9ea5ba",
+        "canon": "#5c697e",
+        "hue": 11,
+        "dL": 21,
+        "dE": 1,
+        "drift": false
+      },
+      {
+        "role": "accent",
+        "theme": "#37a6d1",
+        "canon": "#1c5871",
+        "hue": 1,
+        "dL": 25,
+        "dE": 4,
+        "drift": false
+      },
+      {
+        "role": "stub",
+        "theme": "#ff977b",
+        "canon": "#c57a57",
+        "hue": 10,
+        "dL": 13,
+        "dE": 3,
+        "drift": false
+      },
+      {
+        "role": "text",
+        "theme": "#f3f4f7",
+        "canon": "#5c697e",
+        "hue": 11,
+        "dL": 45,
+        "dE": 3,
+        "drift": false
+      },
+      {
+        "role": "meter-on",
+        "theme": "#37a6d1",
+        "canon": "#1c5871",
+        "hue": 1,
+        "dL": 25,
+        "dE": 4,
+        "drift": false
+      },
+      {
+        "role": "meter-off",
+        "theme": "#6d748c",
+        "canon": "#5c697e",
+        "hue": 12,
+        "dL": 4,
+        "dE": 1,
+        "drift": false
+      },
+      {
+        "role": "alert",
+        "theme": "#e7442a",
+        "canon": "#df423c",
+        "hue": 5,
+        "dL": 1,
+        "dE": 2,
+        "drift": false
+      },
+      {
+        "role": "focus",
+        "theme": "#41c4f7",
+        "canon": "#1c5871",
+        "hue": 1,
+        "dL": 34,
+        "dE": 6,
+        "drift": false
+      },
+      {
+        "role": "data",
+        "theme": "#ff977b",
+        "canon": "#c57a57",
+        "hue": 10,
+        "dL": 13,
+        "dE": 3,
+        "drift": false
+      }
+    ],
+    "missing": [
+      "#247174",
+      "#3ba0a4",
+      "#74d4d3",
+      "#78acb0",
+      "#8ac2c3",
+      "#95f7f5",
+      "#e3d4b0",
+      "#e89dac"
+    ],
+    "frames": [
+      "pic-s1-impossible-box",
+      "pic-s3-engram",
+      "pic-s3-prefix-code",
+      "pic-s3-transport-denied"
+    ]
+  },
+  "fc": {
+    "roles": [
+      {
+        "role": "frame",
+        "theme": "#aa7744",
+        "canon": "#694c22",
+        "hue": 10,
+        "dL": 17,
+        "dE": 3,
+        "drift": false
+      },
+      {
+        "role": "block",
+        "theme": "#9988bb",
+        "canon": "#6c668e",
+        "hue": 9,
+        "dL": 13,
+        "dE": 2,
+        "drift": false
+      },
+      {
+        "role": "accent",
+        "theme": "#99ccdd",
+        "canon": "#4b566f",
+        "hue": 46,
+        "dL": 36,
+        "dE": 4,
+        "drift": true
+      },
+      {
+        "role": "stub",
+        "theme": "#dd7722",
+        "canon": "#6a4439",
+        "hue": 17,
+        "dL": 24,
+        "dE": 10,
+        "drift": false
+      },
+      {
+        "role": "text",
+        "theme": "#ccddee",
+        "canon": "#4b566f",
+        "hue": 18,
+        "dL": 44,
+        "dE": 2,
+        "drift": false
+      },
+      {
+        "role": "meter-on",
+        "theme": "#6688ee",
+        "canon": "#8ea9f4",
+        "hue": 0,
+        "dL": -9,
+        "dE": 4,
+        "drift": false
+      },
+      {
+        "role": "meter-off",
+        "theme": "#777799",
+        "canon": "#6c668e",
+        "hue": 6,
+        "dL": 5,
+        "dE": 1,
+        "drift": false
+      },
+      {
+        "role": "alert",
+        "theme": "#930021",
+        "canon": "#7f6363",
+        "hue": 2,
+        "dL": -11,
+        "dE": 13,
+        "drift": false
+      },
+      {
+        "role": "focus",
+        "theme": "#997733",
+        "canon": "#968a73",
+        "hue": 1,
+        "dL": -5,
+        "dE": 6,
+        "drift": false
+      },
+      {
+        "role": "data",
+        "theme": "#44ffee",
+        "canon": "#bdba75",
+        "hue": 80,
+        "dL": 13,
+        "dE": 16,
+        "drift": true
+      }
+    ],
+    "missing": [],
+    "frames": [
+      "fc-helm",
+      "fc-holosuite",
+      "fc-ops"
+    ]
+  },
+  "nem": {
+    "roles": [
+      {
+        "role": "frame",
+        "theme": "#1177bb",
+        "canon": "#aacfea",
+        "hue": 6,
+        "dL": -29,
+        "dE": 8,
+        "drift": false
+      },
+      {
+        "role": "block",
+        "theme": "#3399cc",
+        "canon": "#aacfea",
+        "hue": 5,
+        "dL": -19,
+        "dE": 6,
+        "drift": false
+      },
+      {
+        "role": "accent",
+        "theme": "#44ccee",
+        "canon": "#5e8c94",
+        "hue": 9,
+        "dL": 18,
+        "dE": 7,
+        "drift": false
+      },
+      {
+        "role": "stub",
+        "theme": "#cc9966",
+        "canon": "#6f5946",
+        "hue": 3,
+        "dL": 24,
+        "dE": 5,
+        "drift": false
+      },
+      {
+        "role": "text",
+        "theme": "#ddccaa",
+        "canon": "#b3a890",
+        "hue": 2,
+        "dL": 12,
+        "dE": 1,
+        "drift": false
+      },
+      {
+        "role": "meter-on",
+        "theme": "#ffff99",
+        "canon": "#8f9568",
+        "hue": 6,
+        "dL": 33,
+        "dE": 6,
+        "drift": false
+      },
+      {
+        "role": "meter-off",
+        "theme": "#7799aa",
+        "canon": "#aacfea",
+        "hue": 10,
+        "dL": -17,
+        "dE": 1,
+        "drift": false
+      },
+      {
+        "role": "alert",
+        "theme": "#bf0000",
+        "canon": "#940f1b",
+        "hue": 5,
+        "dL": 8,
+        "dE": 5,
+        "drift": false
+      },
+      {
+        "role": "focus",
+        "theme": "#cc6600",
+        "canon": "#978173",
+        "hue": 1,
+        "dL": 0,
+        "dE": 12,
+        "drift": false
+      },
+      {
+        "role": "data",
+        "theme": "#44ccee",
+        "canon": "#5e8c94",
+        "hue": 9,
+        "dL": 18,
+        "dE": 7,
+        "drift": false
+      }
+    ],
+    "missing": [
+      "#99e29e"
+    ],
+    "frames": [
+      "nem-dorsal",
+      "nem-red-alert",
+      "nem-tactical",
+      "nem-ventral"
+    ]
+  },
+  "ld": {
+    "roles": [
+      {
+        "role": "frame",
+        "theme": "#ff9911",
+        "canon": "#ea9c24",
+        "hue": 7,
+        "dL": 2,
+        "dE": 3,
+        "drift": false
+      },
+      {
+        "role": "block",
+        "theme": "#ffcc99",
+        "canon": "#9b7548",
+        "hue": 4,
+        "dL": 29,
+        "dE": 1,
+        "drift": false
+      },
+      {
+        "role": "accent",
+        "theme": "#ffeecc",
+        "canon": "#999281",
+        "hue": 4,
+        "dL": 29,
+        "dE": 2,
+        "drift": false
+      },
+      {
+        "role": "stub",
+        "theme": "#ff7700",
+        "canon": "#7e4f31",
+        "hue": 3,
+        "dL": 24,
+        "dE": 11,
+        "drift": false
+      },
+      {
+        "role": "text",
+        "theme": "#ffcc99",
+        "canon": "#9b7548",
+        "hue": 4,
+        "dL": 29,
+        "dE": 1,
+        "drift": false
+      },
+      {
+        "role": "meter-on",
+        "theme": "#ffaa44",
+        "canon": "#ea9c24",
+        "hue": 4,
+        "dL": 5,
+        "dE": 1,
+        "drift": false
+      },
+      {
+        "role": "meter-off",
+        "theme": "#cc5500",
+        "canon": "#7e4f31",
+        "hue": 7,
+        "dL": 12,
+        "dE": 9,
+        "drift": false
+      },
+      {
+        "role": "alert",
+        "theme": "#ff4400",
+        "canon": "#fb4331",
+        "hue": 5,
+        "dL": 1,
+        "dE": 2,
+        "drift": false
+      },
+      {
+        "role": "focus",
+        "theme": "#ffeecc",
+        "canon": "#999281",
+        "hue": 4,
+        "dL": 29,
+        "dE": 2,
+        "drift": false
+      },
+      {
+        "role": "data",
+        "theme": "#ffaa44",
+        "canon": "#ea9c24",
+        "hue": 4,
+        "dL": 5,
+        "dE": 1,
+        "drift": false
+      }
+    ],
+    "missing": [
+      "#2d886a",
+      "#3471de",
+      "#3a4170",
+      "#3aa57d",
+      "#40707d",
+      "#55c89b",
+      "#6aa0a0",
+      "#7e5377",
+      "#8e5461",
+      "#9be5df"
+    ],
+    "frames": [
+      "ld-detrion",
+      "ld-detrion-system",
+      "ld-ockmenic",
+      "ld-proximity"
+    ]
+  }
+}

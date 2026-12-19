@@ -2,5 +2,7 @@
   {"id": "tng-descent2-title", "series": "TNG", "frame": "Metaphasic_shield_LCARS_remastered.jpg", "crop": [470, 15, 520, 80], "text": "METAPHASIC SHIELD PROGRAM 01"},
   {"id": "tng-descent2-heading", "series": "TNG", "frame": "Metaphasic_shield_LCARS_remastered.jpg", "crop": [595, 275, 400, 40], "text": "SUBSPACE COMPRESSION FACTOR 02113"},
   {"id": "voy-msd-label", "series": "VOY", "frame": "Master_Replicas_USS_Voyager_light_up_master_system_display_replica.jpg", "crop": [174, 180, 134, 45], "text": "ENGINEERING"},
-  {"id": "tng-conspiracy-title", "series": "TNG", "frame": "Starbase_Ops_Status_display.jpg", "crop": [510, 105, 300, 60], "text": "STARBASE OPS STATUS"}
+  {"id": "tng-conspiracy-title", "series": "TNG", "frame": "Starbase_Ops_Status_display.jpg", "crop": [510, 105, 300, 60], "text": "STARBASE OPS STATUS"},
+  {"id": "ld-ockmenic-title", "series": "LD", "frame": "Ockmenic_9_planetary_data.jpg", "crop": [640, 97, 420, 45], "text": "PLANETARY CATALOG DATABASE"},
+  {"id": "pic-s3-transport-denied", "series": "PIC", "frame": "Transport_denied_alert.jpg", "crop": [462, 448, 735, 106], "text": "TRANSPORT DENIED"}
 ]

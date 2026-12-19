@@ -285,5 +285,574 @@
         "share": 0.103
       }
     ]
+  },
+  {
+    "id": "fc-holosuite",
+    "series": "FC",
+    "frame": "Holosuite_program_display_on_Enterprise_E.jpg",
+    "colors": [
+      {
+        "hex": "#8ea9f4",
+        "share": 0.255
+      },
+      {
+        "hex": "#9d8d3e",
+        "share": 0.139
+      },
+      {
+        "hex": "#5568d8",
+        "share": 0.134
+      },
+      {
+        "hex": "#7388c1",
+        "share": 0.132
+      },
+      {
+        "hex": "#3e498b",
+        "share": 0.12
+      },
+      {
+        "hex": "#bba44a",
+        "share": 0.113
+      },
+      {
+        "hex": "#7b7334",
+        "share": 0.074
+      },
+      {
+        "hex": "#bdba75",
+        "share": 0.034
+      }
+    ]
+  },
+  {
+    "id": "fc-ops",
+    "series": "FC",
+    "frame": "Sovereign_ops_console.jpg",
+    "colors": [
+      {
+        "hex": "#82765b",
+        "share": 0.241
+      },
+      {
+        "hex": "#756a50",
+        "share": 0.229
+      },
+      {
+        "hex": "#8c8067",
+        "share": 0.171
+      },
+      {
+        "hex": "#6c5b42",
+        "share": 0.15
+      },
+      {
+        "hex": "#968a73",
+        "share": 0.132
+      },
+      {
+        "hex": "#694c22",
+        "share": 0.04
+      }
+    ]
+  },
+  {
+    "id": "fc-helm",
+    "series": "FC",
+    "frame": "Sovereign_helm_console.jpg",
+    "colors": [
+      {
+        "hex": "#6f4e46",
+        "share": 0.224
+      },
+      {
+        "hex": "#7a5a51",
+        "share": 0.191
+      },
+      {
+        "hex": "#6a4439",
+        "share": 0.145
+      },
+      {
+        "hex": "#6c668e",
+        "share": 0.129
+      },
+      {
+        "hex": "#4b566f",
+        "share": 0.125
+      },
+      {
+        "hex": "#576382",
+        "share": 0.111
+      },
+      {
+        "hex": "#7f6363",
+        "share": 0.038
+      },
+      {
+        "hex": "#69749d",
+        "share": 0.037
+      }
+    ]
+  },
+  {
+    "id": "nem-dorsal",
+    "series": "NEM",
+    "frame": "Dorsal_shield_failure.jpg",
+    "colors": [
+      {
+        "hex": "#6f5946",
+        "share": 0.236
+      },
+      {
+        "hex": "#806e57",
+        "share": 0.155
+      },
+      {
+        "hex": "#924f44",
+        "share": 0.153
+      },
+      {
+        "hex": "#7e3832",
+        "share": 0.138
+      },
+      {
+        "hex": "#908b6e",
+        "share": 0.118
+      },
+      {
+        "hex": "#752021",
+        "share": 0.113
+      },
+      {
+        "hex": "#a57969",
+        "share": 0.053
+      },
+      {
+        "hex": "#b8ae95",
+        "share": 0.034
+      }
+    ]
+  },
+  {
+    "id": "nem-ventral",
+    "series": "NEM",
+    "frame": "Ventral_shield_failure.jpg",
+    "colors": [
+      {
+        "hex": "#771e19",
+        "share": 0.236
+      },
+      {
+        "hex": "#7e211d",
+        "share": 0.189
+      },
+      {
+        "hex": "#711a14",
+        "share": 0.176
+      },
+      {
+        "hex": "#69160f",
+        "share": 0.096
+      },
+      {
+        "hex": "#77462f",
+        "share": 0.091
+      },
+      {
+        "hex": "#7d6a49",
+        "share": 0.088
+      },
+      {
+        "hex": "#8f9568",
+        "share": 0.072
+      },
+      {
+        "hex": "#a9c590",
+        "share": 0.052
+      }
+    ]
+  },
+  {
+    "id": "nem-red-alert",
+    "series": "NEM",
+    "frame": "Red_alert_sovereign_class.jpg",
+    "colors": [
+      {
+        "hex": "#830b15",
+        "share": 0.327
+      },
+      {
+        "hex": "#730711",
+        "share": 0.199
+      },
+      {
+        "hex": "#940f1b",
+        "share": 0.171
+      },
+      {
+        "hex": "#687858",
+        "share": 0.1
+      },
+      {
+        "hex": "#99e29e",
+        "share": 0.087
+      },
+      {
+        "hex": "#929f7a",
+        "share": 0.053
+      },
+      {
+        "hex": "#913831",
+        "share": 0.04
+      }
+    ]
+  },
+  {
+    "id": "nem-tactical",
+    "series": "NEM",
+    "frame": "Sovereign_tactical_console.jpg",
+    "colors": [
+      {
+        "hex": "#50566d",
+        "share": 0.277
+      },
+      {
+        "hex": "#86655b",
+        "share": 0.165
+      },
+      {
+        "hex": "#7d4744",
+        "share": 0.137
+      },
+      {
+        "hex": "#6f2e2f",
+        "share": 0.108
+      },
+      {
+        "hex": "#5e8c94",
+        "share": 0.098
+      },
+      {
+        "hex": "#978173",
+        "share": 0.086
+      },
+      {
+        "hex": "#b3a890",
+        "share": 0.066
+      },
+      {
+        "hex": "#aacfea",
+        "share": 0.063
+      }
+    ]
+  },
+  {
+    "id": "pic-s1-impossible-box",
+    "series": "PIC",
+    "frame": "LCARS_interface_2399.jpg",
+    "colors": [
+      {
+        "hex": "#437483",
+        "share": 0.302
+      },
+      {
+        "hex": "#78604c",
+        "share": 0.151
+      },
+      {
+        "hex": "#8e725b",
+        "share": 0.123
+      },
+      {
+        "hex": "#6e4d38",
+        "share": 0.114
+      },
+      {
+        "hex": "#9f917e",
+        "share": 0.112
+      },
+      {
+        "hex": "#bcb499",
+        "share": 0.075
+      },
+      {
+        "hex": "#e3d4b0",
+        "share": 0.068
+      },
+      {
+        "hex": "#c57a57",
+        "share": 0.055
+      }
+    ]
+  },
+  {
+    "id": "pic-s3-transport-denied",
+    "series": "PIC",
+    "frame": "Transport_denied_alert.jpg",
+    "colors": [
+      {
+        "hex": "#df423c",
+        "share": 0.263
+      },
+      {
+        "hex": "#6a979d",
+        "share": 0.21
+      },
+      {
+        "hex": "#49818c",
+        "share": 0.135
+      },
+      {
+        "hex": "#396571",
+        "share": 0.107
+      },
+      {
+        "hex": "#96222a",
+        "share": 0.095
+      },
+      {
+        "hex": "#8ac2c3",
+        "share": 0.07
+      },
+      {
+        "hex": "#ba3b36",
+        "share": 0.068
+      },
+      {
+        "hex": "#762328",
+        "share": 0.05
+      }
+    ]
+  },
+  {
+    "id": "pic-s3-prefix-code",
+    "series": "PIC",
+    "frame": "Compromised_prefix_code.jpg",
+    "colors": [
+      {
+        "hex": "#247174",
+        "share": 0.245
+      },
+      {
+        "hex": "#95f7f5",
+        "share": 0.202
+      },
+      {
+        "hex": "#3ba0a4",
+        "share": 0.13
+      },
+      {
+        "hex": "#57777a",
+        "share": 0.126
+      },
+      {
+        "hex": "#78acb0",
+        "share": 0.107
+      },
+      {
+        "hex": "#74d4d3",
+        "share": 0.106
+      },
+      {
+        "hex": "#e89dac",
+        "share": 0.047
+      },
+      {
+        "hex": "#8a555e",
+        "share": 0.038
+      }
+    ]
+  },
+  {
+    "id": "pic-s3-engram",
+    "series": "PIC",
+    "frame": "Data_and_Lore_s_engram_clusters.jpg",
+    "colors": [
+      {
+        "hex": "#5c697e",
+        "share": 0.231
+      },
+      {
+        "hex": "#1c5871",
+        "share": 0.173
+      },
+      {
+        "hex": "#72b7cb",
+        "share": 0.152
+      },
+      {
+        "hex": "#22748d",
+        "share": 0.143
+      },
+      {
+        "hex": "#3f98af",
+        "share": 0.133
+      },
+      {
+        "hex": "#7a3d47",
+        "share": 0.067
+      },
+      {
+        "hex": "#a9555b",
+        "share": 0.058
+      },
+      {
+        "hex": "#d28484",
+        "share": 0.042
+      }
+    ]
+  },
+  {
+    "id": "ld-ockmenic",
+    "series": "LD",
+    "frame": "Ockmenic_9_planetary_data.jpg",
+    "colors": [
+      {
+        "hex": "#f5eb91",
+        "share": 0.219
+      },
+      {
+        "hex": "#3aa57d",
+        "share": 0.16
+      },
+      {
+        "hex": "#ea9c24",
+        "share": 0.147
+      },
+      {
+        "hex": "#2d886a",
+        "share": 0.139
+      },
+      {
+        "hex": "#ecbe5a",
+        "share": 0.103
+      },
+      {
+        "hex": "#999281",
+        "share": 0.081
+      },
+      {
+        "hex": "#55c89b",
+        "share": 0.077
+      },
+      {
+        "hex": "#806035",
+        "share": 0.075
+      }
+    ]
+  },
+  {
+    "id": "ld-detrion",
+    "series": "LD",
+    "frame": "Detrion_9_planetary_data.jpg",
+    "colors": [
+      {
+        "hex": "#3a4170",
+        "share": 0.204
+      },
+      {
+        "hex": "#7e4f31",
+        "share": 0.192
+      },
+      {
+        "hex": "#9b7548",
+        "share": 0.172
+      },
+      {
+        "hex": "#c19d58",
+        "share": 0.13
+      },
+      {
+        "hex": "#dcc97d",
+        "share": 0.119
+      },
+      {
+        "hex": "#8b0419",
+        "share": 0.08
+      },
+      {
+        "hex": "#86aba1",
+        "share": 0.078
+      }
+    ]
+  },
+  {
+    "id": "ld-detrion-system",
+    "series": "LD",
+    "frame": "Trynar_shield_diagram.jpg",
+    "colors": [
+      {
+        "hex": "#9b061c",
+        "share": 0.267
+      },
+      {
+        "hex": "#78192b",
+        "share": 0.255
+      },
+      {
+        "hex": "#40707d",
+        "share": 0.133
+      },
+      {
+        "hex": "#6aa0a0",
+        "share": 0.094
+      },
+      {
+        "hex": "#ae333f",
+        "share": 0.08
+      },
+      {
+        "hex": "#8e5461",
+        "share": 0.077
+      },
+      {
+        "hex": "#9be5df",
+        "share": 0.049
+      },
+      {
+        "hex": "#df9e8b",
+        "share": 0.044
+      }
+    ]
+  },
+  {
+    "id": "ld-proximity",
+    "series": "LD",
+    "frame": "Proximity_Alert.png",
+    "colors": [
+      {
+        "hex": "#faa7a7",
+        "share": 0.282
+      },
+      {
+        "hex": "#f70320",
+        "share": 0.258
+      },
+      {
+        "hex": "#7e5377",
+        "share": 0.127
+      },
+      {
+        "hex": "#fb4331",
+        "share": 0.115
+      },
+      {
+        "hex": "#7b192a",
+        "share": 0.073
+      },
+      {
+        "hex": "#d70d22",
+        "share": 0.06
+      },
+      {
+        "hex": "#aa1426",
+        "share": 0.051
+      },
+      {
+        "hex": "#3471de",
+        "share": 0.034
+      }
+    ]
   }
 ]

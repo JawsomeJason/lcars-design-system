@@ -7,5 +7,20 @@
   {"id": "ds9-nagus", "series": "DS9", "frame": "Comparative_Xenobiology.jpg", "crop": [60, 40, 900, 800]},
   {"id": "voy-msd", "series": "VOY", "frame": "Master_Replicas_USS_Voyager_light_up_master_system_display_replica.jpg", "crop": [140, 180, 1680, 380], "k": 8},
   {"id": "voy-riddles", "series": "VOY", "frame": "Tuvok_s_personnel_file.jpg"},
-  {"id": "voy-equinox2", "series": "VOY", "frame": "Intrepid-class_shield_frenquency_remodulation.jpg"}
+  {"id": "voy-equinox2", "series": "VOY", "frame": "Intrepid-class_shield_frenquency_remodulation.jpg"},
+  {"id": "fc-holosuite", "series": "FC", "frame": "Holosuite_program_display_on_Enterprise_E.jpg", "k": 8},
+  {"id": "fc-ops", "series": "FC", "frame": "Sovereign_ops_console.jpg", "k": 8},
+  {"id": "fc-helm", "series": "FC", "frame": "Sovereign_helm_console.jpg", "k": 8},
+  {"id": "nem-dorsal", "series": "NEM", "frame": "Dorsal_shield_failure.jpg", "k": 8},
+  {"id": "nem-ventral", "series": "NEM", "frame": "Ventral_shield_failure.jpg", "k": 8},
+  {"id": "nem-red-alert", "series": "NEM", "frame": "Red_alert_sovereign_class.jpg", "k": 8},
+  {"id": "nem-tactical", "series": "NEM", "frame": "Sovereign_tactical_console.jpg", "k": 8},
+  {"id": "pic-s1-impossible-box", "series": "PIC", "frame": "LCARS_interface_2399.jpg", "k": 8},
+  {"id": "pic-s3-transport-denied", "series": "PIC", "frame": "Transport_denied_alert.jpg", "k": 8},
+  {"id": "pic-s3-prefix-code", "series": "PIC", "frame": "Compromised_prefix_code.jpg", "k": 8},
+  {"id": "pic-s3-engram", "series": "PIC", "frame": "Data_and_Lore_s_engram_clusters.jpg", "k": 8},
+  {"id": "ld-ockmenic", "series": "LD", "frame": "Ockmenic_9_planetary_data.jpg", "k": 8},
+  {"id": "ld-detrion", "series": "LD", "frame": "Detrion_9_planetary_data.jpg", "k": 8},
+  {"id": "ld-detrion-system", "series": "LD", "frame": "Trynar_shield_diagram.jpg", "k": 8},
+  {"id": "ld-proximity", "series": "LD", "frame": "Proximity_Alert.png", "k": 8}
 ]
