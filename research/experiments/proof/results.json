@@ -3,7 +3,7 @@
     "390": {
       "overflow": false,
       "spilledLabels": 0,
-      "hiddenLabels": 9
+      "hiddenLabels": 0
     },
     "1024": {
       "overflow": false,
@@ -15,28 +15,35 @@
       "spilledLabels": 0,
       "hiddenLabels": 0
     },
-    "axe-tng": [
-      {
-        "id": "region",
-        "impact": "moderate",
-        "nodes": 2,
-        "sample": "Some page content is not contained by landmarks"
-      }
-    ],
-    "axe-voy": [
-      {
-        "id": "region",
-        "impact": "moderate",
-        "nodes": 2,
-        "sample": "Some page content is not contained by landmarks"
-      }
-    ]
+    "axe-tng": [],
+    "axe-ds9": [],
+    "axe-voy": []
+  },
+  "geometry": {
+    "tng": {
+      "sidebar/arm": "10.00 inside 8.07–15",
+      "r_out/arm": "5.00 inside 4.6–6.64",
+      "r_in/arm": "4.00 inside 3.51–5.82",
+      "r_out/sidebar": "0.50 inside 0.39–0.79"
+    },
+    "ds9": {
+      "sidebar/arm": "2.50 inside 1.7–3.44",
+      "r_out/arm": "0.68 above 0.6–0.6",
+      "r_in/arm": "0.34 no canon range",
+      "r_out/sidebar": "0.27 below 0.36–0.36"
+    },
+    "voy": {
+      "sidebar/arm": "2.80 inside 2.04–3.41",
+      "r_out/arm": "1.50 inside 1.33–2.53",
+      "r_in/arm": "0.75 inside 0.52–2.55",
+      "r_out/sidebar": "0.54 inside 0.17–0.8"
+    }
   },
   "docs": {
     "390": {
       "overflow": false,
       "spilledLabels": 0,
-      "hiddenLabels": 11
+      "hiddenLabels": 0
     },
     "1024": {
       "overflow": false,
@@ -52,28 +59,24 @@
       {
         "id": "color-contrast",
         "impact": "serious",
-        "nodes": 10,
-        "sample": "Element has insufficient color contrast of 2.54 (foreground color: #873421, background color: #000000, font size: 12.7pt (16.96px), font wei"
-      },
+        "nodes": 7,
+        "sample": "Element has insufficient color contrast of 4.38 (foreground color: #000000, background color: #1177bb, font size: 9.0pt (12px), font weight:"
+      }
+    ],
+    "axe-ds9": [
       {
-        "id": "region",
-        "impact": "moderate",
-        "nodes": 2,
-        "sample": "Some page content is not contained by landmarks"
+        "id": "color-contrast",
+        "impact": "serious",
+        "nodes": 7,
+        "sample": "Element has insufficient color contrast of 4.38 (foreground color: #000000, background color: #1177bb, font size: 9.0pt (12px), font weight:"
       }
     ],
     "axe-voy": [
       {
         "id": "color-contrast",
         "impact": "serious",
-        "nodes": 11,
-        "sample": "Element has insufficient color contrast of 2.54 (foreground color: #873421, background color: #000000, font size: 12.7pt (16.96px), font wei"
-      },
-      {
-        "id": "region",
-        "impact": "moderate",
-        "nodes": 2,
-        "sample": "Some page content is not contained by landmarks"
+        "nodes": 4,
+        "sample": "Element has insufficient color contrast of 4.38 (foreground color: #000000, background color: #1177bb, font size: 9.0pt (12px), font weight:"
       }
     ]
   }

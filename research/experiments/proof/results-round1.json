@@ -1,0 +1,96 @@
+{
+  "hud": {
+    "390": {
+      "overflow": false,
+      "spilledLabels": 0,
+      "hiddenLabels": 9
+    },
+    "1024": {
+      "overflow": false,
+      "spilledLabels": 0,
+      "hiddenLabels": 0
+    },
+    "1440": {
+      "overflow": false,
+      "spilledLabels": 0,
+      "hiddenLabels": 0
+    },
+    "axe-tng": [
+      {
+        "id": "region",
+        "impact": "moderate",
+        "nodes": 2,
+        "sample": "Some page content is not contained by landmarks"
+      }
+    ],
+    "axe-ds9": "theme missing",
+    "axe-voy": [
+      {
+        "id": "region",
+        "impact": "moderate",
+        "nodes": 2,
+        "sample": "Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  "geometry": {
+    "tng": {
+      "sidebar/arm": "3.13 below 8.07–15",
+      "r_out/arm": "1.00 below 4.6–6.64",
+      "r_in/arm": "0.33 below 3.51–5.82",
+      "r_out/sidebar": "0.32 below 0.39–0.79"
+    },
+    "voy": {
+      "sidebar/arm": "3.13 inside 2.04–3.41",
+      "r_out/arm": "1.00 below 1.33–2.53",
+      "r_in/arm": "0.33 below 0.52–2.55",
+      "r_out/sidebar": "0.32 inside 0.17–0.8"
+    }
+  },
+  "docs": {
+    "390": {
+      "overflow": false,
+      "spilledLabels": 0,
+      "hiddenLabels": 11
+    },
+    "1024": {
+      "overflow": false,
+      "spilledLabels": 0,
+      "hiddenLabels": 0
+    },
+    "1440": {
+      "overflow": false,
+      "spilledLabels": 0,
+      "hiddenLabels": 0
+    },
+    "axe-tng": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nodes": 10,
+        "sample": "Element has insufficient color contrast of 2.54 (foreground color: #873421, background color: #000000, font size: 12.7pt (16.96px), font wei"
+      },
+      {
+        "id": "region",
+        "impact": "moderate",
+        "nodes": 2,
+        "sample": "Some page content is not contained by landmarks"
+      }
+    ],
+    "axe-ds9": "theme missing",
+    "axe-voy": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nodes": 11,
+        "sample": "Element has insufficient color contrast of 2.54 (foreground color: #873421, background color: #000000, font size: 12.7pt (16.96px), font wei"
+      },
+      {
+        "id": "region",
+        "impact": "moderate",
+        "nodes": 2,
+        "sample": "Some page content is not contained by landmarks"
+      }
+    ]
+  }
+}

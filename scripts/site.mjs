@@ -310,7 +310,7 @@ export function site({ themes, roles, type, version, dimmed, blinkSeconds, dim, 
   <p class="muted">Off is an unlit button: present, readable and quiet. Blink alternates lit and dimmed every ${blinkSeconds}s, where dimmed is each channel × ${dim}, snapped to the 0x${snap.toString(16)} grid. With reduced motion it holds lit and marks the end cap with a dashed outline.</p>
   ${h3('In use')}
   <p class="muted">A system readout:</p>
-  <div class="row">${pill('CTX', '42%', { c: 'accent-4', v: 'ok' })}${pill('5H', '8%')}${pill('7D', '91% ↻Tue', { v: 'alert', state: 'blink' })}${pill('Disk', '▓▓▓▓▓▓░░░░ 120G free', { c: 'ok' })}${pill('Model', 'Opus', { c: 'accent-3' })}${pill('BR', 'main', { c: 'accent-2' })}${pill('Diff', 'clean', { c: 'muted', state: 'off' })}</div>
+  <div class="row">${pill('CTX', '42%', { c: 'accent-4', v: 'ok' })}${pill('5H', '8%')}${pill('7D', '91% ↻Tue', { v: 'alert-text', state: 'blink' })}${pill('Disk', '▓▓▓▓▓▓░░░░ 120G free', { c: 'ok' })}${pill('Model', 'Opus', { c: 'accent-3' })}${pill('BR', 'main', { c: 'accent-2' })}${pill('Diff', 'clean', { c: 'muted', state: 'off' })}</div>
   <p class="muted">A navigation row with an alert indicator:</p>
   <div class="row">${pill('Path', '~/code/lcars')}${pill('BR', 'feature', { c: 'accent-2' })}${pill('PR', '#12 APPR', { c: 'accent-4', v: 'ok' })}${pill('Diff', `${span('added', '+12')} ${span('removed', '-3')}`, { c: 'muted' })}${pill('Err', '1', { c: 'alert', ink: 'emphasis-ink' })}</div>
   <p>Terminals draw the caps with the Nerd Font half-circle glyphs U+E0B6 and U+E0B4; see <a href="${REPO}/blob/main/impl/shell/README.md"><code>impl/shell</code></a>.</p>
@@ -391,9 +391,9 @@ lcars_pill accent PATH "$PWD" &amp;&amp; printf '%s\\n' "$lcars_pill_out"</code>
   <div class="elbow"></div>
   <header class="top bar"><h1 class="cut">LCARS Design System</h1><span class="seg"></span><span class="seg stub"></span><span class="seg"></span><span class="seg cap"><span>V${esc(version)}</span></span></header>
   <div class="side"><div class="side-inner">
-    <span class="block accent"><span>DS-${String(SECTIONS.length).padStart(2, '0')}</span></span>
+    <span class="block accent" aria-hidden="true"><span>DS-${String(SECTIONS.length).padStart(2, '0')}</span></span>
     <nav aria-label="Sections">${SECTIONS.map(([id, label], i) => `<a class="block" href="#${id}"><span>${code(i)} ${esc(label)}</span></a>`).join('')}</nav>
-    <span class="block grow"><span>47</span></span>
+    <span class="block grow" aria-hidden="true"><span>47</span></span>
   </div></div>
   <main>
     <div class="controls">

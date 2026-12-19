@@ -32,7 +32,7 @@ main { padding-bottom: calc(var(--bar) * 3); }
 main p, main li { max-width: 42em; text-wrap: pretty; }
 main ul { padding-left: 1.2em; }
 main li::marker { color: var(--lcars-accent); }
-a { color: var(--lcars-accent); }
+a:not([class]) { color: var(--lcars-accent); }
 code, pre { font-family: var(--mono); font-size: 0.85em; }
 pre { overflow-x: auto; padding: var(--bar-s); border-left: var(--tab) solid var(--lcars-frame); margin-left: 0; color: var(--lcars-text); }
 .muted { color: var(--lcars-muted); }

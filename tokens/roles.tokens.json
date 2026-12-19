@@ -103,8 +103,8 @@
       "$value": "{role.data}"
     },
     "removed": {
-      "$description": "A count of removals.",
-      "$value": "{role.alert}"
+      "$description": "A count of removals, as text.",
+      "$value": "{role.alert-text}"
     },
     "accent-2": {
       "$description": "Second identity color.",

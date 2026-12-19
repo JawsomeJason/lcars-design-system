@@ -99,7 +99,7 @@ case ${LCARS_THEME:-${LCARS_PALETTE:-tng}} in
     lcars_ok='153;204;221'
     lcars_warning='221;119;34'
     lcars_added='68;255;238'
-    lcars_removed='147;0;33'
+    lcars_removed='205;71;79'
     lcars_accent_2='153;136;187'
     lcars_accent_3='170;119;68'
     lcars_accent_4='102;136;238'
@@ -129,7 +129,7 @@ case ${LCARS_THEME:-${LCARS_PALETTE:-tng}} in
         ok) lcars_rgb_out='153;204;221' ;;
         warning) lcars_rgb_out='221;119;34' ;;
         added) lcars_rgb_out='68;255;238' ;;
-        removed) lcars_rgb_out='147;0;33' ;;
+        removed) lcars_rgb_out='205;71;79' ;;
         accent-2) lcars_rgb_out='153;136;187' ;;
         accent-3) lcars_rgb_out='170;119;68' ;;
         accent-4) lcars_rgb_out='102;136;238' ;;
@@ -231,7 +231,7 @@ case ${LCARS_THEME:-${LCARS_PALETTE:-tng}} in
     lcars_ok='68;204;238'
     lcars_warning='204;153;102'
     lcars_added='68;204;238'
-    lcars_removed='191;0;0'
+    lcars_removed='222;53;40'
     lcars_accent_2='51;153;204'
     lcars_accent_3='17;119;187'
     lcars_accent_4='255;255;153'
@@ -261,7 +261,7 @@ case ${LCARS_THEME:-${LCARS_PALETTE:-tng}} in
         ok) lcars_rgb_out='68;204;238' ;;
         warning) lcars_rgb_out='204;153;102' ;;
         added) lcars_rgb_out='68;204;238' ;;
-        removed) lcars_rgb_out='191;0;0' ;;
+        removed) lcars_rgb_out='222;53;40' ;;
         accent-2) lcars_rgb_out='51;153;204' ;;
         accent-3) lcars_rgb_out='17;119;187' ;;
         accent-4) lcars_rgb_out='255;255;153' ;;
@@ -363,7 +363,7 @@ case ${LCARS_THEME:-${LCARS_PALETTE:-tng}} in
     lcars_ok='136;187;221'
     lcars_warning='204;136;119'
     lcars_added='204;204;153'
-    lcars_removed='135;52;33'
+    lcars_removed='181;93;73'
     lcars_accent_2='238;187;119'
     lcars_accent_3='187;204;221'
     lcars_accent_4='136;187;221'
@@ -393,7 +393,7 @@ case ${LCARS_THEME:-${LCARS_PALETTE:-tng}} in
         ok) lcars_rgb_out='136;187;221' ;;
         warning) lcars_rgb_out='204;136;119' ;;
         added) lcars_rgb_out='204;204;153' ;;
-        removed) lcars_rgb_out='135;52;33' ;;
+        removed) lcars_rgb_out='181;93;73' ;;
         accent-2) lcars_rgb_out='238;187;119' ;;
         accent-3) lcars_rgb_out='187;204;221' ;;
         accent-4) lcars_rgb_out='136;187;221' ;;
