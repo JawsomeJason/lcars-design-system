@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Elbow construction experiment</title>
+<style>
+  /* Two canon geometries from research/canon/measurements.json, scaled to a 400 px wide elbow. */
+  .tng { --arm: 28px; --sidebar: 234px; --r-out: 176px; --r-in: 98px; }
+  .voy { --arm: 58px; --sidebar: 198px; --r-out: 80px; --r-in: 30px; }
+  body { margin: 0; font: 14px system-ui; color: #fff; background: #111; }
+  .row { display: flex; gap: 24px; padding: 24px; }
+  /* Stripes behind every elbow: a painted cutout shows as a black patch, a real one shows stripes. */
+  .stage { padding: 20px; background: repeating-linear-gradient(45deg, #2a4a8a 0 10px, #1a2a4a 10px 20px); }
+  .elbow { --c: #ff9966; --bg: #000; width: 400px; height: 300px; position: relative; }
+
+  /* A: today's docs/lcars.css. Outer radius clips the box; a pseudo-element paints the page color over the inside corner. */
+  .a { background: var(--c); border-start-start-radius: var(--r-out); }
+  .a::after { content: ""; position: absolute; inset: var(--arm) 0 0 var(--sidebar); background: var(--bg); border-start-start-radius: var(--r-in); }
+
+  /* B: inline SVG, path computed from the same numbers (see the script). */
+  .b svg { display: block; }
+
+  /* C: clip-path shape(), one path with an arc per corner; the inside is truly transparent. */
+  .c { background: var(--c);
+    clip-path: shape(from 0 var(--r-out), arc to var(--r-out) 0 of var(--r-out) cw, hline to 100%, vline to var(--arm),
+      hline to calc(var(--sidebar) + var(--r-in)), arc to var(--sidebar) calc(var(--arm) + var(--r-in)) of var(--r-in) ccw,
+      vline to 100%, hline to 0, close); }
+
+  /* D: backgrounds only. Two solid layers paint the arm and the leg, a radial layer paints the fillet,
+     and border-radius clips the outer corner. No pseudo-element, no clip, no JS. */
+  .d { border-start-start-radius: var(--r-out);
+    background:
+      radial-gradient(circle at 100% 100%, transparent calc(var(--r-in) - 0.5px), var(--c) var(--r-in)) var(--sidebar) var(--arm) / var(--r-in) var(--r-in) no-repeat,
+      linear-gradient(var(--c) 0 0) 0 0 / 100% var(--arm) no-repeat,
+      linear-gradient(var(--c) 0 0) 0 0 / var(--sidebar) 100% no-repeat; }
+
+  /* E: corner-shape. A box cannot scoop an inside corner of an L, so the fillet is its own square
+     with a scooped corner, laid over an arm-and-leg background like D's. */
+  .e { border-start-start-radius: var(--r-out);
+    background: linear-gradient(var(--c) 0 0) 0 0 / 100% var(--arm) no-repeat, linear-gradient(var(--c) 0 0) 0 0 / var(--sidebar) 100% no-repeat; }
+  .e > i { position: absolute; left: var(--sidebar); top: var(--arm); width: var(--r-in); height: var(--r-in); background: var(--c);
+    border-end-end-radius: var(--r-in); corner-shape: scoop; }
+</style>
+<body>
+  <script>
+    const variants = ['a', 'b', 'c', 'd', 'e'];
+    for (const geo of ['tng', 'voy']) {
+      const row = document.body.appendChild(document.createElement('div'));
+      row.className = `row ${geo}`;
+      for (const v of variants) {
+        const stage = row.appendChild(document.createElement('div'));
+        stage.className = 'stage';
+        stage.dataset.id = `${geo}-${v}`;
+        const el = stage.appendChild(document.createElement('div'));
+        el.className = `elbow ${v}`;
+        if (v === 'e') el.appendChild(document.createElement('i'));
+      }
+    }
+    // B needs the numbers in px: read them back from the computed style, as a component would.
+    for (const el of document.querySelectorAll('.elbow.b')) {
+      const cs = getComputedStyle(el);
+      const n = (p) => parseFloat(cs.getPropertyValue(p));
+      const [a, s, ro, ri, w, h] = [n('--arm'), n('--sidebar'), n('--r-out'), n('--r-in'), 400, 300];
+      const d = `M0 ${ro}A${ro} ${ro} 0 0 1 ${ro} 0H${w}V${a}H${s + ri}A${ri} ${ri} 0 0 0 ${s} ${a + ri}V${h}H0Z`;
+      el.innerHTML = `<svg width="${w}" height="${h}" aria-hidden="true"><path d="${d}" fill="#ff9966"/></svg>`;
+    }
+    window.support = {
+      shape: CSS.supports('clip-path', 'shape(from 0 0, line to 100% 100%)'),
+      cornerShape: CSS.supports('corner-shape', 'scoop'),
+      textBox: CSS.supports('text-box', 'trim-both cap alphabetic'),
+      containerUnits: CSS.supports('width', '1cqi'),
+    };
+  </script>
+</body>
+</html>
