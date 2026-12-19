@@ -7,6 +7,7 @@
   --lcars-bg: #000000; --lcars-bg-dim: #000000;
   --lcars-ink: #000000; --lcars-ink-dim: #000000;
   --lcars-frame: #ea9c72; --lcars-frame-dim: #663333;
+  --lcars-frame-ink: #000000; --lcars-frame-ink-dim: #000000;
   --lcars-block: #baa4e5; --lcars-block-dim: #333366;
   --lcars-accent: #9571c6; --lcars-accent-dim: #333366;
   --lcars-stub: #eb943a; --lcars-stub-dim: #663300;
@@ -38,6 +39,7 @@
   --lcars-bg: #f2f0ea; --lcars-bg-dim: #666666;
   --lcars-ink: #000000; --lcars-ink-dim: #000000;
   --lcars-frame: #ea9c72; --lcars-frame-dim: #663333;
+  --lcars-frame-ink: #000000; --lcars-frame-ink-dim: #000000;
   --lcars-block: #baa4e5; --lcars-block-dim: #333366;
   --lcars-accent: #9571c6; --lcars-accent-dim: #333366;
   --lcars-stub: #eb943a; --lcars-stub-dim: #663300;
@@ -69,6 +71,7 @@
   --lcars-bg: #ffffff; --lcars-bg-dim: #666666;
   --lcars-ink: #ffffff; --lcars-ink-dim: #666666;
   --lcars-frame: #000000; --lcars-frame-dim: #000000;
+  --lcars-frame-ink: #ffffff; --lcars-frame-ink-dim: #666666;
   --lcars-block: #000000; --lcars-block-dim: #000000;
   --lcars-accent: #000000; --lcars-accent-dim: #000000;
   --lcars-stub: #000000; --lcars-stub-dim: #000000;
@@ -101,6 +104,7 @@
   --lcars-bg: #000000; --lcars-bg-dim: #000000;
   --lcars-ink: #000000; --lcars-ink-dim: #000000;
   --lcars-frame: #e4a166; --lcars-frame-dim: #663333;
+  --lcars-frame-ink: #000000; --lcars-frame-ink-dim: #000000;
   --lcars-block: #abadd6; --lcars-block-dim: #333366;
   --lcars-accent: #d1e680; --lcars-accent-dim: #666633;
   --lcars-stub: #d79e68; --lcars-stub-dim: #663333;
@@ -132,6 +136,7 @@
   --lcars-bg: #f2f0ea; --lcars-bg-dim: #666666;
   --lcars-ink: #000000; --lcars-ink-dim: #000000;
   --lcars-frame: #e4a166; --lcars-frame-dim: #663333;
+  --lcars-frame-ink: #000000; --lcars-frame-ink-dim: #000000;
   --lcars-block: #abadd6; --lcars-block-dim: #333366;
   --lcars-accent: #d1e680; --lcars-accent-dim: #666633;
   --lcars-stub: #d79e68; --lcars-stub-dim: #663333;
@@ -163,6 +168,7 @@
   --lcars-bg: #ffffff; --lcars-bg-dim: #666666;
   --lcars-ink: #ffffff; --lcars-ink-dim: #666666;
   --lcars-frame: #000000; --lcars-frame-dim: #000000;
+  --lcars-frame-ink: #ffffff; --lcars-frame-ink-dim: #666666;
   --lcars-block: #000000; --lcars-block-dim: #000000;
   --lcars-accent: #000000; --lcars-accent-dim: #000000;
   --lcars-stub: #000000; --lcars-stub-dim: #000000;
@@ -195,6 +201,7 @@
   --lcars-bg: #000000; --lcars-bg-dim: #000000;
   --lcars-ink: #000000; --lcars-ink-dim: #000000;
   --lcars-frame: #aa7744; --lcars-frame-dim: #333333;
+  --lcars-frame-ink: #000000; --lcars-frame-ink-dim: #000000;
   --lcars-block: #9988bb; --lcars-block-dim: #333333;
   --lcars-accent: #99ccdd; --lcars-accent-dim: #336666;
   --lcars-stub: #dd7722; --lcars-stub-dim: #663300;
@@ -226,6 +233,7 @@
   --lcars-bg: #eeeeee; --lcars-bg-dim: #666666;
   --lcars-ink: #000000; --lcars-ink-dim: #000000;
   --lcars-frame: #aa7744; --lcars-frame-dim: #333333;
+  --lcars-frame-ink: #000000; --lcars-frame-ink-dim: #000000;
   --lcars-block: #9988bb; --lcars-block-dim: #333333;
   --lcars-accent: #99ccdd; --lcars-accent-dim: #336666;
   --lcars-stub: #dd7722; --lcars-stub-dim: #663300;
@@ -257,6 +265,7 @@
   --lcars-bg: #ffffff; --lcars-bg-dim: #666666;
   --lcars-ink: #ffffff; --lcars-ink-dim: #666666;
   --lcars-frame: #000000; --lcars-frame-dim: #000000;
+  --lcars-frame-ink: #ffffff; --lcars-frame-ink-dim: #666666;
   --lcars-block: #000000; --lcars-block-dim: #000000;
   --lcars-accent: #000000; --lcars-accent-dim: #000000;
   --lcars-stub: #000000; --lcars-stub-dim: #000000;
@@ -289,6 +298,7 @@
   --lcars-bg: #000000; --lcars-bg-dim: #000000;
   --lcars-ink: #000000; --lcars-ink-dim: #000000;
   --lcars-frame: #ff9911; --lcars-frame-dim: #663300;
+  --lcars-frame-ink: #000000; --lcars-frame-ink-dim: #000000;
   --lcars-block: #ffcc99; --lcars-block-dim: #666633;
   --lcars-accent: #ffeecc; --lcars-accent-dim: #666666;
   --lcars-stub: #ff7700; --lcars-stub-dim: #663300;
@@ -320,6 +330,7 @@
   --lcars-bg: #f2f0ea; --lcars-bg-dim: #666666;
   --lcars-ink: #000000; --lcars-ink-dim: #000000;
   --lcars-frame: #ff9911; --lcars-frame-dim: #663300;
+  --lcars-frame-ink: #000000; --lcars-frame-ink-dim: #000000;
   --lcars-block: #ffcc99; --lcars-block-dim: #666633;
   --lcars-accent: #ffeecc; --lcars-accent-dim: #666666;
   --lcars-stub: #ff7700; --lcars-stub-dim: #663300;
@@ -351,6 +362,7 @@
   --lcars-bg: #ffffff; --lcars-bg-dim: #666666;
   --lcars-ink: #ffffff; --lcars-ink-dim: #666666;
   --lcars-frame: #000000; --lcars-frame-dim: #000000;
+  --lcars-frame-ink: #ffffff; --lcars-frame-ink-dim: #666666;
   --lcars-block: #000000; --lcars-block-dim: #000000;
   --lcars-accent: #000000; --lcars-accent-dim: #000000;
   --lcars-stub: #000000; --lcars-stub-dim: #000000;
@@ -383,6 +395,7 @@
   --lcars-bg: #000000; --lcars-bg-dim: #000000;
   --lcars-ink: #000000; --lcars-ink-dim: #000000;
   --lcars-frame: #1177bb; --lcars-frame-dim: #003333;
+  --lcars-frame-ink: #ffffff; --lcars-frame-ink-dim: #666666;
   --lcars-block: #3399cc; --lcars-block-dim: #003366;
   --lcars-accent: #44ccee; --lcars-accent-dim: #336666;
   --lcars-stub: #cc9966; --lcars-stub-dim: #663333;
@@ -414,6 +427,7 @@
   --lcars-bg: #eeeeee; --lcars-bg-dim: #666666;
   --lcars-ink: #000000; --lcars-ink-dim: #000000;
   --lcars-frame: #1177bb; --lcars-frame-dim: #003333;
+  --lcars-frame-ink: #ffffff; --lcars-frame-ink-dim: #666666;
   --lcars-block: #3399cc; --lcars-block-dim: #003366;
   --lcars-accent: #44ccee; --lcars-accent-dim: #336666;
   --lcars-stub: #cc9966; --lcars-stub-dim: #663333;
@@ -445,6 +459,7 @@
   --lcars-bg: #ffffff; --lcars-bg-dim: #666666;
   --lcars-ink: #ffffff; --lcars-ink-dim: #666666;
   --lcars-frame: #000000; --lcars-frame-dim: #000000;
+  --lcars-frame-ink: #ffffff; --lcars-frame-ink-dim: #666666;
   --lcars-block: #000000; --lcars-block-dim: #000000;
   --lcars-accent: #000000; --lcars-accent-dim: #000000;
   --lcars-stub: #000000; --lcars-stub-dim: #000000;
@@ -477,6 +492,7 @@
   --lcars-bg: #111419; --lcars-bg-dim: #000000;
   --lcars-ink: #111419; --lcars-ink-dim: #000000;
   --lcars-frame: #6d748c; --lcars-frame-dim: #333333;
+  --lcars-frame-ink: #ffffff; --lcars-frame-ink-dim: #666666;
   --lcars-block: #9ea5ba; --lcars-block-dim: #333333;
   --lcars-accent: #37a6d1; --lcars-accent-dim: #003366;
   --lcars-stub: #ff977b; --lcars-stub-dim: #663333;
@@ -508,6 +524,7 @@
   --lcars-bg: #f2f0ea; --lcars-bg-dim: #666666;
   --lcars-ink: #111419; --lcars-ink-dim: #000000;
   --lcars-frame: #6d748c; --lcars-frame-dim: #333333;
+  --lcars-frame-ink: #ffffff; --lcars-frame-ink-dim: #666666;
   --lcars-block: #9ea5ba; --lcars-block-dim: #333333;
   --lcars-accent: #37a6d1; --lcars-accent-dim: #003366;
   --lcars-stub: #ff977b; --lcars-stub-dim: #663333;
@@ -539,6 +556,7 @@
   --lcars-bg: #ffffff; --lcars-bg-dim: #666666;
   --lcars-ink: #ffffff; --lcars-ink-dim: #666666;
   --lcars-frame: #000000; --lcars-frame-dim: #000000;
+  --lcars-frame-ink: #ffffff; --lcars-frame-ink-dim: #666666;
   --lcars-block: #000000; --lcars-block-dim: #000000;
   --lcars-accent: #000000; --lcars-accent-dim: #000000;
   --lcars-stub: #000000; --lcars-stub-dim: #000000;
@@ -571,6 +589,7 @@
   --lcars-bg: #000000; --lcars-bg-dim: #000000;
   --lcars-ink: #000000; --lcars-ink-dim: #000000;
   --lcars-frame: #bbccdd; --lcars-frame-dim: #336666;
+  --lcars-frame-ink: #000000; --lcars-frame-ink-dim: #000000;
   --lcars-block: #eebb77; --lcars-block-dim: #663333;
   --lcars-accent: #eeaa66; --lcars-accent-dim: #663333;
   --lcars-stub: #cc8877; --lcars-stub-dim: #663333;
@@ -602,6 +621,7 @@
   --lcars-bg: #eeeeee; --lcars-bg-dim: #666666;
   --lcars-ink: #000000; --lcars-ink-dim: #000000;
   --lcars-frame: #bbccdd; --lcars-frame-dim: #336666;
+  --lcars-frame-ink: #000000; --lcars-frame-ink-dim: #000000;
   --lcars-block: #eebb77; --lcars-block-dim: #663333;
   --lcars-accent: #eeaa66; --lcars-accent-dim: #663333;
   --lcars-stub: #cc8877; --lcars-stub-dim: #663333;
@@ -633,6 +653,7 @@
   --lcars-bg: #ffffff; --lcars-bg-dim: #666666;
   --lcars-ink: #ffffff; --lcars-ink-dim: #666666;
   --lcars-frame: #000000; --lcars-frame-dim: #000000;
+  --lcars-frame-ink: #ffffff; --lcars-frame-ink-dim: #666666;
   --lcars-block: #000000; --lcars-block-dim: #000000;
   --lcars-accent: #000000; --lcars-accent-dim: #000000;
   --lcars-stub: #000000; --lcars-stub-dim: #000000;

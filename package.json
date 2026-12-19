@@ -9,6 +9,7 @@
     "design-tokens",
     "css"
   ],
+  "license": "MIT",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -44,7 +45,8 @@
     "docs",
     "impl",
     "README.md",
-    "CHANGELOG.md"
+    "CHANGELOG.md",
+    "LICENSE"
   ],
   "scripts": {
     "build": "node scripts/build.mjs",

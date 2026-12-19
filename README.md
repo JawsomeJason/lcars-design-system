@@ -141,3 +141,8 @@ LCARS (Library Computer Access/Retrieval System) was designed by Michael Okuda f
 Next Generation and is the property of Paramount. This is a fan project, not affiliated with or
 endorsed by Paramount. Theme colors come from the thejase.com LCARS lab: measured from screen
 captures and Blu-ray frames, or reconstructed by thelcars.com; each theme file cites its sources.
+
+## License
+
+MIT, in `LICENSE`. The license covers the code and tokens only. It grants no rights in the LCARS
+or Star Trek trademarks, which belong to Paramount.

@@ -82,7 +82,7 @@ export function site({ themes, roles, type, version, dimmed, blinkSeconds, dim, 
     const vars = [`--c:var(--lcars-${c})`, `--cd:var(--lcars-${c}-dim)`];
     if (v) vars.push(`--vc:var(--lcars-${v})`);
     if (ink) vars.push(`--pi:var(--lcars-${ink})`);
-    return `<span class="pill${state ? ' ' + state : ''}" style="${vars.join(';')}"><span class="label">${esc(label)}</span><span class="value">${value}</span><span class="end"></span></span>`;
+    return `<span class="pill${state ? ' ' + state : ''}"${state === 'off' ? ' aria-disabled="true"' : ''} style="${vars.join(';')}"><span class="label">${esc(label)}</span><span class="value">${value}</span><span class="end"></span></span>`;
   };
   const span = (role, text) => `<span style="color:var(--lcars-${role})">${esc(text)}</span>`;
   const sh = (i) => `<h2 class="sh"><span class="cut">${esc(SECTIONS[i][1])}</span><span class="seg"></span><span class="seg cap"><span>${code(i)}</span></span></h2>`;

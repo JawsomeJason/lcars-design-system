@@ -59,25 +59,18 @@
       {
         "id": "color-contrast",
         "impact": "serious",
-        "nodes": 7,
-        "sample": "Element has insufficient color contrast of 4.38 (foreground color: #000000, background color: #1177bb, font size: 9.0pt (12px), font weight:"
+        "nodes": 3,
+        "sample": "Element has insufficient color contrast of 3.65 (foreground color: #ffff99, background color: #ff2200, font size: 11.9pt (15.872px), font we"
       }
     ],
     "axe-ds9": [
       {
         "id": "color-contrast",
         "impact": "serious",
-        "nodes": 7,
-        "sample": "Element has insufficient color contrast of 4.38 (foreground color: #000000, background color: #1177bb, font size: 9.0pt (12px), font weight:"
+        "nodes": 3,
+        "sample": "Element has insufficient color contrast of 3.65 (foreground color: #ffff99, background color: #ff2200, font size: 11.9pt (15.872px), font we"
       }
     ],
-    "axe-voy": [
-      {
-        "id": "color-contrast",
-        "impact": "serious",
-        "nodes": 4,
-        "sample": "Element has insufficient color contrast of 4.38 (foreground color: #000000, background color: #1177bb, font size: 9.0pt (12px), font weight:"
-      }
-    ]
+    "axe-voy": []
   }
 }

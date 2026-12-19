@@ -61,7 +61,7 @@ body:has(> .frame) { margin: 0; background: var(--lcars-bg); }
   border-radius: 0 100vmax 100vmax 0;
   display: flex; align-items: flex-end; justify-content: flex-end;
   padding: 0 calc(var(--h) * 0.5) var(--inset) calc(var(--h) * 0.25);
-  color: var(--lcars-ink);
+  color: var(--lcars-frame-ink);
   font: 400 max(min(0.75rem, calc(var(--h) * 0.8)), calc(var(--h) * 0.45)) / 1 var(--display);
   letter-spacing: -0.025em;
 }

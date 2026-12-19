@@ -7,6 +7,11 @@ Versions follow the rules in the README's "Versions" section.
 Canon geometry and a publishable package. Breaking below 1.0: a color changes, CSS paths move and
 the default geometry changes.
 
+- **License.** MIT, in `LICENSE`, with a note that the LCARS and Star Trek trademarks belong to
+  Paramount. `package.json` sets `"license": "MIT"`.
+- **`frame-ink` role.** End cap labels use `frame-ink`, which aliases `ink`. `nem` and `pic` set it
+  to white, which lifts their caps from 4.38:1 and 3.97:1 to 4.79:1 and 4.64:1.
+- **Off pills.** The docs mark off pills `aria-disabled="true"`.
 - **Geometry per theme.** Each theme sets `arm`, `sidebar`, `r-out`, `r-in` and `gap` in units u,
   in its token file under `geometry`, in `dist/tokens.json` and as `--lcars-arm` and its siblings
   in `css/roles.css`. TNG, the default, takes its measured thin arm, with a sidebar of 10 arms and radii

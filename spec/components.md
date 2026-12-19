@@ -77,3 +77,5 @@ takes the round end itself.
 
 `.seg.cap` is at least 1.5 bars wide and grows to fit its label. The label is 0.45 of the bar
 height, at least 0.75rem, but never taller than 0.8 of the bar, so a thin TNG bar still holds it.
+The label is in `frame-ink`, which is `ink` unless a theme sets it. `nem` and `pic` set white,
+because their dark frames give `ink` less than 4.5:1.

@@ -43,8 +43,8 @@ and `results.json` holds this round's.
 | HUD labels hidden at 390 px      | 9                          | 0                              |
 | Docs labels hidden at 390 px     | 11                         | 0                              |
 | HUD axe, TNG, DS9 and VOY        | 1 moderate `region` each   | None                           |
-| Docs axe `color-contrast`, TNG   | 10 nodes                   | 7 nodes                        |
-| Docs axe `color-contrast`, VOY   | 11 nodes, incl. `#873421` text | 4 nodes                    |
+| Docs axe `color-contrast`, TNG   | 10 nodes                   | 3 nodes                        |
+| Docs axe `color-contrast`, VOY   | 11 nodes, incl. `#873421` text | None                       |
 | Docs axe `region`                | 2 nodes                    | None                           |
 
 The TNG ratios are 10 sidebar per arm (canon 8.1 to 15), 5 outer radius per arm (4.6 to 6.6),
@@ -52,20 +52,16 @@ The TNG ratios are 10 sidebar per arm (canon 8.1 to 15), 5 outer radius per arm 
 radius is 0.6 arms, as measured. Its other measurement, 0.36 sidebars, disagrees with that, so the
 rendered 0.24 sidebars falls below it.
 
-The docs' remaining contrast nodes all predate this round:
+The 3 remaining TNG nodes predate this round. They are the pill's emphasis ink `#ffff99` on the TNG
+alert red, at 3.65:1. Off pills are marked `aria-disabled`, so axe no longer counts their 1.66:1
+label. The `nem` and `pic` end caps take the new `frame-ink` role, white, at 4.79:1 and 4.64:1.
 
-- The pill's off state draws black on `#333333`, at 1.66:1.
-- The pill's emphasis ink `#ffff99` on the TNG alert red is 3.65:1.
-- The end caps of the `nem` and `pic` mini panels draw their ink on the frame color, at 4.38:1 and 3.97:1.
+## Decisions
 
-## Decisions for Jason
+Jason decided the round 2 taste calls:
 
-- **Pill off state.** The off pill's label is black on the unlit gray at 1.66:1, by design.
-  Recommendation: keep it, and mark off pills `aria-disabled`, so the dim reads as a state rather
-  than as text.
-- **License.** The package has no license, so publishing it gives no one the right to use it.
-  Recommendation: MIT for the code and tokens, stating that the LCARS name and look belong to
-  Paramount.
-- **FC frames.** Re-measuring `fc` needs Blu-ray captures that no script can fetch.
-  Recommendation: drop five LCARS frames from the Blu-ray into `reference/frames/`, list them in
-  `research/canon/frames.json`, and rerun the round 1 scripts.
+- **Pill off state.** Off pills keep the 1.66:1 label and carry `aria-disabled="true"`.
+- **License.** MIT, with the Paramount trademark note, in `LICENSE`.
+- **End cap ink.** The `nem` and `pic` caps reach 4.5:1 now, through `frame-ink`.
+- **FC.** `fc` stays unchanged until Blu-ray frames are in `reference/frames/`. Then list them in
+  `research/canon/frames.json` and rerun the round 1 scripts.

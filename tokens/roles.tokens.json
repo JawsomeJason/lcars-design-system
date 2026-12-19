@@ -11,8 +11,12 @@
       "$value": "{theme}"
     },
     "frame": {
-      "$description": "Elbows, top and bottom bars. Never carries text.",
+      "$description": "Elbows, top and bottom bars. Carries text only in end caps, in frame-ink.",
       "$value": "{theme}"
+    },
+    "frame-ink": {
+      "$description": "Text on the frame: end cap labels.",
+      "$value": "{role.ink}"
     },
     "block": {
       "$description": "Sidebar blocks and buttons. Carries ink.",

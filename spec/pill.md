@@ -32,7 +32,8 @@ change color part-way, as when a count of additions in `added` sits next to remo
 
 - **Lit** is the default.
 - **Off** is an unlit button: present, readable, and quiet. Use it for a reading that exists but
-  carries no news, such as "no changes".
+  carries no news, such as "no changes". Mark an off pill `aria-disabled="true"`. Its label is
+  1.66:1 on `unlit` by design, and WCAG exempts disabled controls from the contrast minimum.
 - **Blink** alternates the block between lit and dimmed every `state.blink-period` (one period lit,
   the next dimmed). Dimmed is the lit color with each channel multiplied by `state.dim` (0.4), then
   rounded to the nearest multiple of `state.dim-snap` (0.2 of full range), so a dimmed color stays

@@ -41,6 +41,17 @@
         "hex": "#6d748c"
       }
     },
+    "frame-ink": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "hex": "#ffffff"
+      }
+    },
     "block": {
       "$value": {
         "colorSpace": "srgb",
