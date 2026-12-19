@@ -30,8 +30,8 @@ into `docs/`, which GitHub Pages serves from `main`.
 Tokens use the [Design Tokens Community Group format](https://www.designtokens.org/tr/drafts/format/)
 (`$value`, `$type`). Themes: `tng` (default), `pic`, `voy`, `fc`, `nem` and `ld`, measured or reconstructed
 in the thejase.com LCARS lab; each file cites its sources. Modes: `dark` (default), `light`, `print`.
-Canon scope is TNG, DS9 and VOY; `pic`, `fc`, `nem` and `ld` ship unchanged outside it, and
-[`spec/canon.md`](spec/canon.md) measures how far each sits from its own frames.
+Canon scope is TNG, DS9 and VOY. The `pic`, `fc`, `nem` and `ld` themes ship unchanged outside it,
+and [`spec/canon.md`](spec/canon.md) measures how far each sits from its own frames.
 
 ## Implementations
 
@@ -105,8 +105,9 @@ sh demo/pills.sh         # look at it
 npm run audit            # gap audit
 ```
 
-To rerun the canon measurements, fetch the frames and fonts first (they stay out of git), then run
-the scripts under `research/` with Python 3, Pillow and NumPy:
+The frames and fonts stay out of git. To rerun the canon measurements, fetch them first, then run
+the scripts under `research/` with Python 3, Pillow and NumPy. `python3 -I` skips user site-packages,
+so install Pillow and NumPy into the interpreter itself or into an active venv:
 
 ```sh
 node research/fetch.mjs

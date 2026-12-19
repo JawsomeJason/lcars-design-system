@@ -233,7 +233,7 @@ export function site({ themes, roles, type, version, dimmed, blinkSeconds, dim, 
   };
   const erasSection = `<section id="eras">${sh(2)}
   <p class="lede">Okuda imagined panels that reconfigure themselves, so each era repainted the same grammar. A theme is one era’s colors, assigned to every role. Choose one and the whole page repaints.</p>
-  <p>Canon scope is The Next Generation, Deep Space Nine and Voyager. The Picard, First Contact, Nemesis and Lower Decks themes ship outside it; <code>spec/canon.md</code> measures how far each sits from its own frames.</p>
+  <p>Canon scope is The Next Generation, Deep Space Nine and Voyager. The Picard, First Contact, Nemesis and Lower Decks themes ship outside it, and <code>spec/canon.md</code> measures how far each sits from its own frames.</p>
   <div class="panels">${eras.map(eraCard).join('\n')}
   </div>
 </section>`;
