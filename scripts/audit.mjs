@@ -20,7 +20,7 @@ const handWrittenConsumers = {
 const usedBy = (role) =>
   Object.entries(handWrittenConsumers)
     .filter(([file, src]) =>
-      file.endsWith('.sh') ? new RegExp(`lcars_pill(_\\w+)? ${role}\\b`).test(src) : src.includes(`--lcars-${role})`) || src.includes(`--lcars-${role},`))
+      file.endsWith('.sh') ? new RegExp(`lcars_pill(_\\w+)? ${role}\\b`).test(src) : src.includes(`--lcars-${role})`) || src.includes(`--lcars-${role},`) || src.includes(`'${role}'`))
     .map(([file]) => file);
 const unused = roleNames.filter((r) => usedBy(r).length === 0);
 
@@ -31,8 +31,10 @@ for (let i = 0; i < roleNames.length; i++)
     if (resolved.every((m) => m[roleNames[i]] === m[roleNames[j]])) duplicates.push([roleNames[i], roleNames[j]]);
 
 const hardCoded = [];
-css.split('\n').forEach((line, i) => {
-  const decl = line.replace(/\/\*.*?\*\//g, '');
+const cssCode = css.replace(/\/\*[\s\S]*?\*\//g, (c) => c.replace(/[^\n]/g, ''));
+const cssLines = css.split('\n');
+cssCode.split('\n').forEach((decl, i) => {
+  const line = cssLines[i];
   for (const m of decl.matchAll(/#[0-9a-f]{3,8}\b|(?<![\w-])(?:white|black)(?![\w-])|rgba?\(/gi))
     hardCoded.push({ line: i + 1, kind: 'color', value: m[0], text: line.trim().slice(0, 90) });
   if (/^\s*--u:/.test(decl) || /@media/.test(decl)) return;
@@ -63,6 +65,7 @@ const canonDrift = Object.entries(spec).map(([ratio, value]) => ({
     Object.entries(canon).map(([series, r]) => {
       const range = r[ratio];
       if (!range) return [series, 'no data'];
+      if (!Number.isFinite(value)) return [series, 'no spec'];
       const [lo, hi, n] = range;
       const verdict = value < lo ? 'below' : value > hi ? 'above' : 'inside';
       return [series, `${verdict} ${lo}–${hi} (n=${n})`];

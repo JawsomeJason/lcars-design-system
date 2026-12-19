@@ -57,6 +57,7 @@ def region(spec):
     img = load(spec["frame"])
     x, y, w, h = spec["crop"]
     crop = img[y : y + h, x : x + w]
+    h, w = crop.shape[:2]
     sx, sy = spec["seed"][0] - x, spec["seed"][1] - y
     turn = spec["turn"]
     if turn[0] == "b":

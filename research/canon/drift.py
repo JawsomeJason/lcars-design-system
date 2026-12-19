@@ -63,7 +63,7 @@ def main():
             rows.append({
                 "role": role, "theme": roles[role], "canon": best, "hue": round(gap),
                 "dL": round(100 * (t[0] - c[0])), "dE": round(100 * math.hypot(t[1] - c[1], t[2] - c[2])),
-                "drift": gap > DRIFT,
+                "drift": gap > DRIFT and math.hypot(*t[1:]) >= 0.03,
             })
         missing = sorted({c for c in canon if c not in near and math.hypot(*oklab(c)[1:]) > 0.05})
         out[theme] = {"roles": rows, "missing": missing,
