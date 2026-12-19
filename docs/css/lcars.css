@@ -1,7 +1,4 @@
-/* LCARS components: the geometry of spec/anatomy.md, colored by the role variables in roles.css
-   (generated). Scope a theme and mode with data-theme and data-mode on any element. Every length is a
-   multiple of the unit u. State changes are hard cuts. index.css loads this file in the layer
-   lcars.components. */
+/* Scope a theme and mode with data-theme and data-mode on any element. */
 
 :root {
   --u: clamp(0.0625rem, 0.025rem + 0.09cqi, 0.109375rem);
@@ -15,8 +12,6 @@
   --mono: ui-monospace, "SF Mono", Menlo, monospace;
 }
 
-/* Geometry per frame, from the theme's --lcars-arm, --lcars-sidebar, --lcars-r-out, --lcars-r-in and
-   --lcars-gap (units u, in roles.css), scaled by --k. The fallbacks are TNG's. */
 .frame, .panel {
   --k: 1;
   --bar: calc(var(--lcars-arm, 12) * var(--k) * var(--u));
@@ -82,7 +77,6 @@ body:has(> .frame) { margin: 0; background: var(--lcars-bg); }
   color: var(--lcars-text);
 }
 .frame { padding: var(--gap) max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left)); min-height: 100dvh; }
-/* The elbow paints only its own shape: arm, sidebar and the inner fillet, so any ground shows through. */
 .elbow {
   --c: var(--lcars-frame);
   grid-area: 1 / 1 / 3 / 3;
@@ -94,9 +88,7 @@ body:has(> .frame) { margin: 0; background: var(--lcars-bg); }
 }
 .frame > .top, .panel > .top { grid-area: 1 / 3 / 3 / 4; align-items: start; height: auto; --h: var(--bar); --track: -0.06em; }
 .frame > .top > .seg, .panel > .top > .seg { height: var(--bar); }
-/* The title hangs from the arm: cap top on the arm's top edge, at least 32u tall, so a thin TNG arm
-   keeps a legible title. */
-.frame > .top > .cut, .panel > .top > .cut { --h: max(var(--bar), calc(32 * var(--k) * var(--u))); align-self: start; }
+.frame > .top > .cut, .panel > .top > .cut { --h: max(var(--bar), calc(var(--title-min, 32) * var(--k) * var(--u))); align-self: start; }
 .panel > .top { overflow: hidden; }
 .frame > .top .cut, .panel > .top .cut { font-weight: 700; }
 .frame > .side, .panel > .side { grid-area: 3 / 1 / 4 / 2; display: flex; flex-direction: column; gap: var(--gap); }
@@ -116,7 +108,6 @@ body:has(> .frame) { margin: 0; background: var(--lcars-bg); }
   text-align: right;
 }
 .block > span { text-box: trim-both cap alphabetic; }
-/* Two slots: a label pushed left, a value bottom right. */
 .block > :first-child:not(:only-child) { margin-inline-end: auto; }
 .block:has(> :nth-child(2)) { gap: calc(var(--inset) * 2); }
 .block.accent { background: var(--lcars-accent); }
@@ -178,7 +169,6 @@ a.block[aria-current] { background: var(--lcars-stub); }
   .pill.blink { animation: none; }
   .pill.blink .end { outline: 2px dashed var(--cd); outline-offset: 2px; }
 }
-/* A closed frame: a second elbow at the bottom left and a bottom bar. */
 .frame.closed, .panel.closed { grid-template-rows: var(--bar) var(--tab) auto var(--tab) var(--bar); }
 .elbow.end {
   grid-area: 4 / 1 / 6 / 3;
@@ -194,18 +184,15 @@ a.block[aria-current] { background: var(--lcars-stub); }
 .frame.closed { padding-bottom: var(--gap); }
 .frame.closed .side-inner { position: static; height: auto; min-height: 100%; }
 
-/* Readout: a key over a value, each behind a block-colored rule. */
 .readout { display: grid; grid-template-columns: repeat(auto-fit, minmax(5.5rem, 1fr)); gap: var(--gap); margin: 0 0 var(--bar-s); }
 .readout > div { display: flex; flex-direction: column; padding: var(--gap) calc(var(--gap) * 2); border-inline-start: var(--gap) solid var(--lcars-block); }
 .readout dt { font: 400 max(0.7rem, calc(8 * var(--u))) / 1 var(--display); color: var(--lcars-muted); text-transform: uppercase; letter-spacing: 0.06em; }
 .readout dd { margin: 0; font: 700 max(1.6rem, calc(28 * var(--u))) / 1 var(--display); color: var(--lcars-value); font-variant-numeric: tabular-nums; }
 
-/* List rows: one line each, label left and a trailing slot right, ruled in the unlit color. */
 .list { margin: 0; padding: 0; list-style: none; }
 .list > li > * { display: flex; justify-content: space-between; gap: var(--gap); padding: calc(var(--gap) * 3) calc(var(--gap) * 2); border-block-end: 1px solid var(--lcars-unlit); color: var(--lcars-text); font-family: var(--mono); text-decoration: none; }
 .list > li > a:hover { color: var(--lcars-data-hi); }
 
-/* Text field: a label cap, the input on the unlit color, an optional button cap. */
 .input { display: flex; gap: var(--gap); margin-top: var(--bar-s); }
 .input > label { display: flex; align-items: flex-end; padding: 0 calc(var(--gap) * 3) var(--inset); border-radius: 100vmax 0 0 100vmax; background: var(--lcars-accent); color: var(--lcars-ink); font: 400 max(0.875rem, calc(11 * var(--u))) / 1 var(--display); text-transform: uppercase; }
 .input > input { flex: 1; min-width: 0; min-height: max(32px, calc(var(--row) * 1.4)); border: 0; border-radius: 0; background: var(--lcars-unlit); color: var(--lcars-text); font: inherit; padding-inline: calc(var(--gap) * 3); }
@@ -213,9 +200,6 @@ a.block[aria-current] { background: var(--lcars-stub); }
 .input > input:last-child { border-radius: 0 100vmax 100vmax 0; }
 .input > .btn { border-radius: 0 100vmax 100vmax 0; }
 
-/* Narrow screens: the sidebar becomes a rail, the nav moves into the field, the radii follow the arm. */
-/* Narrow screens: the sidebar narrows to a rail, and its blocks move into a strip under the top bar,
-   labels kept. */
 @media (max-width: 48rem) {
   .frame { --sidebar: max(calc(30 * var(--u)), calc(var(--bar) * 1.25)); grid-template-rows: var(--bar) var(--tab) auto auto; }
   .frame > .side { grid-area: 3 / 1 / 4 / 4; }

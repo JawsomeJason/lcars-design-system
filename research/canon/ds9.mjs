@@ -1,7 +1,4 @@
 #!/usr/bin/env node
-// Writes tokens/themes/ds9.tokens.json from DS9 frame samples. The DVD captures read darker and greyer
-// than the panels, so each role keeps the sample's hue and takes the TNG role's OKLab lightness, or the
-// sample's own when that is lighter, and the TNG role's chroma, capped at 1.5 times the sample's.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -23,10 +20,11 @@ const hex = ([L, a, b]) => {
 };
 const mean = (xs) => xs.reduce((t, x) => t + x, 0) / xs.length;
 const chroma = ([, a, b]) => Math.hypot(a, b);
-const retint = (tngHex, sampleHex) => {
+const MAX_LIGHTNESS = 0.92, LIGHTNESS_LIFT = 1.1, MAX_CHROMA_GAIN = 1.5;
+const sampleHueAtTngWeight = (tngHex, sampleHex) => {
   const [tL, ta, tb] = lab(tngHex), [L, a, b] = lab(sampleHex);
-  const k = Math.min(chroma([0, ta, tb]), 1.5 * chroma([0, a, b])) / chroma([0, a, b]);
-  return hex([Math.max(tL, Math.min(0.92, L * 1.1)), a * k, b * k]);
+  const k = Math.min(chroma([0, ta, tb]), MAX_CHROMA_GAIN * chroma([0, a, b])) / chroma([0, a, b]);
+  return hex([Math.max(tL, Math.min(MAX_LIGHTNESS, L * LIGHTNESS_LIFT)), a * k, b * k]);
 };
 
 const SOURCE = {
@@ -43,7 +41,7 @@ const tng = JSON.parse(readFileSync(join(root, 'tokens/themes/tng.tokens.json'),
 const role = { $type: 'color' };
 for (const [name, token] of Object.entries(tng.role)) {
   if (name.startsWith('$')) continue;
-  const h = SOURCE[name] ? retint(token.$value.hex, SOURCE[name]) : token.$value.hex;
+  const h = SOURCE[name] ? sampleHueAtTngWeight(token.$value.hex, SOURCE[name]) : token.$value.hex;
   role[name] = { $value: { colorSpace: 'srgb', components: [1, 3, 5].map((i) => +(parseInt(h.slice(i, i + 2), 16) / 255).toFixed(4)), hex: h } };
 }
 const theme = {

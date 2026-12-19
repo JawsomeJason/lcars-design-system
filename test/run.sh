@@ -115,7 +115,6 @@ t "unknown LCARS_PALETTE falls back to tng" eq \
 t "demo renders every color in every state" sh -c \
   "out=\$(sh demo/pills.sh 2>&1) && [ \$(printf '%s' \"\$out\" | grep -c 'lit') -ge 13 ]"
 
-# The docs site: css/roles.css sets every role for every theme in every mode, and the page offers every theme
 site_check() {
   node -e '
     const fs = require("fs"); const t = require("./dist/tokens.json");
@@ -141,7 +140,6 @@ audit_check() {
 }
 t "gap audit reads every source" audit_check
 
-# The package: its exports resolve, every theme carries its geometry, and the CSS loads in two layers.
 package_check() {
   grep -q '^@layer lcars.tokens, lcars.components;' css/index.css || { echo "     css/index.css lost its layer order"; return 1; }
   node --input-type=module -e '

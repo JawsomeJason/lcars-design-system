@@ -1,6 +1,3 @@
-// The docs site, docs/index.html, and the package's css/roles.css, generated from the resolved themes by
-// build.mjs. css/lcars.css is hand-written; it draws the grammar and reads the role variables written here.
-
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
 // Site copy per era, in air order. Colors and sources come from the theme files.
