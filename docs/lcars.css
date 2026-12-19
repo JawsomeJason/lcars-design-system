@@ -3,12 +3,10 @@
    Every length is a multiple of the unit u; there is one gap; state changes are hard cuts. */
 
 :root {
-  --u: clamp(1px, 0.4px + 0.09vw, 1.75px);
+  --u: clamp(0.0625rem, 0.025rem + 0.09cqi, 0.109375rem);
   --gap: calc(3 * var(--u));
-  --bar: calc(36 * var(--u));
   --bar-s: calc(22 * var(--u));
   --row: calc(20 * var(--u));
-  --sidebar: calc(112.8 * var(--u));
   --inset: calc(2.75 * var(--u));
   --cap-ratio: 0.859375;
   --display: Antonio, "Arial Narrow", "Avenir Next Condensed", sans-serif;
@@ -16,16 +14,22 @@
   --mono: ui-monospace, "SF Mono", Menlo, monospace;
 }
 
-/* Derived per frame, so a nested panel with a thinner arm gets its own elbow. */
+/* Geometry per frame, from the theme's --lcars-arm, --lcars-sidebar, --lcars-r-out, --lcars-r-in and
+   --lcars-gap (units u, in roles.css), scaled by --k. The fallbacks are TNG's. */
 .frame, .panel {
-  --overrun: calc(var(--bar) * 0.6);
+  --k: 1;
+  --bar: calc(var(--lcars-arm, 12) * var(--k) * var(--u));
+  --sidebar: calc(var(--lcars-sidebar, 120) * var(--k) * var(--u));
+  --r-out: min(calc(var(--lcars-r-out, 60) * var(--k) * var(--u)), calc(var(--sidebar) * 0.8));
+  --r-in: calc(var(--lcars-r-in, 48) * var(--k) * var(--u));
+  --gap: calc(var(--lcars-gap, 3) * var(--u));
+  --overrun: max(var(--r-in), calc(var(--bar) * 0.6));
   --tab: calc(var(--overrun) - var(--gap));
-  --r-out: var(--bar);
-  --r-in: min(calc(var(--bar) / 3), calc(var(--overrun) - 2 * var(--gap)));
 }
+.lcars-container { container-type: inline-size; }
 
 * { box-sizing: border-box; }
-html { background: var(--lcars-bg); scroll-padding-top: var(--bar); }
+html { background: var(--lcars-bg); scroll-padding-top: calc(var(--bar-s) * 2); }
 body {
   margin: 0;
   background: var(--lcars-bg);
@@ -35,7 +39,7 @@ body {
 }
 @media print {
   html, body { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
-  .controls, .mnav { display: none; }
+  .controls { display: none; }
 }
 
 /* Display text cut into a bar: cap height equals the bar, baseline on its bottom edge. */
@@ -67,7 +71,9 @@ body {
 .seg.stub { flex: 0 0 calc(var(--h) * 1.25); background: var(--lcars-stub); }
 .seg.accent { background: var(--lcars-accent); }
 .seg.cap {
-  flex: 0 0 calc(var(--h) * 1.5);
+  flex: 0 0 auto;
+  min-width: calc(var(--h) * 1.5);
+  padding-inline-start: calc(var(--h) * 0.25);
   border-radius: 0 100vmax 100vmax 0;
   display: flex; align-items: flex-end; justify-content: flex-end;
   padding: 0 calc(var(--h) * 0.5) var(--inset) 0;
@@ -87,15 +93,21 @@ body {
   color: var(--lcars-text);
 }
 .frame { padding: var(--gap) max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left)); min-height: 100dvh; }
-.elbow { grid-area: 1 / 1 / 3 / 3; position: relative; background: var(--lcars-frame); border-start-start-radius: var(--r-out); }
-.elbow::after {
-  content: "";
-  position: absolute;
-  inset: var(--bar) 0 0 var(--sidebar);
-  background: var(--lcars-bg);
-  border-start-start-radius: var(--r-in);
+/* The elbow paints only its own shape: arm, sidebar and the inner fillet, so any ground shows through. */
+.elbow {
+  --c: var(--lcars-frame);
+  grid-area: 1 / 1 / 3 / 3;
+  border-start-start-radius: var(--r-out);
+  background:
+    radial-gradient(circle at 100% 100%, transparent calc(var(--r-in) - 0.5px), var(--c) var(--r-in)) calc(var(--sidebar) - 1px) var(--bar) / calc(var(--r-in) + 1px) var(--r-in) no-repeat,
+    linear-gradient(var(--c) 0 0) 0 0 / 100% var(--bar) no-repeat,
+    linear-gradient(var(--c) 0 0) 0 0 / var(--sidebar) 100% no-repeat;
 }
-.frame > .top, .panel > .top { grid-area: 1 / 3; --h: var(--bar); --track: -0.06em; }
+.frame > .top, .panel > .top { grid-area: 1 / 3 / 3 / 4; align-items: start; height: auto; --h: var(--bar); --track: -0.06em; }
+.frame > .top > .seg, .panel > .top > .seg { height: var(--bar); }
+/* The title hangs from the arm: cap top on the arm's top edge, at least 32u tall, so a thin TNG arm
+   keeps a legible title. */
+.frame > .top > .cut, .panel > .top > .cut { --h: max(var(--bar), calc(32 * var(--k) * var(--u))); align-self: start; }
 .panel > .top { overflow: hidden; }
 .frame > .top .cut, .panel > .top .cut { font-weight: 700; }
 .frame > .side, .panel > .side { grid-area: 3 / 1 / 4 / 2; display: flex; flex-direction: column; gap: var(--gap); }
@@ -189,11 +201,9 @@ blockquote footer { color: var(--lcars-muted); font-size: 0.9em; }
 .btn > span { text-box: trim-both cap alphabetic; }
 .btn:hover { background: color-mix(in srgb, var(--lcars-block), white 14%); }
 .btn[aria-pressed="true"] { background: var(--lcars-stub); }
-.btn.right { border-radius: 0 100vmax 100vmax 0; }
-.mnav { display: none; flex-wrap: wrap; gap: var(--gap); margin-top: var(--bar-s); }
 
 /* Mini panel: a whole frame at a smaller arm, for the era and mode demos. */
-.panel { --bar: var(--bar-s); --sidebar: calc(var(--bar-s) * 3.4); padding: var(--gap); border-radius: calc(var(--gap) * 2); }
+.panel { --k: 0.6; padding: var(--gap); border-radius: calc(var(--gap) * 2); }
 .panel .block { min-height: calc(var(--row) * 1.3); font-size: max(0.75rem, calc(9 * var(--u))); }
 .panel > .field { padding-bottom: var(--gap); }
 .panel .read { display: grid; grid-template-columns: auto 1fr; gap: 0 calc(var(--gap) * 3); font: 400 max(0.8rem, calc(10 * var(--u))) / 1.35 var(--display); text-transform: uppercase; }
@@ -236,10 +246,13 @@ blockquote footer { color: var(--lcars-muted); font-size: 0.9em; }
 .row { display: flex; flex-wrap: wrap; gap: 0.8rem; align-items: center; margin: var(--gap) 0 var(--bar-s); }
 
 /* Narrow screens: the sidebar becomes a rail, the nav moves into the field, the radii follow the arm. */
+/* Narrow screens: the sidebar narrows to a rail, and its blocks move into a strip under the top bar,
+   labels kept. */
 @media (max-width: 48rem) {
-  :root { --sidebar: calc(30 * var(--u)); --bar: calc(26 * var(--u)); }
-  .side-inner nav, .side-inner .block > span { display: none; }
-  .mnav { display: flex; }
-  .panel { --sidebar: calc(var(--bar-s) * 2); }
+  .frame { --sidebar: max(calc(30 * var(--u)), calc(var(--bar) * 1.25)); grid-template-rows: var(--bar) var(--tab) auto auto; }
+  .frame > .side { grid-area: 3 / 1 / 4 / 4; }
+  .frame > main { grid-area: 4 / 1 / 5 / 4; }
+  .side-inner, .side-inner nav { position: static; height: auto; flex-flow: row wrap; }
+  .side-inner .block { min-height: calc(var(--row) * 1.6); flex: 1 1 auto; }
   .note { grid-template-columns: calc(var(--row) * 2) minmax(0, 1fr); }
 }

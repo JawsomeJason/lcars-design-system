@@ -24,7 +24,7 @@ case ${LCARS_THEME:-${LCARS_PALETTE:-tng}} in
     lcars_data='68;255;238'
     lcars_data_hi='255;255;255'
     lcars_display='153;204;221'
-    lcars_alert_text='147;0;33'
+    lcars_alert_text='205;71;79'
     lcars_unlit='51;51;51'
     lcars_label_ink='0;0;0'
     lcars_emphasis_ink='153;119;51'
@@ -54,7 +54,7 @@ case ${LCARS_THEME:-${LCARS_PALETTE:-tng}} in
         data) lcars_rgb_out='68;255;238' ;;
         data-hi) lcars_rgb_out='255;255;255' ;;
         display) lcars_rgb_out='153;204;221' ;;
-        alert-text) lcars_rgb_out='147;0;33' ;;
+        alert-text) lcars_rgb_out='205;71;79' ;;
         unlit) lcars_rgb_out='51;51;51' ;;
         label-ink) lcars_rgb_out='0;0;0' ;;
         emphasis-ink) lcars_rgb_out='153;119;51' ;;
@@ -156,7 +156,7 @@ case ${LCARS_THEME:-${LCARS_PALETTE:-tng}} in
     lcars_data='68;204;238'
     lcars_data_hi='255;255;255'
     lcars_display='68;204;238'
-    lcars_alert_text='191;0;0'
+    lcars_alert_text='222;53;40'
     lcars_unlit='51;51;51'
     lcars_label_ink='0;0;0'
     lcars_emphasis_ink='204;102;0'
@@ -186,7 +186,7 @@ case ${LCARS_THEME:-${LCARS_PALETTE:-tng}} in
         data) lcars_rgb_out='68;204;238' ;;
         data-hi) lcars_rgb_out='255;255;255' ;;
         display) lcars_rgb_out='68;204;238' ;;
-        alert-text) lcars_rgb_out='191;0;0' ;;
+        alert-text) lcars_rgb_out='222;53;40' ;;
         unlit) lcars_rgb_out='51;51;51' ;;
         label-ink) lcars_rgb_out='0;0;0' ;;
         emphasis-ink) lcars_rgb_out='204;102;0' ;;
@@ -288,7 +288,7 @@ case ${LCARS_THEME:-${LCARS_PALETTE:-tng}} in
     lcars_data='204;204;153'
     lcars_data_hi='255;255;255'
     lcars_display='238;170;102'
-    lcars_alert_text='135;52;33'
+    lcars_alert_text='181;93;73'
     lcars_unlit='51;51;51'
     lcars_label_ink='0;0;0'
     lcars_emphasis_ink='204;221;170'
@@ -318,7 +318,7 @@ case ${LCARS_THEME:-${LCARS_PALETTE:-tng}} in
         data) lcars_rgb_out='204;204;153' ;;
         data-hi) lcars_rgb_out='255;255;255' ;;
         display) lcars_rgb_out='238;170;102' ;;
-        alert-text) lcars_rgb_out='135;52;33' ;;
+        alert-text) lcars_rgb_out='181;93;73' ;;
         unlit) lcars_rgb_out='51;51;51' ;;
         label-ink) lcars_rgb_out='0;0;0' ;;
         emphasis-ink) lcars_rgb_out='204;221;170' ;;
@@ -344,29 +344,29 @@ case ${LCARS_THEME:-${LCARS_PALETTE:-tng}} in
     lcars_ink='0;0;0'
     lcars_frame='234;156;114'
     lcars_block='186;164;229'
-    lcars_accent='136;153;255'
+    lcars_accent='149;113;198'
     lcars_stub='235;148;58'
     lcars_text='210;155;127'
-    lcars_meter_on='136;153;255'
+    lcars_meter_on='149;113;198'
     lcars_meter_off='210;155;127'
     lcars_alert='255;34;0'
     lcars_focus='255;255;153'
     lcars_data='235;148;58'
     lcars_data_hi='255;255;255'
-    lcars_display='136;153;255'
+    lcars_display='149;113;198'
     lcars_alert_text='255;34;0'
     lcars_unlit='51;51;51'
     lcars_label_ink='0;0;0'
     lcars_emphasis_ink='255;255;153'
     lcars_value='235;148;58'
     lcars_muted='210;155;127'
-    lcars_ok='136;153;255'
+    lcars_ok='149;113;198'
     lcars_warning='235;148;58'
     lcars_added='235;148;58'
     lcars_removed='255;34;0'
     lcars_accent_2='186;164;229'
     lcars_accent_3='234;156;114'
-    lcars_accent_4='136;153;255'
+    lcars_accent_4='149;113;198'
     lcars_accent_5='235;148;58'
     lcars_rgb() {
       case $1 in
@@ -374,29 +374,29 @@ case ${LCARS_THEME:-${LCARS_PALETTE:-tng}} in
         ink) lcars_rgb_out='0;0;0' ;;
         frame) lcars_rgb_out='234;156;114' ;;
         block) lcars_rgb_out='186;164;229' ;;
-        accent) lcars_rgb_out='136;153;255' ;;
+        accent) lcars_rgb_out='149;113;198' ;;
         stub) lcars_rgb_out='235;148;58' ;;
         text) lcars_rgb_out='210;155;127' ;;
-        meter-on) lcars_rgb_out='136;153;255' ;;
+        meter-on) lcars_rgb_out='149;113;198' ;;
         meter-off) lcars_rgb_out='210;155;127' ;;
         alert) lcars_rgb_out='255;34;0' ;;
         focus) lcars_rgb_out='255;255;153' ;;
         data) lcars_rgb_out='235;148;58' ;;
         data-hi) lcars_rgb_out='255;255;255' ;;
-        display) lcars_rgb_out='136;153;255' ;;
+        display) lcars_rgb_out='149;113;198' ;;
         alert-text) lcars_rgb_out='255;34;0' ;;
         unlit) lcars_rgb_out='51;51;51' ;;
         label-ink) lcars_rgb_out='0;0;0' ;;
         emphasis-ink) lcars_rgb_out='255;255;153' ;;
         value) lcars_rgb_out='235;148;58' ;;
         muted) lcars_rgb_out='210;155;127' ;;
-        ok) lcars_rgb_out='136;153;255' ;;
+        ok) lcars_rgb_out='149;113;198' ;;
         warning) lcars_rgb_out='235;148;58' ;;
         added) lcars_rgb_out='235;148;58' ;;
         removed) lcars_rgb_out='255;34;0' ;;
         accent-2) lcars_rgb_out='186;164;229' ;;
         accent-3) lcars_rgb_out='234;156;114' ;;
-        accent-4) lcars_rgb_out='136;153;255' ;;
+        accent-4) lcars_rgb_out='149;113;198' ;;
         accent-5) lcars_rgb_out='235;148;58' ;;
         *) return 1 ;;
       esac

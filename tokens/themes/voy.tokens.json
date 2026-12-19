@@ -154,6 +154,17 @@
     },
     "ok": {
       "$value": "{role.meter-on}"
+    },
+    "alert-text": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.7098,
+          0.3647,
+          0.2863
+        ],
+        "hex": "#b55d49"
+      }
     }
   },
   "mode": {
@@ -228,6 +239,25 @@
           }
         }
       }
+    }
+  },
+  "geometry": {
+    "$type": "number",
+    "$description": "Elbow and bar geometry in units u. Measured, spec/canon.md: sidebar 2.8 arms (canon 2.0 to 3.4), outer radius 1.5 arms (1.3 to 2.5), inner radius 0.75 arms (0.5 to 2.6).",
+    "arm": {
+      "$value": 40
+    },
+    "sidebar": {
+      "$value": 112
+    },
+    "r-out": {
+      "$value": 60
+    },
+    "r-in": {
+      "$value": 30
+    },
+    "gap": {
+      "$value": 3
     }
   }
 }

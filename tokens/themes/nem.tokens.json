@@ -150,6 +150,17 @@
         ],
         "hex": "#ffffff"
       }
+    },
+    "alert-text": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.8706,
+          0.2078,
+          0.1569
+        ],
+        "hex": "#de3528"
+      }
     }
   },
   "mode": {
@@ -224,6 +235,25 @@
           }
         }
       }
+    }
+  },
+  "geometry": {
+    "$type": "number",
+    "$description": "Elbow and bar geometry in units u. The reference layout of spec/anatomy.md. Nemesis is outside canon scope; see spec/canon.md.",
+    "arm": {
+      "$value": 36
+    },
+    "sidebar": {
+      "$value": 112.8
+    },
+    "r-out": {
+      "$value": 36
+    },
+    "r-in": {
+      "$value": 12
+    },
+    "gap": {
+      "$value": 3
     }
   }
 }

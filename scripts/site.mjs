@@ -61,8 +61,9 @@ export function site({ themes, roles, type, version, dimmed, blinkSeconds, dim, 
 
   // --- roles.css ---------------------------------------------------------------------------------
   function rolesCss() {
-    const out = [`/* ${header('').trim()} */`, '/* Every theme in every mode: --lcars-<role> and its blink dim, --lcars-<role>-dim. */', '[data-theme] { --blink: ' + blinkSeconds * 2 + 's; }'];
+    const out = [`/* ${header('').trim()} */`, '/* Every theme: its geometry in units u (--lcars-arm, --lcars-sidebar, --lcars-r-out, --lcars-r-in, --lcars-gap), and in every mode --lcars-<role> and its blink dim, --lcars-<role>-dim. */', '[data-theme] { --blink: ' + blinkSeconds * 2 + 's; }'];
     for (const t of themes) {
+      out.push(`[data-theme="${t.id}"] { ${Object.entries(t.geometry).map(([k, v]) => `--lcars-${k}: ${v};`).join(' ')} }`);
       for (const [mode, hex] of Object.entries(t.modes)) {
         out.push(`[data-theme="${t.id}"][data-mode="${mode}"] {`, `  color-scheme: ${mode === 'dark' ? 'dark' : 'light'};`);
         for (const [n, h] of Object.entries(hex)) out.push(`  --lcars-${n}: ${h}; --lcars-${n}-dim: ${dimmed(h)};`);
@@ -398,7 +399,6 @@ lcars_pill accent PATH "$PWD" &amp;&amp; printf '%s\\n' "$lcars_pill_out"</code>
       <div role="group" aria-label="Era"><span class="k">Era</span>${eras.map((t) => `<button class="btn" type="button" data-set-theme="${t.id}" aria-pressed="${t.id === def.id}"><span>${esc(t.title)}</span></button>`).join('')}</div>
       <div role="group" aria-label="Mode"><span class="k">Mode</span>${['dark', 'light', 'print'].map((m) => `<button class="btn" type="button" data-set-mode="${m}" aria-pressed="${m === 'dark'}"><span>${m}</span></button>`).join('')}</div>
     </div>
-    <nav class="mnav" aria-label="Sections">${SECTIONS.map(([id, label], i) => `<a class="btn right" href="#${id}"><span>${code(i)} ${esc(label)}</span></a>`).join('')}</nav>
     ${[primer, anatomy, erasSection, color, modes, typeSection, pillSection, use, sources].join('\n')}
   </main>
 </div>

@@ -56,11 +56,11 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          0.5333,
-          0.6,
-          1.0
+          0.5843,
+          0.4431,
+          0.7765
         ],
-        "hex": "#8899ff"
+        "hex": "#9571c6"
       }
     },
     "stub": {
@@ -89,11 +89,11 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          0.5333,
-          0.6,
-          1.0
+          0.5843,
+          0.4431,
+          0.7765
         ],
-        "hex": "#8899ff"
+        "hex": "#9571c6"
       }
     },
     "meter-off": {
@@ -150,6 +150,25 @@
         ],
         "hex": "#ffffff"
       }
+    }
+  },
+  "geometry": {
+    "$type": "number",
+    "$description": "Elbow and bar geometry in units u. Measured, spec/canon.md: sidebar 10 arms (canon 8.1 to 15), outer radius 5 arms (4.6 to 6.6), inner radius 4 arms (3.5 to 5.8).",
+    "arm": {
+      "$value": 12
+    },
+    "sidebar": {
+      "$value": 120
+    },
+    "r-out": {
+      "$value": 60
+    },
+    "r-in": {
+      "$value": 48
+    },
+    "gap": {
+      "$value": 3
     }
   }
 }

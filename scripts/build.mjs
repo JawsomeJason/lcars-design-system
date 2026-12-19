@@ -39,6 +39,7 @@ const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
 // alias; light and print modes overlay their shared values, the theme's measured overrides, then
 // derive what is left (display, alert text, data) by mixing toward black in OKLab.
 const MODES = ['dark', 'light', 'print'];
+const GEOMETRY = ['arm', 'sidebar', 'r-out', 'r-in', 'gap'];
 const lightMode = readJson('tokens/modes/light.tokens.json');
 const printMode = readJson('tokens/modes/print.tokens.json');
 const derive = lightMode.$extensions['lcars.mode'].derive;
@@ -98,6 +99,11 @@ const themes = readdirSync(join(root, 'tokens/themes'))
     const file = readJson(`tokens/themes/${f}`);
     const meta = file.$extensions?.['lcars.theme'] ?? {};
     const modes = Object.fromEntries(MODES.map((m) => [m, resolveTheme(id, file, m)]));
+    const geometry = Object.fromEntries(GEOMETRY.map((k) => {
+      const v = file.geometry?.[k]?.$value;
+      if (typeof v !== 'number') throw new Error(`${id}: geometry.${k} needs a number in units u`);
+      return [k, v];
+    }));
     return {
       id,
       title: meta.name ?? id,
@@ -105,6 +111,7 @@ const themes = readdirSync(join(root, 'tokens/themes'))
       standIn: meta.standIn,
       description: file.$description,
       modes,
+      geometry,
       roles: Object.entries(modes.dark).map(([n, h]) => [n, h, /^\{role\.([a-z0-9-]+)\}$/.exec(roles.role[n].$value)?.[1] ?? '']),
       colors: Object.entries(modes.dark),
       hex: modes.dark,
@@ -208,6 +215,7 @@ function tokensJson() {
       era: p.era,
       source: p.description,
       ...(p.standIn ? { standIn: p.standIn } : {}),
+      geometry: p.geometry,
       modes: p.modes,
     }])),
   };
