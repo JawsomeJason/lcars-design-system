@@ -28,9 +28,9 @@
     },
     "ds9": {
       "sidebar/arm": "2.50 inside 1.7–3.44",
-      "r_out/arm": "0.68 above 0.6–0.6",
+      "r_out/arm": "0.60 inside 0.6–0.6",
       "r_in/arm": "0.34 no canon range",
-      "r_out/sidebar": "0.27 below 0.36–0.36"
+      "r_out/sidebar": "0.24 below 0.36–0.36"
     },
     "voy": {
       "sidebar/arm": "2.80 inside 2.04–3.41",

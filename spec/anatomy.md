@@ -65,7 +65,7 @@ Each theme sets `arm`, `sidebar`, `r-outer`, `r-inner` and `gap` in its token fi
 | Theme              | arm | sidebar | r-outer | r-inner | Source                          |
 | ------------------ | --- | ------- | ------- | ------- | ------------------------------- |
 | `tng`, the default | 12u | 120u    | 60u     | 48u     | Measured, `canon.md`            |
-| `ds9`              | 44u | 110u    | 30u     | 15u     | Measured, low confidence        |
+| `ds9`              | 44u | 110u    | 26.4u   | 15u     | Measured, low confidence        |
 | `voy`              | 40u | 112u    | 60u     | 30u     | Measured, `canon.md`            |
 | `pic`, `fc`, `nem`, `ld` | 36u | 112.8u | 36u | 12u     | The reference layout, outside canon scope |
 

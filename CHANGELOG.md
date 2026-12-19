@@ -25,7 +25,7 @@ the default geometry changes.
   `spec/components.md`.
 - **Package.** `lcars-design-system/css` loads `css/roles.css` and `css/lcars.css` in the cascade
   layers `lcars.tokens` and `lcars.components`. `import` gives `dist/index.js`, typed by
-  `dist/index.d.ts`, and `require` still gives `dist/tokens.json`. `docs/roles.css` and
+  `dist/index.d.ts`, and `require` still gives `dist/tokens.json`, typed by `dist/tokens.d.cts`. `docs/roles.css` and
   `docs/lcars.css` are gone: use `lcars-design-system/css`.
 
 ## 0.7.0

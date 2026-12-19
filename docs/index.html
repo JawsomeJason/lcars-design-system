@@ -127,14 +127,14 @@
   <h3><span>Color on shape</span></h3>
   <p>Dark ink on color; color on black. Text on a bar or block is set in the page’s own black, and text on the page is colored. Never white text on a bar. The frame itself carries no text: titles cut into it instead.</p>
   <h3><span>Canon proportions</span></h3>
-  <p>Screen panels pair a thin arm with a wide sidebar. This system defaults to the reference layout, with a thick arm and a small fillet, which holds up at small sizes. The canon ranges below come from edge-fitting six elbows in three Memory Alpha captures (<cite>Descent, Part II</cite>, <cite>Yesterday’s Enterprise</cite> and <cite>Equinox, Part II</cite>).</p>
+  <p>Each era draws the elbow its own way. TNG pairs a thin arm with a wide sidebar and large radii; Voyager’s arm is about three times thicker. Every theme carries its own geometry, and the canon ranges come from edge-fitting elbows in Memory Alpha captures; <a href="https://github.com/JawsomeJason/lcars-design-system/blob/main/spec/canon.md"><code>spec/canon.md</code></a> lists the frames.</p>
   <div class="scroll"><table>
-    <thead><tr><th scope="col">Measure</th><th scope="col">This system</th><th scope="col">TNG captures</th><th scope="col">VOY captures</th></tr></thead>
+    <thead><tr><th scope="col">Measure</th><th scope="col">TNG, theme</th><th scope="col">TNG, canon</th><th scope="col">DS9, theme</th><th scope="col">DS9, canon</th><th scope="col">VOY, theme</th><th scope="col">VOY, canon</th></tr></thead>
     <tbody>
-      <tr><th scope="row">Sidebar ÷ arm</th><td>3.1</td><td>7.1 to 7.6</td><td>3.8 to 4.6</td></tr>
-      <tr><th scope="row">Inner radius</th><td>arm ÷ 3</td><td colspan="2">0.8 to 2.2 × arm, median 1.3</td></tr>
-      <tr><th scope="row">Outer radius</th><td>1 × arm</td><td colspan="2">1.9 to 5.1 × arm</td></tr>
-      <tr><th scope="row">End caps</th><td>half round</td><td>flatter, 0.73 to 0.85 of a half round</td><td>true half round</td></tr>
+      <tr><th scope="row">Sidebar ÷ arm</th><td>10</td><td>8.07 to 15</td><td>2.5</td><td>1.7 to 3.44</td><td>2.8</td><td>2.04 to 3.41</td></tr>
+      <tr><th scope="row">Outer radius ÷ arm</th><td>5</td><td>4.6 to 6.64</td><td>0.6</td><td>0.6</td><td>1.5</td><td>1.33 to 2.53</td></tr>
+      <tr><th scope="row">Inner radius ÷ arm</th><td>4</td><td>3.51 to 5.82</td><td>0.34</td><td>—</td><td>0.75</td><td>0.52 to 2.55</td></tr>
+      <tr><th scope="row">End caps</th><td colspan="6">Half round. TNG’s are flatter, 0.73 to 0.85 of a half round; Voyager’s free-standing pills are true half rounds.</td></tr>
     </tbody>
   </table></div>
   <p>The full geometry, with the rules for building an elbow in code, is in <a href="https://github.com/JawsomeJason/lcars-design-system/blob/main/spec/anatomy.md"><code>spec/anatomy.md</code></a>.</p>

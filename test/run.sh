@@ -137,7 +137,7 @@ audit_check() {
     const r = JSON.parse(require("fs").readFileSync(0, "utf8"));
     const keys = ["unused", "duplicates", "hardCoded", "specDrift", "canonDrift", "componentGaps"];
     const missing = keys.filter((k) => !Array.isArray(r[k]));
-    if (missing.length || !r.canonDrift.length) { console.log("     " + (missing.join(", ") || "empty report")); process.exit(1); }'
+    if (missing.length || !r.canonDrift.length || !r.componentGaps.length) { console.log("     " + (missing.join(", ") || "empty report")); process.exit(1); }'
 }
 t "gap audit reads every source" audit_check
 
@@ -154,6 +154,7 @@ package_check() {
     if (bad.length) { console.log("     no geometry: " + bad.join(", ")); process.exit(1); }'
 }
 t "package exports resolve, with geometry and layers" package_check
+t "ds9 theme matches its generator" node research/canon/ds9.mjs --check
 
 echo "$n tests, $([ $fail = 0 ] && echo all passed || echo FAILURES)"
 exit $fail

@@ -38,7 +38,7 @@ and `results.json` holds this round's.
 | -------------------------------- | -------------------------- | ------------------------------ |
 | TNG elbow ratios inside canon    | 0 of 4                     | 4 of 4                         |
 | VOY elbow ratios inside canon    | 2 of 4                     | 4 of 4                         |
-| DS9 elbow ratios inside canon    | No theme                   | 1 of 3 measured                |
+| DS9 elbow ratios inside canon    | No theme                   | 2 of 3 measured                |
 | HUD page-local CSS rules         | 12                         | 0                              |
 | HUD labels hidden at 390 px      | 9                          | 0                              |
 | Docs labels hidden at 390 px     | 11                         | 0                              |
@@ -49,8 +49,8 @@ and `results.json` holds this round's.
 
 The TNG ratios are 10 sidebar per arm (canon 8.1 to 15), 5 outer radius per arm (4.6 to 6.6),
 4 inner radius per arm (3.5 to 5.8) and 0.5 outer radius per sidebar (0.39 to 0.79). DS9's outer
-radius sits between its only two measurements, 0.6 arms and 0.36 sidebars, which disagree with
-each other.
+radius is 0.6 arms, as measured. Its other measurement, 0.36 sidebars, disagrees with that, so the
+rendered 0.24 sidebars falls below it.
 
 The docs' remaining contrast nodes all predate this round:
 

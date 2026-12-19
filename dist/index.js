@@ -229,7 +229,7 @@ export default {
       "geometry": {
         "arm": 44,
         "sidebar": 110,
-        "r-out": 30,
+        "r-out": 26.4,
         "r-in": 15,
         "gap": 3
       },

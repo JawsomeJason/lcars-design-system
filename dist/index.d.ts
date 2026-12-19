@@ -18,12 +18,13 @@ export interface Tokens {
   default: { theme: ThemeId; mode: Mode };
   state: { dim: number; dimSnap: number; blinkPeriodMs: number };
   type: {
-    font: Record<string, string>;
+    /** Font stacks, one family per entry. */
+    font: Record<string, string[]>;
     weight: Record<string, number>;
     tracking: Record<string, string>;
     capRatio: number;
     bodyLeading: number;
-    level: Record<string, Record<string, string | number>>;
+    level: Record<string, Record<string, string | number | string[]>>;
   };
   themes: Record<ThemeId, Theme>;
 }

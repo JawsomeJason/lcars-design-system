@@ -52,9 +52,13 @@ const theme = {
   role,
   geometry: {
     $type: 'number',
-    $description: 'Elbow and bar geometry in units u. Measured, spec/canon.md, from one partial elbow and two sidebars: sidebar 2.5 arms (canon 1.7 to 3.4), outer radius 0.7 arms (0.6). No inner radius was accepted, so it takes a third of the arm, as in the reference layout.',
-    arm: { $value: 44 }, sidebar: { $value: 110 }, 'r-out': { $value: 30 }, 'r-in': { $value: 15 }, gap: { $value: 3 },
+    $description: 'Elbow and bar geometry in units u. Measured, spec/canon.md, from one partial elbow and two sidebars: sidebar 2.5 arms (canon 1.7 to 3.4), outer radius 0.6 arms, from the one elbow that gave a radius. Its 0.36 sidebars disagrees with the sidebar ratio, so the outer radius follows the arm. No inner radius was accepted, so it takes a third of the arm, as in the reference layout.',
+    arm: { $value: 44 }, sidebar: { $value: 110 }, 'r-out': { $value: 26.4 }, 'r-in': { $value: 15 }, gap: { $value: 3 },
   },
 };
-writeFileSync(join(root, 'tokens/themes/ds9.tokens.json'), JSON.stringify(theme, null, 2).replace(/^(\s+)(0|1)(,?)$/gm, '$1$2.0$3') + '\n');
-console.log(Object.fromEntries(Object.entries(role).filter(([k]) => SOURCE[k]).map(([k, v]) => [k, v.$value.hex])));
+const out = JSON.stringify(theme, null, 2).replace(/^(\s+)(0|1)(,?)$/gm, '$1$2.0$3') + '\n';
+const file = join(root, 'tokens/themes/ds9.tokens.json');
+if (process.argv.includes('--check')) {
+  if (readFileSync(file, 'utf8') !== out) { console.error('stale: tokens/themes/ds9.tokens.json; run node research/canon/ds9.mjs'); process.exit(1); }
+} else writeFileSync(file, out);
+if (!process.argv.includes('--check')) console.log(Object.fromEntries(Object.entries(role).filter(([k]) => SOURCE[k]).map(([k, v]) => [k, v.$value.hex])));

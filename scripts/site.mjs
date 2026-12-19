@@ -14,6 +14,12 @@ const ERAS = {
   ld: { show: 'Lower Decks', years: '2020–2024', stardate: ['Year', '2380'], blurb: 'Mike McMahan calls Lower Decks “our version” of the TNG era, just hand drawn: butter, honey and harvest gold on black, with orange stubs and an October-sunset alert. The colors are thelcars.com’s Lower Decks set; which color plays which role is this system’s reading.' },
 };
 const ERA_ORDER = Object.keys(ERAS);
+const CANON_ERAS = ['tng', 'ds9', 'voy'];
+const RATIOS = [
+  ['sidebar/arm', 'Sidebar ÷ arm', (g) => g.sidebar / g.arm],
+  ['r_out/arm', 'Outer radius ÷ arm', (g) => g['r-out'] / g.arm],
+  ['r_in/arm', 'Inner radius ÷ arm', (g) => g['r-in'] / g.arm],
+];
 
 const SECTIONS = [
   ['primer', 'Primer'],
@@ -50,7 +56,7 @@ const SOURCES = [
 
 const REPO = 'https://github.com/JawsomeJason/lcars-design-system';
 
-export function site({ themes, roles, type, version, dimmed, blinkSeconds, dim, snap, header }) {
+export function site({ themes, roles, type, version, dimmed, blinkSeconds, dim, snap, header, canon }) {
   const byId = Object.fromEntries(themes.map((t) => [t.id, t]));
   const eras = [...ERA_ORDER.filter((id) => byId[id]), ...themes.map((t) => t.id).filter((id) => !ERAS[id])].map((id) => byId[id]);
   const def = themes[0];
@@ -209,14 +215,12 @@ export function site({ themes, roles, type, version, dimmed, blinkSeconds, dim, 
   ${h3('Color on shape')}
   <p>Dark ink on color; color on black. Text on a bar or block is set in the page’s own black, and text on the page is colored. Never white text on a bar. The frame itself carries no text: titles cut into it instead.</p>
   ${h3('Canon proportions')}
-  <p>Screen panels pair a thin arm with a wide sidebar. This system defaults to the reference layout, with a thick arm and a small fillet, which holds up at small sizes. The canon ranges below come from edge-fitting six elbows in three Memory Alpha captures (<cite>Descent, Part II</cite>, <cite>Yesterday’s Enterprise</cite> and <cite>Equinox, Part II</cite>).</p>
+  <p>Each era draws the elbow its own way. TNG pairs a thin arm with a wide sidebar and large radii; Voyager’s arm is about three times thicker. Every theme carries its own geometry, and the canon ranges come from edge-fitting elbows in Memory Alpha captures; <a href="${REPO}/blob/main/spec/canon.md"><code>spec/canon.md</code></a> lists the frames.</p>
   <div class="scroll"><table>
-    <thead><tr><th scope="col">Measure</th><th scope="col">This system</th><th scope="col">TNG captures</th><th scope="col">VOY captures</th></tr></thead>
+    <thead><tr><th scope="col">Measure</th>${CANON_ERAS.map((id) => `<th scope="col">${esc(themes.find((t) => t.id === id).title)}, theme</th><th scope="col">${esc(themes.find((t) => t.id === id).title)}, canon</th>`).join('')}</tr></thead>
     <tbody>
-      <tr><th scope="row">Sidebar ÷ arm</th><td>3.1</td><td>7.1 to 7.6</td><td>3.8 to 4.6</td></tr>
-      <tr><th scope="row">Inner radius</th><td>arm ÷ 3</td><td colspan="2">0.8 to 2.2 × arm, median 1.3</td></tr>
-      <tr><th scope="row">Outer radius</th><td>1 × arm</td><td colspan="2">1.9 to 5.1 × arm</td></tr>
-      <tr><th scope="row">End caps</th><td>half round</td><td>flatter, 0.73 to 0.85 of a half round</td><td>true half round</td></tr>
+${RATIOS.map(([key, label, f]) => `      <tr><th scope="row">${label}</th>${CANON_ERAS.map((id) => { const g = themes.find((t) => t.id === id).geometry, r = canon[id.toUpperCase()]?.[key]; return `<td>${+f(g).toFixed(2)}</td><td>${r ? (r[0] === r[1] ? `${r[0]}` : `${r[0]} to ${r[1]}`) : '—'}</td>`; }).join('')}</tr>`).join('\n')}
+      <tr><th scope="row">End caps</th><td colspan="6">Half round. TNG’s are flatter, 0.73 to 0.85 of a half round; Voyager’s free-standing pills are true half rounds.</td></tr>
     </tbody>
   </table></div>
   <p>The full geometry, with the rules for building an elbow in code, is in <a href="${REPO}/blob/main/spec/anatomy.md"><code>spec/anatomy.md</code></a>.</p>

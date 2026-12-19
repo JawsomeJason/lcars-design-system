@@ -227,9 +227,10 @@ const generated = {
   'dist/tokens.json': tokensJson(),
   'dist/index.js': `// ${header('').trim()}\nexport default ${tokensJson().trimEnd()};\n`,
   'dist/index.d.ts': tokensDts(),
+  'dist/tokens.d.cts': `// ${header('').trim()}\nimport type { Tokens } from './index.js';\ndeclare const tokens: Tokens;\nexport = tokens;\n`,
   'impl/shell/palette.sh': paletteSh(),
   'impl/shell/palette.zsh': paletteZsh(),
-  ...site({ themes, roles, type: resolvedType(), version: readJson('package.json').version, dimmed, blinkSeconds, dim, snap, header }),
+  ...site({ themes, roles, type: resolvedType(), version: readJson('package.json').version, dimmed, blinkSeconds, dim, snap, header, canon: readJson('research/canon/measurements.json').summary }),
 };
 function tokensDts() {
   const union = (xs) => xs.map((x) => `'${x}'`).join(' | ');
@@ -253,12 +254,13 @@ export interface Tokens {
   default: { theme: ThemeId; mode: Mode };
   state: { dim: number; dimSnap: number; blinkPeriodMs: number };
   type: {
-    font: Record<string, string>;
+    /** Font stacks, one family per entry. */
+    font: Record<string, string[]>;
     weight: Record<string, number>;
     tracking: Record<string, string>;
     capRatio: number;
     bodyLeading: number;
-    level: Record<string, Record<string, string | number>>;
+    level: Record<string, Record<string, string | number | string[]>>;
   };
   themes: Record<ThemeId, Theme>;
 }

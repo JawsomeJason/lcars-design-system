@@ -63,10 +63,9 @@ body:has(> .frame) { margin: 0; background: var(--lcars-bg); }
 .seg.cap {
   flex: 0 0 auto;
   min-width: calc(var(--h) * 1.5);
-  padding-inline-start: calc(var(--h) * 0.25);
   border-radius: 0 100vmax 100vmax 0;
   display: flex; align-items: flex-end; justify-content: flex-end;
-  padding: 0 calc(var(--h) * 0.5) var(--inset) 0;
+  padding: 0 calc(var(--h) * 0.5) var(--inset) calc(var(--h) * 0.25);
   color: var(--lcars-ink);
   font: 400 max(min(0.75rem, calc(var(--h) * 0.8)), calc(var(--h) * 0.45)) / 1 var(--display);
   letter-spacing: -0.025em;
@@ -186,13 +185,14 @@ a.block[aria-current] { background: var(--lcars-stub); }
   border-start-start-radius: 0;
   border-end-start-radius: var(--r-out);
   background:
-    radial-gradient(circle at 100% 0, transparent calc(var(--r-in) - 0.5px), var(--c) var(--r-in)) left calc(var(--sidebar) - 1px) bottom var(--bar) / calc(var(--r-in) + 1px) var(--r-in) no-repeat,
+    radial-gradient(circle at 100% 0, transparent calc(var(--r-in) - 0.5px), var(--c) var(--r-in)) left calc(var(--sidebar) - 1px) bottom calc(var(--bar) - 1px) / calc(var(--r-in) + 1px) calc(var(--r-in) + 1px) no-repeat,
     linear-gradient(var(--c) 0 0) left 0 bottom 0 / 100% var(--bar) no-repeat,
     linear-gradient(var(--c) 0 0) 0 0 / var(--sidebar) 100% no-repeat;
 }
 .frame > .bottom, .panel > .bottom { grid-area: 4 / 3 / 6 / 4; align-items: end; height: auto; --h: var(--bar); }
 .frame > .bottom > .seg, .panel > .bottom > .seg { height: var(--bar); }
 .frame.closed { padding-bottom: var(--gap); }
+.frame.closed .side-inner { position: static; height: auto; min-height: 100%; }
 
 /* Readout: a key over a value, each behind a block-colored rule. */
 .readout { display: grid; grid-template-columns: repeat(auto-fit, minmax(5.5rem, 1fr)); gap: var(--gap); margin: 0 0 var(--bar-s); }

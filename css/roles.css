@@ -95,7 +95,7 @@
   --lcars-accent-4: #000000; --lcars-accent-4-dim: #000000;
   --lcars-accent-5: #000000; --lcars-accent-5-dim: #000000;
 }
-[data-theme="ds9"] { --lcars-arm: 44; --lcars-sidebar: 110; --lcars-r-out: 30; --lcars-r-in: 15; --lcars-gap: 3; }
+[data-theme="ds9"] { --lcars-arm: 44; --lcars-sidebar: 110; --lcars-r-out: 26.4; --lcars-r-in: 15; --lcars-gap: 3; }
 [data-theme="ds9"][data-mode="dark"] {
   color-scheme: dark;
   --lcars-bg: #000000; --lcars-bg-dim: #000000;
