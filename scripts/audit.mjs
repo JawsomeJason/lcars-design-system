@@ -43,7 +43,7 @@ cssCode.split('\n').forEach((decl, i) => {
     hardCoded.push({ line: i + 1, kind: 'length', value: m[0], text: line.trim().slice(0, 90) });
 });
 
-const anatomy = read('spec/anatomy.md');
+const anatomy = read('spec/anatomy.md').split('\n## Frame')[0];
 const cssName = { arm: 'bar', 'bar-section': 'bar-s' };
 const specLengths = [...anatomy.matchAll(/^\| `([a-z-]+)`\s*\|\s*([\d.]+)u\s*\|/gm)].map(([, name, u]) => {
   const declared = new RegExp(`--${cssName[name] ?? name}:\\s*calc\\(([\\d.]+) \\* var\\(--u\\)\\)`).exec(css)?.[1];
@@ -51,32 +51,23 @@ const specLengths = [...anatomy.matchAll(/^\| `([a-z-]+)`\s*\|\s*([\d.]+)u\s*\|/
 });
 const specDrift = specLengths.filter((l) => l.css !== l.spec);
 
-const L = Object.fromEntries(specLengths.map((l) => [l.name, l.spec]));
-const spec = {
-  'sidebar/arm': L.sidebar / L.arm,
-  'r_out/arm': 1,
-  'r_in/arm': 1 / 3,
-  'r_out/sidebar': L.arm / L.sidebar,
-};
 const canon = json('research/canon/measurements.json').summary;
-const canonDrift = Object.entries(spec).map(([ratio, value]) => ({
-  ratio,
-  spec: +value.toFixed(2),
-  ...Object.fromEntries(
-    Object.entries(canon).map(([series, r]) => {
-      const range = r[ratio];
-      if (!range) return [series, 'no data'];
-      if (!Number.isFinite(value)) return [series, 'no spec'];
-      const [lo, hi, n] = range;
-      const verdict = value < lo ? 'below' : value > hi ? 'above' : 'inside';
-      return [series, `${verdict} ${lo}–${hi} (n=${n})`];
-    }),
-  ),
-}));
+const canonDrift = Object.entries(tokens.themes)
+  .filter(([id]) => canon[id.toUpperCase()])
+  .flatMap(([id, { geometry: g }]) => Object.entries({
+    'sidebar/arm': g.sidebar / g.arm,
+    'r_out/arm': g['r-out'] / g.arm,
+    'r_in/arm': g['r-in'] / g.arm,
+    'r_out/sidebar': g['r-out'] / g.sidebar,
+  }).map(([ratio, value]) => {
+    const range = canon[id.toUpperCase()][ratio];
+    const verdict = !range ? 'no data' : value < range[0] ? 'below' : value > range[1] ? 'above' : 'inside';
+    return { theme: id, ratio, value: +value.toFixed(2), canon: range ? `${verdict} ${range[0]}–${range[1]} (n=${range[2]})` : verdict };
+  }));
 
 const specs = readdirSync(join(root, 'spec')).map((f) => f.replace(/\.md$/, ''));
 const components = ['frame', 'panel', 'elbow', 'bar', 'seg', 'cut', 'block', 'sh', 'btn', 'pill', 'meter', 'note', 'readout', 'list', 'input'];
-const covered = { frame: 'anatomy', panel: 'anatomy', elbow: 'anatomy', bar: 'anatomy', seg: 'anatomy', cut: 'anatomy', block: 'anatomy', sh: 'anatomy', pill: 'pill' };
+const covered = { frame: 'anatomy', panel: 'anatomy', elbow: 'anatomy', bar: 'anatomy', seg: 'anatomy', cut: 'anatomy', block: 'anatomy', sh: 'anatomy', pill: 'pill', btn: 'components', meter: 'components', note: 'components', readout: 'components', list: 'components', input: 'components' };
 const componentGaps = components
   .filter((c) => new RegExp(`\\.${c}\\b`).test(css))
   .map((c) => ({ component: c, spec: covered[c] && specs.includes(covered[c]) ? `spec/${covered[c]}.md` : null }));
@@ -94,8 +85,8 @@ if (process.argv.includes('--json')) {
   out.push(``, `## Hard-coded values in css/lcars.css (${colors.length} colors, ${lengths.length} px lengths)`, ``);
   out.push(...hardCoded.map((h) => `- line ${h.line}, ${h.kind} \`${h.value}\`: \`${h.text}\``));
   out.push(``, `## Spec vs CSS (${specDrift.length} drifts)`, ``, specDrift.map((d) => `- \`${d.name}\`: spec ${d.spec}u, CSS ${d.css ?? 'missing'}`).join('\n') || 'None.');
-  out.push(``, `## Spec vs canon`, ``, `| Ratio | Spec | ${Object.keys(canon).join(' | ')} |`, `| --- | --- | ${Object.keys(canon).map(() => '---').join(' | ')} |`);
-  out.push(...canonDrift.map((d) => `| ${d.ratio} | ${d.spec} | ${Object.keys(canon).map((s) => d[s]).join(' | ')} |`));
+  out.push(``, `## Theme geometry vs canon`, ``, `| Theme | Ratio | Theme | Canon |`, `| --- | --- | --- | --- |`);
+  out.push(...canonDrift.map((d) => `| ${d.theme} | ${d.ratio} | ${d.value} | ${d.canon} |`));
   out.push(``, `## Components without a spec`, ``, componentGaps.filter((c) => !c.spec).map((c) => `- \`.${c.component}\``).join('\n') || 'None.');
   console.log(out.join('\n'));
 }

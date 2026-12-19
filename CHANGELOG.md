@@ -2,6 +2,32 @@
 
 Versions follow the rules in the README's "Versions" section.
 
+## 0.8.0
+
+Canon geometry and a publishable package. Breaking below 1.0: a color changes, CSS paths move and
+the default geometry changes.
+
+- **Geometry per theme.** Each theme sets `arm`, `sidebar`, `r-out`, `r-in` and `gap` in units u,
+  in its token file under `geometry`, in `dist/tokens.json` and as `--lcars-arm` and its siblings
+  in `css/roles.css`. TNG, the default, takes its measured thin arm: a sidebar of 10 arms and radii
+  of 5 and 4 arms. VOY and DS9 take theirs. `pic`, `fc`, `nem` and `ld` keep the reference layout.
+- **DS9 theme**, `ds9`: hues from three DVD episodes, lightness and chroma matched to TNG. Its
+  confidence is lower than TNG's and VOY's, and the theme file says why.
+- **TNG accent.** `accent` and `meter-on` move from `#8899ff` to the canon violet `#9571c6`.
+- **Alert text.** VOY, FC and NEM set a lighter `alert-text` that reaches 4.5:1 on black. The canon
+  reds stay as `alert`, for fills. `removed` now aliases `alert-text`.
+- **Elbows** paint only their own shape with backgrounds, so they work over any ground. The title
+  hangs from the arm at a cap height of at least 32u.
+- **Sizing.** `--u` is set in rem and `cqi`, so it follows the reader's font size and the nearest
+  container. Below 48rem the sidebar's blocks move into a strip with their labels kept.
+- **Components**: two-slot blocks, end caps sized to their label, `.readout`, `.list`, `.input`,
+  and a closed frame with `.elbow.end` and `.bottom`. Hovers are role changes. See
+  `spec/components.md`.
+- **Package.** `lcars-design-system/css` loads `css/roles.css` and `css/lcars.css` in the cascade
+  layers `lcars.tokens` and `lcars.components`. `import` gives `dist/index.js`, typed by
+  `dist/index.d.ts`, and `require` still gives `dist/tokens.json`. `docs/roles.css` and
+  `docs/lcars.css` are gone: use `lcars-design-system/css`.
+
 ## 0.7.0
 
 - **Lower Decks theme**, `ld`: thelcars.com's Lower Decks colors (butter, daybreak, harvest gold,

@@ -64,14 +64,21 @@ The samples are in `research/canon/palette-samples.json`. Measured in OKLCh, eac
 with the sampled hues as follows.
 
 - **TNG.** Frame, block, stub, text and alert sit within 10 degrees of canon. Accent and meter-on
-  share `#8899ff`, thelcars' periwinkle, which sits 27 degrees from the nearest canon hue, a violet
-  near `#9571c6`. Focus `#ffff99` sits 34 degrees from the nearest canon hue. The
-  sampled frames show violet and lilac, not periwinkle blue.
+  were `#8899ff`, thelcars' periwinkle, 27 degrees from the nearest canon hue. Since 0.8.0 they are
+  that hue, the violet `#9571c6` sampled from the remastered frames. Focus `#ffff99` sits 34
+  degrees from the nearest canon hue and is unchanged.
 - **VOY.** All structural roles sit within 12 degrees. Focus and data, pale yellow-greens, sit 30
   to 45 degrees from the nearest sampled tan.
 - **DS9.** Starfleet screens sample as tans, slate blues and a khaki green (`#865c37`, `#55566e`,
-  `#b9c981`). The system has no DS9 theme yet. Round 2 adds one from these hues, with lightness
-  matched to TNG.
+  `#b9c981`). The `ds9` theme, built by `research/canon/ds9.mjs`, takes each role's hue from these
+  samples. Its confidence is lower than TNG's and VOY's for three reasons. The frames are DVD
+  captures shot off set monitors. The hues come from three episodes. Lightness and chroma are
+  matched to the TNG roles, because the captures read darker and greyer than the panels. Alert,
+  focus and the inks are TNG stand-ins.
+
+Alert text must reach 4.5:1 on black. The canon reds stay as fills (`alert`), and each theme whose
+red falls short sets a lighter `alert-text` of the same OKLab hue: VOY `#b55d49` for `#873421`, FC
+`#cd474f` for `#930021` and NEM `#de3528` for `#bf0000`, each at about 4.6:1.
 
 ## Type
 
@@ -108,4 +115,7 @@ VOY. The table measures each one against its own frames.
 | `ld`  | Four planetary and alert displays             | Every role within 7 degrees of the orange screens; the teal, green and purple screens have no role | Outline brackets, sidebar 1.4 arms, r_out 3.1 arms | League Gothic overlaps best (0.65); Antonio 600 overlaps 0.58 at −0.05 em |
 
 The FC frames are mostly set photographs with small screens in them, so the `fc` color check has
-the least weight. The theme file cites Blu-ray frames that this set does not include.
+the least weight. The theme file cites Blu-ray frames that this set does not include. Round 2 looked
+for Blu-ray captures to re-measure `fc`. Memory Alpha has none of its LCARS screens, and TrekCore
+refuses scripted requests, so `fc` is unchanged until someone adds Blu-ray frames to
+`research/canon/frames.json`.
