@@ -1,0 +1,11 @@
+/* The parts page only. */
+body { margin: 0; background: var(--lcars-bg); color: var(--lcars-text); font: 1.0625rem/1.5 Lato, "Helvetica Neue", Arial, sans-serif; }
+main { max-width: 90rem; margin: 0 auto; padding: 1rem; }
+[data-part] { margin-top: 4rem; }
+h2:not([class]) { margin: 0; font: 400 1.75rem/1.2 Antonio, "Arial Narrow", sans-serif; text-transform: uppercase; color: var(--lcars-display); }
+[data-part] > p { margin: 0.25rem 0 1.25rem; }
+summary { margin-top: 1rem; cursor: pointer; color: var(--lcars-muted-text); }
+pre { overflow-x: auto; margin: 0.5rem 0 0; padding: 1rem; border: 1px solid var(--lcars-muted); font-size: 0.8125rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.pick { display: flex; flex-wrap: wrap; align-items: end; gap: var(--lcars-gap); margin: 1rem 0 0; padding: 0; border: 0; }
+.pick legend { float: left; margin-inline-end: 0.75rem; padding: 0; line-height: var(--lcars-row); color: var(--lcars-display); }
+.pick .lcars-button { min-width: 5rem; }

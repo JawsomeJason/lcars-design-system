@@ -65,8 +65,12 @@
     position: relative;
     display: flex; align-items: flex-end; justify-content: flex-end; gap: 0.4em;
     min-height: calc(var(--lcars-row) * 1.25);
+    margin: 0;
     padding: 0 var(--lcars-pad) calc(var(--lcars-pad) * 0.8);
-    text-align: end; text-decoration: none;
+    border: 0; border-radius: 0;
+    font: var(--lcars-label);
+    letter-spacing: -0.02em;
+    text-align: end; text-decoration: none; text-transform: uppercase;
   }
 
   /* A button: half round at both ends. Put it on a button, a link, or a label round a radio or checkbox. */
@@ -114,4 +118,139 @@
   .lcars-pill > :first-child { display: flex; align-items: center; height: 100%; padding-inline: calc(var(--lcars-h) * 0.5); border-start-start-radius: 100vmax; border-end-start-radius: 100vmax; background: var(--lcars-fill); color: var(--lcars-fill-ink); font-weight: 700; letter-spacing: 0.04em; }
   .lcars-pill > :last-child { padding-inline: calc(var(--lcars-h) * 0.5); color: var(--lcars-value); }
   .lcars-pill::after { content: ""; width: calc(var(--lcars-h) * 0.5); height: 100%; border-start-end-radius: 100vmax; border-end-end-radius: 100vmax; background: var(--lcars-fill); }
+
+  /* A deck: a sidebar and a bar joined by one elbow, round a field. Stack decks in a screen.
+     data-lcars-bar="bottom" on a deck puts its bar at the bottom. data-lcars-side="end" on the screen puts
+     the sidebars at the far side, and "both" makes a bracket from the lcars-mirror parts. */
+  .lcars-deck {
+    display: grid;
+    gap: var(--lcars-gap);
+    grid-template: "elbow bar" auto "side field" 1fr / var(--lcars-side) minmax(0, 1fr);
+  }
+  .lcars-deck[data-lcars-bar="bottom"] { grid-template: "side field" 1fr "elbow bar" auto / var(--lcars-side) minmax(0, 1fr); }
+  .lcars-deck > .lcars-side { grid-area: side; }
+  .lcars-deck > .lcars-field { grid-area: field; }
+  .lcars-deck > .lcars-elbow { grid-area: elbow; }
+  .lcars-deck > .lcars-bar { grid-area: bar; }
+
+  .lcars-side { display: flex; flex-direction: column; gap: var(--lcars-gap); min-width: 0; }
+  .lcars-grow { flex: var(--lcars-grow, 1); }
+  .lcars-side:not(:has(> .lcars-grow)) > :last-child { flex: 1; }
+  .lcars-elbow {
+    position: relative;
+    height: calc(var(--lcars-arm) + var(--lcars-r-in) + 2 * var(--lcars-gap));
+    margin-inline-end: calc(-1 * var(--lcars-run) - var(--lcars-gap));
+    background: var(--lcars-frame);
+    border-start-start-radius: var(--lcars-r-out);
+  }
+  .lcars-elbow::after {
+    content: "";
+    position: absolute;
+    inset-block: var(--lcars-arm) 0;
+    inset-inline: var(--lcars-side) 0;
+    background: var(--lcars-bg);
+    border-start-start-radius: var(--lcars-r-in);
+  }
+  .lcars-deck > .lcars-bar { padding-inline-start: calc(var(--lcars-run) + var(--lcars-gap)); }
+  .lcars-field { min-width: 0; padding: calc(var(--lcars-arm) * 0.8) 0 calc(var(--lcars-arm) * 0.8) calc(var(--lcars-run) + var(--lcars-gap)); }
+
+  [data-lcars-bar="bottom"] > .lcars-elbow { border-radius: 0; border-end-start-radius: var(--lcars-r-out); }
+  [data-lcars-bar="bottom"] > .lcars-elbow::after { inset-block: 0 var(--lcars-arm); border-radius: 0; border-end-start-radius: var(--lcars-r-in); }
+  [data-lcars-bar="bottom"] > .lcars-bar { align-self: end; }
+
+  .lcars-mirror { display: none; }
+  [data-lcars-side="end"] > .lcars-deck { grid-template: "bar elbow" auto "field side" 1fr / minmax(0, 1fr) var(--lcars-side); }
+  [data-lcars-side="end"] > .lcars-deck[data-lcars-bar="bottom"] { grid-template: "field side" 1fr "bar elbow" auto / minmax(0, 1fr) var(--lcars-side); }
+  [data-lcars-side="end"] > .lcars-deck > .lcars-elbow, .lcars-elbow.lcars-mirror { margin-inline: calc(-1 * var(--lcars-run) - var(--lcars-gap)) 0; border-radius: 0; border-start-end-radius: var(--lcars-r-out); }
+  [data-lcars-side="end"] > .lcars-deck > .lcars-elbow::after, .lcars-elbow.lcars-mirror::after { inset-inline: 0 var(--lcars-side); border-radius: 0; border-start-end-radius: var(--lcars-r-in); }
+  [data-lcars-side="end"] > .lcars-deck[data-lcars-bar="bottom"] > .lcars-elbow, [data-lcars-bar="bottom"] > .lcars-elbow.lcars-mirror { border-radius: 0; border-end-end-radius: var(--lcars-r-out); }
+  [data-lcars-side="end"] > .lcars-deck[data-lcars-bar="bottom"] > .lcars-elbow::after, [data-lcars-bar="bottom"] > .lcars-elbow.lcars-mirror::after { border-radius: 0; border-end-end-radius: var(--lcars-r-in); }
+  [data-lcars-side="end"] > .lcars-deck > .lcars-bar { flex-direction: row-reverse; padding-inline: 0 calc(var(--lcars-run) + var(--lcars-gap)); }
+  [data-lcars-side="end"] > .lcars-deck > .lcars-bar > .lcars-end { padding-inline: calc(var(--lcars-arm) * 0.5) 0; justify-content: flex-start; border-radius: 100vmax 0 0 100vmax; }
+  [data-lcars-side="end"] > .lcars-deck > .lcars-field { padding-inline: 0 calc(var(--lcars-run) + var(--lcars-gap)); }
+
+  [data-lcars-side="both"] > .lcars-deck { grid-template: "elbow bar elbow2" auto "side field side2" 1fr / var(--lcars-side) minmax(0, 1fr) var(--lcars-side); }
+  [data-lcars-side="both"] > .lcars-deck[data-lcars-bar="bottom"] { grid-template: "side field side2" 1fr "elbow bar elbow2" auto / var(--lcars-side) minmax(0, 1fr) var(--lcars-side); }
+  [data-lcars-side="both"] > .lcars-deck > .lcars-side.lcars-mirror { display: flex; grid-area: side2; }
+  [data-lcars-side="both"] > .lcars-deck > .lcars-elbow.lcars-mirror { display: block; grid-area: elbow2; }
+  [data-lcars-side="both"] > .lcars-deck > .lcars-bar { padding-inline-end: calc(var(--lcars-run) + var(--lcars-gap)); }
+  [data-lcars-side="both"] > .lcars-deck > .lcars-bar > .lcars-end { padding-inline-end: calc(var(--lcars-pad) * 0.7); border-radius: 0; }
+  [data-lcars-side="both"] > .lcars-deck > .lcars-field { padding-inline-end: calc(var(--lcars-run) + var(--lcars-gap)); }
+
+  /* Inside a field: one column when narrow, a wide one and a side one when there is room. */
+  .lcars-split { display: grid; gap: var(--lcars-arm) calc(var(--lcars-arm) * 1.5); }
+  .lcars-split > * { min-width: 0; }
+  .lcars-stack { display: grid; gap: var(--lcars-arm); align-content: start; }
+  .lcars-title { margin: 0; padding-inline-end: 0.045em; font: 400 min(13cqi, calc(var(--lcars-arm) * 1.9 / var(--lcars-cap))) / 1 var(--lcars-font-display); letter-spacing: -0.045em; text-align: end; white-space: nowrap; color: var(--lcars-display); }
+
+  /* A bank of settings. Each row is a fieldset: the big number is the live value, the buttons set it. */
+  .lcars-bank { display: grid; gap: var(--lcars-gap) calc(var(--lcars-arm) * 1.5); grid-template-columns: repeat(auto-fit, minmax(min(100%, 27rem), 1fr)); }
+  .lcars-set { display: grid; grid-template-columns: calc(var(--lcars-row) * 1.7) minmax(calc(var(--lcars-row) * 2.2), 1.3fr); grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; gap: var(--lcars-gap); min-width: 0; margin: 0; padding: 0; border: 0; }
+  .lcars-set > .lcars-block { min-height: var(--lcars-row); padding-bottom: calc(var(--lcars-pad) * 0.9); }
+  .lcars-number { font: 400 calc(var(--lcars-row) / var(--lcars-cap)) / 1 var(--lcars-font-display); letter-spacing: -0.05em; text-align: end; font-variant-numeric: tabular-nums; color: var(--lcars-data); }
+  .lcars-set > .lcars-number { padding-inline-end: calc(var(--lcars-gap) * 1.6); }
+
+  /* Readings: a dl whose rows are divs of a dt and one or two dds. */
+  .lcars-read { display: grid; grid-template-columns: auto 1fr auto; gap: max(6px, calc(4.2 * var(--lcars-u))) calc(var(--lcars-gap) * 3); align-content: start; margin: 0; font-variant-numeric: tabular-nums; counter-reset: lcars-row; }
+  .lcars-read > div { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; align-items: center; counter-increment: lcars-row; }
+  .lcars-read dt { color: var(--lcars-display); }
+  .lcars-read dd { margin: 0; text-align: end; color: var(--lcars-data); }
+  .lcars-read dd + dd { min-width: 4.6em; }
+  .lcars-read[data-lcars-numbered] dt::before { content: counter(lcars-row, decimal-leading-zero) / ""; margin-inline-end: 0.9em; color: var(--lcars-muted-text); }
+
+  /* Codes as texture. A row lights, then the next one. Hide it from assistive technology. */
+  .lcars-codes { display: grid; grid-template-columns: repeat(var(--lcars-columns, 5), auto); justify-content: space-between; align-content: start; gap: calc(2.8 * var(--lcars-u)) calc(var(--lcars-gap) * 2); font: var(--lcars-small); font-variant-numeric: tabular-nums; color: var(--lcars-display); }
+  .lcars-codes > span { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; text-align: end; animation: lcars-row 12s steps(1, end) infinite; }
+  .lcars-codes > span:nth-child(2) { animation-delay: 1.5s; }
+  .lcars-codes > span:nth-child(3) { animation-delay: 3s; }
+  .lcars-codes > span:nth-child(4) { animation-delay: 4.5s; }
+  .lcars-codes > span:nth-child(n + 5) { animation: none; }
+  .lcars-codes b { font-weight: 400; }
+
+  /* A chart: columns of light. Each li sets --lcars-at, from 0 to 100, and holds its reading as text. */
+  .lcars-chart { display: grid; grid-template: "head head" auto "scale levels" 1fr "gap axis" auto / auto minmax(0, 1fr); gap: calc(var(--lcars-gap) * 2); margin: 0; }
+  .lcars-chart-head { grid-area: head; display: flex; justify-content: space-between; gap: 1em; color: var(--lcars-display); }
+  .lcars-scale { grid-area: scale; display: flex; flex-direction: column; justify-content: space-between; font: var(--lcars-small); text-align: end; color: var(--lcars-muted-text); }
+  .lcars-axis { grid-area: axis; display: flex; justify-content: space-between; font: var(--lcars-small); color: var(--lcars-muted-text); }
+  .lcars-levels { grid-area: levels; position: relative; display: flex; gap: var(--lcars-gap); min-height: calc(118 * var(--lcars-u)); margin: 0; padding: 0; list-style: none; }
+  .lcars-levels > li {
+    --lcars-on: var(--lcars-meter-on);
+    flex: 1;
+    background:
+      repeating-linear-gradient(to top, transparent 0 calc(5% - var(--lcars-u)), var(--lcars-bg) calc(5% - var(--lcars-u)) 5%),
+      linear-gradient(to top, var(--lcars-on) calc(round(var(--lcars-at), 5) * 1%), var(--lcars-unlit) 0);
+  }
+  .lcars-levels > li:last-child { --lcars-on: var(--lcars-data); }
+  .lcars-levels > li:hover { --lcars-on: var(--lcars-data-hi); }
+  .lcars-levels > li > span { position: absolute; inset-inline-end: 0; bottom: calc(100% + var(--lcars-gap) * 2); padding-inline-start: 1em; background: var(--lcars-bg); color: var(--lcars-data-hi); white-space: nowrap; }
+  .lcars-levels > li:not(:hover) > span { width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
+}
+
+@layer lcars.parts {
+  @keyframes lcars-row { 0% { color: var(--lcars-data-hi); } 12.5% { color: inherit; } }
+
+  @container lcars (min-width: 46rem) {
+    .lcars-split { grid-template-columns: minmax(0, 1fr) calc(262 * var(--lcars-u)); }
+    .lcars-split > .lcars-title { grid-area: 1 / 2; }
+    .lcars-split[data-lcars-even] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  /* The narrow sidebar keeps its short codes. Names stay for screen readers, long codes and texture go. */
+  @container lcars (max-width: 46rem) {
+    .lcars-screen { --lcars-side: 46px; --lcars-row: 40px; --lcars-arm: 20px; }
+    .lcars-side .lcars-name { position: absolute; clip-path: inset(50%); }
+    .lcars-wide, .lcars-mirror > .lcars-block > span { display: none; }
+    .lcars-field { padding-inline-start: calc(var(--lcars-gap) * 3); }
+    .lcars-set { grid-template-columns: 36px 62px; }
+    .lcars-set > .lcars-number { align-self: end; font-size: 34px; }
+    .lcars-set > .lcars-block { padding-inline: 7px; }
+    .lcars-set > .lcars-button { padding-inline: 11px; }
+    [data-lcars-side="end"] > .lcars-deck > .lcars-field { padding-inline: 0 calc(var(--lcars-gap) * 3); }
+    [data-lcars-side="both"] > .lcars-deck { --lcars-side: 32px; --lcars-run: 12px; --lcars-r-in: 10px; --lcars-r-out: 32px; }
+    [data-lcars-side="both"] > .lcars-deck > .lcars-field { padding-inline-end: calc(var(--lcars-gap) * 3); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lcars-codes > span { animation: none; }
+  }
 }

@@ -5,6 +5,7 @@ import { readFileSync, writeFileSync, readdirSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { site } from './site.mjs';
+import { partsPage } from './partspage.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DEFAULT = 'tng';
@@ -219,6 +220,7 @@ const outputs = {
   'impl/shell/palette.sh': paletteSh(),
   'impl/shell/palette.zsh': paletteZsh(),
   ...site({ themes, roles, type: resolvedType(), version: readJson('package.json').version, dimmed, blinkSeconds, dim, snap, header }),
+  'docs/parts.html': partsPage({ themes, header }),
 };
 
 // Pages serves docs/ alone, so the site gets its own copy of what the package ships to browsers.
