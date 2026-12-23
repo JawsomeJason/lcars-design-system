@@ -63,6 +63,26 @@ export const transporter = (id = 'tr') => screen(deck({
 </div>`,
 }));
 
+const sign = (words) => `<div class="lcars-sign" role="status">${'<i></i>'.repeat(4)}<strong>${words}</strong>${'<i></i>'.repeat(4)}</div>`;
+const leak = (html) => html.replace(/<div>(?=<dt>Coolant)/, '<div data-lcars-state="alert">');
+
+export const bridge = (id = 'bridge') => screen([
+  deck({
+    label: 'Bridge',
+    sidebar: side(block('01', 'Helm', color('accent')), block('02', 'Tactical'), block('40-274', '', color('stub')), block('', '', ' grow:2'), block('03', 'Conn'), block('', '', ' grow:1')),
+    far: mirror(block('44-02', '', color('accent')), block('18-70'), block('', '', ' grow:1'), block('40-257', '', color('stub')), block('', '', ' grow:2')),
+    top: bar(cut('Bridge'), seg('04-7', size('m') + color('accent')), seg('', size('s') + color('stub')), seg(), seg('04-7', size('m') + color('block')), seg('04-7', size('m') + color('accent'))),
+    field: `<div class="lcars-stack">${sign('Condition green')}${codes(CODES, ' lcars-wide')}</div>`,
+  }),
+  deck({
+    label: 'Engineering', at: 'bottom',
+    sidebar: side(block('36', 'Engineering'), block('', '', `${color('frame')} grow`), block('51-9', '', color('stub'))),
+    far: mirror(block('36-11'), block('', '', `${color('frame')} grow`)),
+    top: bar(cut('Engineering'), seg('', size('s') + color('stub')), seg(), seg('62-1', size('l') + color('block'))),
+    field: `<div class="lcars-split" data-lcars-even>${leak(read([['Warp core', '98%', 'Nominal'], ['Impulse', '82%', 'Nominal'], ['Coolant', '12%', 'Leak'], ['Plasma', '41%', 'Nominal']], ' data-lcars-numbered'))}<div class="lcars-stack">${gauge('Core pressure', 88, [60, 85])}</div></div>`,
+  }),
+].join('\n'), ` data-lcars-side="both" id="${id}"`);
+
 export const operations = (id = 'ops') => screen([
   deck({
     label: 'Main display', at: 'bottom',
@@ -111,4 +131,5 @@ export const parts = [
   { id: 'upright', title: 'Upright slider', note: 'The same input, standing up.', html: screen(`<div class="lcars-triple">${slider('u-1', 'Phase', 100, null, UPRIGHT)}${slider('u-2', 'Matter', 60, [75, 90], UPRIGHT)}${slider('u-3', 'Buffer', 0, null, UPRIGHT)}</div>`) },
   { id: 'gauge', title: 'Gauge', note: 'Shows a value and cannot be moved. It wraps a meter element.', html: screen(`<div class="lcars-stack">${gauge('Plasma', 41, [60, 85])}${gauge('Coolant', 72, [60, 85])}${gauge('Pressure', 96, [60, 85])}</div>`) },
   { id: 'state', title: 'State', note: 'One setting, three words: normal, caution, alert. Every part reads it.', html: screen(`<div class="lcars-stack">${['normal', 'caution', 'alert'].map((st) => `<div style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--lcars-gap)"><div class="lcars-block" data-lcars-state="${st}"><span>02</span><span class="lcars-name">Block</span></div><button class="lcars-button" type="button" data-lcars-state="${st}"><span>Button</span></button>${pill('Pill', WORDS[st], ` data-lcars-state="${st}"`)}<span class="lcars-word" data-lcars-state="${st}">${WORDS[st]}</span></div>`).join('')}${read([['Warp core', '98%', 'Nominal'], ['Coolant', '31%', 'Low'], ['Plasma', '4%', 'Leak']]).replace(/<div>(?=<dt>Coolant)/, '<div data-lcars-state="caution">').replace(/<div>(?=<dt>Plasma)/, '<div data-lcars-state="alert">')}</div>`) },
+  { id: 'sign', title: 'Alert sign', note: 'Bars close in on the words. Reduced motion holds them still.', html: screen(sign('Red alert')) },
 ];

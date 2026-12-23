@@ -279,6 +279,14 @@
   .lcars-control[data-lcars-upright] > .lcars-slider::-moz-range-track { width: 100%; height: 100%; }
   .lcars-control[data-lcars-upright] > .lcars-slider::-moz-range-thumb { width: 100%; height: var(--lcars-thumb); }
 
+  /* The alert sign: bars above and below the words, longest outside. */
+  .lcars-sign { display: grid; justify-items: center; gap: calc(var(--lcars-gap) * 1.4); }
+  .lcars-sign > i { width: 100%; height: calc(9 * var(--lcars-u)); border-radius: 100vmax; background: var(--lcars-frame); }
+  .lcars-sign > i:is(:nth-child(2), :nth-last-child(2)) { width: 86%; }
+  .lcars-sign > i:is(:nth-child(3), :nth-last-child(3)) { width: 72%; }
+  .lcars-sign > i:is(:nth-child(4), :nth-last-child(4)) { width: 58%; }
+  .lcars-sign > strong { margin-block: calc(var(--lcars-gap) * 2); font: 400 min(12.5cqi, calc(var(--lcars-arm) * 2.6 / var(--lcars-cap))) / 1 var(--lcars-font-display); letter-spacing: -0.045em; text-box: trim-both cap alphabetic; white-space: nowrap; color: var(--lcars-display); }
+
   @keyframes lcars-row { 0% { color: var(--lcars-data-hi); } 12.5% { color: inherit; } }
 
   @container lcars (min-width: 46rem) {
@@ -323,4 +331,60 @@
   /* The word is what tells people who cannot see the color. It sits on a plate, so it reads in every era. */
   .lcars-word { color: var(--lcars-ok-text); }
   :is(.lcars-control, .lcars-read > div):is([data-lcars-state="caution"], [data-lcars-state="alert"]) :is(.lcars-word, dd:last-child), .lcars-word:is([data-lcars-state="caution"], [data-lcars-state="alert"]) { justify-self: end; min-width: 0; margin-block: -0.14em; padding: 0.14em 0.4em; background: var(--lcars-state); color: var(--lcars-state-ink); }
+
+  /* On a deck or a whole screen the same setting is an alert. The structure turns to one color and a few
+     blocks stay pale, as on the ships' own condition screens. Readings keep their colors, so one that is
+     wrong still stands out. */
+  @media not (forced-colors: active) {
+    :is(.lcars-screen, .lcars-deck):is([data-lcars-state="caution"], [data-lcars-state="alert"]) {
+      --lcars-frame: var(--lcars-condition);
+      --lcars-accent: var(--lcars-condition);
+      --lcars-stub: var(--lcars-condition-pale);
+      --lcars-block: var(--lcars-condition-dim);
+      --lcars-on-frame: var(--lcars-condition-ink);
+      --lcars-on-accent: var(--lcars-condition-ink);
+      --lcars-on-block: #fff;
+      --lcars-state: var(--lcars-meter-on);
+      --lcars-state-ink: var(--lcars-ink);
+    }
+    :is(.lcars-screen, .lcars-deck)[data-lcars-state="caution"] {
+      --lcars-condition: var(--lcars-yellow);
+      --lcars-condition-ink: var(--lcars-ink);
+      --lcars-condition-dim: color-mix(in oklab, var(--lcars-yellow), black 50%);
+      --lcars-condition-pale: color-mix(in oklab, var(--lcars-yellow), white 70%);
+      --lcars-display: light-dark(var(--lcars-warning-text), var(--lcars-data-hi));
+    }
+    :is(.lcars-screen, .lcars-deck)[data-lcars-state="alert"] {
+      --lcars-condition: var(--lcars-alert);
+      --lcars-condition-ink: var(--lcars-alert-ink);
+      --lcars-condition-dim: color-mix(in oklab, var(--lcars-alert), black 35%);
+      --lcars-condition-pale: var(--lcars-alert-pale);
+      --lcars-display: light-dark(var(--lcars-alert-text), var(--lcars-alert-pale));
+    }
+    [data-lcars-mode="print"] :is(.lcars-screen, .lcars-deck) { --lcars-condition-pale: var(--lcars-yellow); }
+  }
+
+  /* Each bar lights once in 2 seconds on red alert and once in 4 on yellow, in hard cuts. Three flashes in one
+     second is the limit for safety. */
+  :is([data-lcars-state="caution"], [data-lcars-state="alert"]) .lcars-sign > i { animation: lcars-close var(--lcars-blink, 2s) steps(1, end) infinite; }
+  [data-lcars-state="caution"] .lcars-sign > i { animation-duration: calc(2 * var(--lcars-blink, 2s)); }
+  .lcars-sign > i:is(:nth-child(2), :nth-last-child(2)) { animation-delay: calc(var(--lcars-blink, 2s) / 8); }
+  .lcars-sign > i:is(:nth-child(3), :nth-last-child(3)) { animation-delay: calc(var(--lcars-blink, 2s) / 4); }
+  .lcars-sign > i:is(:nth-child(4), :nth-last-child(4)) { animation-delay: calc(var(--lcars-blink, 2s) * 3 / 8); }
+  @keyframes lcars-close { 0% { background: var(--lcars-stub); } 25% { background: var(--lcars-frame); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lcars-screen .lcars-sign > i { animation: none; }
+  }
+
+  /* High contrast modes: the reader's own colors, with the shapes kept. */
+  @media (forced-colors: active) {
+    .lcars-screen {
+      forced-color-adjust: none;
+      --lcars-bg: Canvas; --lcars-ink: Canvas; --lcars-frame-ink: Canvas; --lcars-alert-ink: Canvas;
+      --lcars-frame: CanvasText; --lcars-block: CanvasText; --lcars-accent: CanvasText; --lcars-meter-on: CanvasText; --lcars-yellow: CanvasText; --lcars-alert: CanvasText;
+      --lcars-text: CanvasText; --lcars-display: CanvasText; --lcars-data: CanvasText; --lcars-data-hi: CanvasText; --lcars-value: CanvasText; --lcars-ok-text: CanvasText; --lcars-muted-text: CanvasText;
+      --lcars-unlit: GrayText; --lcars-stub: Highlight; --lcars-on-stub: HighlightText; --lcars-focus: Highlight;
+    }
+  }
 }

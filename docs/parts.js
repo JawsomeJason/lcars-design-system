@@ -24,3 +24,14 @@ operations.addEventListener('change', ({ target }) => {
   }
   operations.querySelectorAll('.lcars-chart').forEach((chart, i) => { chart.hidden = i !== names[target.value]; });
 });
+
+const screen = document.getElementById('bridge');
+const words = { normal: 'Condition green', caution: 'Yellow alert', alert: 'Red alert' };
+const form = document.querySelector('.conditions');
+form.addEventListener('change', () => {
+  const { condition, scope } = Object.fromEntries(new FormData(form));
+  const deck = screen.querySelector('.lcars-deck');
+  for (const el of [screen, deck]) el.removeAttribute('data-lcars-state');
+  (scope === 'deck' ? deck : screen).setAttribute('data-lcars-state', condition);
+  screen.querySelector('.lcars-sign > strong').textContent = words[condition];
+});
