@@ -70,7 +70,7 @@ export const bridge = (id = 'bridge') => screen([
     sidebar: side(block('01', 'Helm', color('accent')), block('02', 'Tactical'), block('40-274', '', color('stub')), block('', '', ' grow:2'), block('03', 'Conn'), block('', '', ' grow:1')),
     far: mirror(block('44-02', '', color('accent')), block('18-70'), block('', '', ' grow:1'), block('40-257', '', color('stub')), block('', '', ' grow:2')),
     top: bar(cut('Bridge'), seg('04-7', size('m') + color('accent')), seg('', size('s') + color('stub')), seg(), seg('04-7', size('m') + color('block')), seg('04-7', size('m') + color('accent'))),
-    field: `<div class="lcars-stack">${sign('Condition green')}${codes(CODES, ' lcars-wide')}</div>`,
+    field: `<div class="lcars-stack">${sign('Condition green')}${codes(CODES)}</div>`,
   }),
   deck({
     label: 'Engineering', at: 'bottom',
