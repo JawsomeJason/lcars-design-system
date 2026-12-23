@@ -26,6 +26,19 @@ for (const era of eras) {
   });
 }
 
+test('axe, the guide, every era and mode', async ({ page, browserName }) => {
+  test.skip(browserName !== 'chromium', 'The colors are the same in every browser.');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('http://lcars.test/docs/index.html');
+  const found = [];
+  for (const era of eras) for (const mode of ['dark', 'light', 'print']) {
+    await page.locator(`.controls [data-set-theme="${era}"]`).click();
+    await page.locator(`.controls [data-set-mode="${mode}"]`).click();
+    found.push(...await audit(page, `${era} ${mode}`));
+  }
+  expect(found).toEqual([]);
+});
+
 test('the whole parts page works from the keyboard, with focus in view', async ({ page, browserName }) => {
   test.skip(browserName === 'webkit', 'Safari tabs to links and buttons only when the reader turns that on.');
   await page.goto('http://lcars.test/docs/parts.html');

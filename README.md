@@ -1,11 +1,42 @@
 # LCARS Design System
 
 An LCARS-inspired design system: design tokens, component specs and reference implementations.
-Terminal first; CSS and SVG later.
+For web pages and terminals.
 
 **[Read the guide](https://jawsomejason.github.io/lcars-design-system/)**: how LCARS is built, era by
 era, with every theme, role, mode and type level live on the page. It is generated from the tokens
 into `docs/`, which GitHub Pages serves from `main`.
+
+## Use it on a web page
+
+```html
+<link rel="stylesheet" href="lcars-design-system/css/fonts.css">
+<link rel="stylesheet" href="lcars-design-system/css/index.css">
+
+<div class="lcars-box" data-lcars-theme="tng">
+  <div class="lcars-screen">
+    <section class="lcars-deck">
+      <div class="lcars-side">
+        <button class="lcars-block"><span>01</span><span class="lcars-name">Helm</span></button>
+      </div>
+      <div class="lcars-elbow"></div>
+      <div class="lcars-bar"><h2 class="lcars-cut">Bridge</h2><span class="lcars-seg"></span><span class="lcars-seg lcars-end"></span></div>
+      <div class="lcars-field"><p class="lcars-prose">Your page goes here.</p></div>
+    </section>
+  </div>
+</div>
+```
+
+```js
+import { enhance } from 'lcars-design-system/js';
+enhance(); // keeps slider and bank numbers in step
+```
+
+Loading the CSS changes nothing else on your page. [`docs/parts.html`](docs/parts.html) has every part with its
+markup, and [`spec/parts.md`](spec/parts.md) says what each is for. Coming from 0.7? See
+[MIGRATING.md](MIGRATING.md).
+
+It needs a browser with container queries, cascade layers and `:has()`.
 
 ## Layout
 
@@ -16,11 +47,15 @@ into `docs/`, which GitHub Pages serves from `main`.
 | `tokens/themes/*.tokens.json` | Themes (eras): each role's color, light-mode measurements, sources |
 | `tokens/modes/*.tokens.json` | Modes: shared `light` and `print` values                 |
 | `spec/anatomy.md`        | Frame geometry: gap, arm, sidebar, elbow radii, cut, end cap    |
+| `css/`                   | The parts, the generated role variables, the fonts sheet, and `compat/` for 0.7 names |
+| `js/lcars.js`            | Optional. Keeps slider and bank numbers in step                 |
+| `fonts/`                 | Antonio and Lato, with their licenses                           |
+| `spec/parts.md`          | The CSS parts: what each is for, states and alerts              |
 | `spec/pill.md`           | The pill component: anatomy, states, roles                      |
 | `tokens/type.tokens.json`, `spec/type.md` | Typography: faces, weights, tracking, cap ratio, levels |
 | `spec/guidelines.md`     | What colors mean, escalation, shape rules                       |
 | `impl/shell/`            | Terminal implementation: generated theme files and the renderer |
-| `docs/`                  | The guide: `index.html` and `roles.css` generated, `lcars.css` hand-written |
+| `docs/`                  | The site: the guide and the parts page, generated               |
 | `scripts/build.mjs`      | Generates every committed output from the tokens                |
 
 Tokens use the [Design Tokens Community Group format](https://www.designtokens.org/tr/drafts/format/)
@@ -36,8 +71,7 @@ A consumer reads the resolved `dist/tokens.json`, never the DTCG files, or uses 
 
 - `impl/shell/` draws pills in truecolor terminals and zsh prompts. See
   [`impl/shell/README.md`](impl/shell/README.md).
-- `docs/roles.css` and `docs/lcars.css` are the CSS behind the guide: role variables per theme and
-  mode, and the frame, elbow, cut heading, block and pill. A fuller `impl/css/` is planned.
+- `css/` and `js/` are the web parts.
 
 ## Use it from JavaScript
 
@@ -51,7 +85,7 @@ Pin a release straight from GitHub; it is not on npm:
 const tokens = require('lcars-design-system'); // dist/tokens.json
 const { theme, mode } = tokens.default;        // 'tng', 'dark'
 const roles = tokens.themes[theme].modes[mode];
-roles.ok;                                       // '#8899ff'
+roles.ok;                                       // '#9571c6'
 tokens.themes.voy.modes.light.display;          // '#555566'
 tokens.type.capRatio;                           // 0.859375
 ```
@@ -94,9 +128,22 @@ Edit `tokens/` or `scripts/build.mjs`, then:
 
 ```sh
 node scripts/build.mjs   # regenerate outputs
-sh test/run.sh           # tests (node and zsh needed)
-sh demo/pills.sh         # look at it
+npm test                 # tokens, terminal, host page safety, layout, controls (seconds)
+npm run test:pictures    # a picture of every part in every era and state (seconds, Mac only)
+npm run test:full        # axe, keyboard, motion and contrast in three browsers (about a minute)
+sh demo/pills.sh         # look at the terminal pills
 ```
+
+The first run needs `npm install` and `npx playwright install`. After a change you meant, run
+`npm run test:pictures -- --update-snapshots=changed` and look at each new picture before you commit it.
+
+| Mistake made before                              | What catches it now                              |
+| ------------------------------------------------ | ------------------------------------------------ |
+| CSS that restyles the page it joins              | `test/safety.check.mjs`                          |
+| A label cut off or painted over at some width    | `test/layout.check.mjs`, 320 to 1920 px          |
+| Text too dim to read in one era                  | `test/contrast.mjs`, and axe in `test:full`      |
+| A look that breaks while every check passes      | `npm run test:pictures`                          |
+| A part that works in one browser only            | `npm run test:full`                              |
 
 ## Credit
 

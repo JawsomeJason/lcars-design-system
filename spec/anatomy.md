@@ -57,6 +57,9 @@ captures give a sidebar of 7.1 to 7.6 arms (TNG) or 3.8 to 4.6 (VOY), an inner r
 arms (median 1.3), and an outer radius of 1.9 to 5.1 arms. To build the canon look, derive the arm
 from the sidebar (about sidebar ÷ 7) and keep the inner radius clamped.
 
+The CSS parts sit between the two: a 22u arm, a sidebar of 5.1 arms, an outer radius of 2.2 arms and an inner
+radius of 1. Change them with `--lcars-arm`, `--lcars-side`, `--lcars-r-out` and `--lcars-r-in` on `lcars-screen`.
+
 ## States
 
 Every state change is a hard cut, never a transition. A pressed or selected control takes the

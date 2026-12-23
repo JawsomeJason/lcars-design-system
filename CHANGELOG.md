@@ -19,6 +19,12 @@ Breaking, below 1.0: [MIGRATING.md](MIGRATING.md) has the two-line fix and the t
 - New roles: `yellow`, `alert-ink`, `alert-pale`, `frame-ink`, `ok-text`, `warning-text`, `muted-text`.
   `alert-text` has its own value in VOY, FC and NEM. Text on the page and ink on every fill reach
   4.5:1 in every theme and mode, and a test holds that. Fills stay as the screen shows them.
+- **Screens**: decks with a sidebar, a bar and an elbow on any corner, blocks, buttons, banks, readings, codes and
+  a chart. **Controls**: sliders and gauges on real `range` and `meter` elements. **State**: one
+  `data-lcars-state` for normal, caution and alert, which on a deck or screen is yellow or red alert.
+  `spec/parts.md` and `docs/parts.html` cover them, and `js/lcars.js` is optional.
+- Tests: host page safety, layout from 320 to 1920 px, controls, alerts, a picture of every part in every era and
+  state, and a full pass in Chromium, Firefox and WebKit.
 - The two fonts ship in `fonts/`, with their licenses, and `css/fonts.css` loads them.
 
 ## 0.7.0

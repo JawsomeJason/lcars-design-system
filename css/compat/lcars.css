@@ -159,7 +159,7 @@ a.block[aria-current] { background: var(--lcars-stub); }
 .pill .label { display: inline-flex; align-items: center; height: 100%; padding-inline: calc(var(--ph) * 0.5); border-radius: calc(var(--ph) * 0.5) 0 0 calc(var(--ph) * 0.5); background: var(--pb); color: var(--pi); text-transform: uppercase; letter-spacing: 0.04em; font-weight: 700; }
 .pill .value { color: var(--vc); padding-inline: calc(var(--ph) * 0.5); }
 .pill .end { width: calc(var(--ph) * 0.5); height: 100%; background: var(--pb); border-radius: 0 calc(var(--ph) * 0.5) calc(var(--ph) * 0.5) 0; }
-.pill.off { --pb: var(--lcars-unlit); --vc: var(--lcars-muted-text); --pi: var(--lcars-label-ink); }
+.pill.off { --pb: var(--lcars-unlit); --vc: var(--lcars-muted-text); --pi: var(--lcars-text); }
 .pill.blink { animation: blink var(--blink, 2s) steps(1, end) infinite; }
 @keyframes blink { 0% { --pb: var(--c); } 50% { --pb: var(--cd); } }
 @property --pb { syntax: "<color>"; inherits: true; initial-value: #333; }

@@ -11,7 +11,7 @@
       "$value": "{theme}"
     },
     "frame": {
-      "$description": "Elbows, top and bottom bars. Never carries text.",
+      "$description": "Elbows, top and bottom bars. Carries only small codes, in frame-ink.",
       "$value": "{theme}"
     },
     "frame-ink": {
