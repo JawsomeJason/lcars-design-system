@@ -16,9 +16,10 @@ async function open(page, { era, state = 'normal', mode = 'dark', width = 820 })
     document.documentElement.dataset.lcarsTheme = era;
     document.documentElement.dataset.lcarsMode = mode;
     for (const el of document.querySelectorAll('[data-part] .lcars-box > .lcars-screen')) el.dataset.lcarsState = state;
-    document.querySelector('#alert .lcars-sign > strong').textContent = { normal: 'Condition green', caution: 'Yellow alert', alert: 'Red alert' }[state];
     await document.fonts.ready;
   }, [era, state, mode]);
+  await page.locator('.conditions input[value="screen"]').check();
+  await page.locator(`.conditions input[value="${state}"]`).check();
 }
 const picture = (page, id) => page.locator(`#${id} .lcars-box`);
 const same = { animations: 'disabled', maxDiffPixels: 12, threshold: 0.02 };

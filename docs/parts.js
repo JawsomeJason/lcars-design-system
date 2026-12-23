@@ -26,12 +26,26 @@ operations.addEventListener('change', ({ target }) => {
 });
 
 const screen = document.getElementById('bridge');
-const words = { normal: 'Condition green', caution: 'Yellow alert', alert: 'Red alert' };
+const conditions = {
+  normal: { sign: 'Condition green', coolant: ['91%', 'Nominal'], pressure: [41, 'Nominal'] },
+  caution: { sign: 'Yellow alert', coolant: ['46%', 'Low'], pressure: [72, 'Caution'] },
+  alert: { sign: 'Red alert', coolant: ['12%', 'Leak'], pressure: [88, 'Alert'] },
+};
 const form = document.querySelector('.conditions');
 form.addEventListener('change', () => {
   const { condition, scope } = Object.fromEntries(new FormData(form));
   const deck = screen.querySelector('.lcars-deck');
   for (const el of [screen, deck]) el.removeAttribute('data-lcars-state');
   (scope === 'deck' ? deck : screen).setAttribute('data-lcars-state', condition);
-  screen.querySelector('.lcars-sign > strong').textContent = words[condition];
+  const { sign, coolant, pressure: [at, word] } = conditions[condition];
+  screen.querySelector('.lcars-sign > strong').textContent = sign;
+  const row = [...screen.querySelectorAll('.lcars-read > div')].find((el) => el.firstElementChild.textContent === 'Coolant');
+  row.dataset.lcarsState = condition;
+  row.querySelectorAll('dd').forEach((dd, i) => { dd.textContent = coolant[i]; });
+  const gauge = screen.querySelector('.lcars-control');
+  gauge.dataset.lcarsState = condition;
+  gauge.style.setProperty('--lcars-at', at);
+  gauge.querySelector('output').textContent = at;
+  gauge.querySelector('.lcars-word').textContent = word;
+  gauge.querySelector('meter').value = at;
 });

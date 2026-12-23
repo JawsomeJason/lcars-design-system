@@ -1,6 +1,3 @@
-// The docs site and the role variables, generated from the resolved themes by build.mjs. docs/site.css and the
-// other files in css/ are hand-written and read the variables written here.
-
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
 // Site copy per era, in air order. Colors and sources come from the theme files.
@@ -59,7 +56,6 @@ export function site({ themes, roles, type, version, dimmed, blinkSeconds, dim, 
   const structural = roleNames.filter((n) => !aliasOf(n) && n !== 'unlit');
   const semantic = roleNames.filter((n) => aliasOf(n));
 
-  // --- roles.css: the package's, and the v0.7.0 one with its unprefixed attributes ----------------
   function rolesCss({ theme, modeAttr, blink, note }) {
     const out = [`/* ${header('').trim()} */`, note, `[${theme}] { ${blink}: ${blinkSeconds * 2}s; }`];
     for (const t of themes) {

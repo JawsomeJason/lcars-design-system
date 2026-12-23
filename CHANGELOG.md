@@ -2,7 +2,9 @@
 
 Versions follow the rules in the README's "Versions" section.
 
-## Unreleased
+## 0.9.0
+
+0.8.0 was never released. It was a draft with a different look, and this version replaces it.
 
 Breaking, below 1.0: [MIGRATING.md](MIGRATING.md) has the two-line fix and the table of new names.
 
@@ -13,7 +15,8 @@ Breaking, below 1.0: [MIGRATING.md](MIGRATING.md) has the two-line fix and the t
   cascade layer, and sizes follow the box a screen is in. Loading it changes nothing on a page that
   does not use it, and a test proves that.
 - **Colors change.** TNG `accent` and `meter-on` go from `#8899ff` to `#9571c6`, the violet measured
-  from episode frames. VOY `alert` goes from `#873421` to `#bb5533`, measured from "Cathexis".
+  from episode frames. VOY `alert` goes from `#873421` to `#bb5533`, a step brighter
+  than the red alert screen in "Cathexis" measures.
 - **`warning` now follows the new `yellow` role** instead of `stub`, so a warning no longer looks like a
   pressed button. **`removed` follows `alert-text`** instead of `alert`.
 - New roles: `yellow`, `alert-ink`, `alert-pale`, `frame-ink`, `ok-text`, `warning-text`, `muted-text`.

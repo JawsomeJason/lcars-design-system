@@ -1,6 +1,5 @@
 #!/usr/bin/env node
-// Generates every committed output from tokens/: dist/tokens.json, impl/shell/palette.sh,
-// impl/shell/palette.zsh, css/roles.css, the docs page, and the copy of css/ that GitHub Pages serves. `node scripts/build.mjs --check` exits 1 when a committed output is stale.
+// Generates every committed output from tokens/. `node scripts/build.mjs --check` exits 1 when a committed output is stale.
 import { readFileSync, writeFileSync, readdirSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';

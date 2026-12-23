@@ -1,5 +1,5 @@
 {
-  "$description": "Voyager, pastel. Measured from Voyager screen captures on Memory Alpha (DVD era); panel-true values snapped to web-safe or doubled-nibble hex; screen-true values. Alert red and its pale blocks are measured from the \"Alert: Condition Red\" screen in \"Cathexis\" (https://memory-alpha.fandom.com/wiki/File:Vehicle_status,_condition_red.jpg).",
+  "$description": "Voyager, pastel. Measured from Voyager screen captures on Memory Alpha (DVD era); panel-true values snapped to web-safe or doubled-nibble hex; screen-true values. Alert red and its pale blocks come from the \"Alert: Condition Red\" screen in \"Cathexis\" (https://memory-alpha.fandom.com/wiki/File:Vehicle_status,_condition_red.jpg), a step brighter than the #af5038 and #d3e393 measured there.",
   "$extensions": {
     "lcars.theme": {
       "name": "VOY",

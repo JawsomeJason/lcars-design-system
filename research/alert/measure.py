@@ -1,12 +1,9 @@
 #!/usr/bin/env python3
-"""Measures the alert colors in tokens/themes from four Memory Alpha captures, which it downloads
+"""Measures the alert colors in tokens/themes from Memory Alpha captures, which it downloads
 (they are show frames, so they are not in the repo). Needs Pillow and numpy:
 
     python3 research/alert/measure.py
-
-Each row selects one color family inside one region of a frame and prints its median and upper
-quartile. The upper quartile is the panel's lit color with the least film grade, and the theme takes
-it snapped to doubled hex digits, as the VOY theme does for its other roles."""
+"""
 import io, json, urllib.parse, urllib.request
 import numpy as np
 from PIL import Image
@@ -20,7 +17,6 @@ red = lambda a: (a[:, 0] > 1.6 * a[:, 1]) & (a[:, 0] > 110)
 dark_red = lambda a: (a[:, 0] > 2 * a[:, 1]) & (a[:, 0] > 90)
 pale = lambda a: (a[:, 1] > 150) & (a[:, 1] > 1.2 * a[:, 2])
 amber = lambda a: (a[:, 0] > 190) & (a[:, 1] > 130) & (a[:, 1] > 1.4 * a[:, 2])
-# role, frame, region (left, top, right, bottom), color family, token
 ROWS = [
     ("voy alert", VOY, (48, 40, 230, 300), red, "#bb5533"),
     ("voy alert-pale", VOY, (48, 20, 98, 300), pale, "#dddd99"),

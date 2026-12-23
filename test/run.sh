@@ -45,7 +45,7 @@ DIMACC=$(node -e 'console.log(process.argv[1].split(";").map((c) => Math.round(c
 
 # Values measured in the LCARS lab, checked against the resolved tokens
 spot() { eq "$(node -e 'const t=require("./dist/tokens.json"); console.log(t.themes[process.argv[1]].modes[process.argv[2]][process.argv[3]])' "$1" "$2" "$3")" "$4"; }
-t "VOY alert is measured from Cathexis"             spot voy dark alert '#bb5533'
+t "VOY alert comes from Cathexis"                   spot voy dark alert '#bb5533'
 t "TNG accent is the episode violet"               spot tng dark accent '#9571c6'
 t "TNG yellow is measured from the alert panel"    spot tng dark yellow '#eebb55'
 t "VOY points ok at its meter blue"               spot voy dark ok '#88bbdd'

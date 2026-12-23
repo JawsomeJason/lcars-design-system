@@ -53,7 +53,7 @@ const UPRIGHT = ' data-lcars-upright';
 export const transporter = (id = 'tr') => screen(deck({
   label: 'Transporter room 3',
   sidebar: side(block('03', 'Transporter', color('accent')), block('14', 'Pattern'), block('15', 'Buffer'), block('', '', `${color('frame')} grow:2`), block('88-4', '', color('stub')), block('', '', ' grow:1'), block('16', 'Pad')),
-  top: bar(cut('Transporter'), seg('', size('s') + color('stub')), seg('04-7', size('m') + color('accent')), seg(), seg('31-406', size('l') + color('block')), end()),
+  top: bar(cut('Transporter'), seg('', size('s') + color('stub')), seg('17-204', size('m') + color('accent')), seg(), seg('31-406', size('l') + color('block')), end()),
   field: `<div class="lcars-split" data-lcars-even>
 <div class="lcars-stack"><div class="lcars-triple">${['Phase', 'Matter', 'Buffer'].map((n) => slider(`${id}-${n}`, n, 100, null, UPRIGHT).replace('--lcars-at', '--lcars-length:calc(196 * var(--lcars-u));--lcars-at')).join('')}</div>
 <output class="lcars-block"${color('accent')} data-pattern><span>Ready to energize</span></output></div>
@@ -62,14 +62,13 @@ export const transporter = (id = 'tr') => screen(deck({
 }));
 
 const sign = (words) => `<div class="lcars-sign" role="status">${'<i></i>'.repeat(4)}<strong>${words}</strong>${'<i></i>'.repeat(4)}</div>`;
-const leak = (html) => html.replace(/<div>(?=<dt>Coolant)/, '<div data-lcars-state="alert">');
 
 export const bridge = (id = 'bridge') => screen([
   deck({
     label: 'Bridge',
     sidebar: side(block('01', 'Helm', color('accent')), block('02', 'Tactical'), block('40-274', '', color('stub')), block('', '', ' grow:2'), block('03', 'Conn'), block('', '', ' grow:1')),
     far: mirror(block('44-02', '', color('accent')), block('18-70'), block('', '', ' grow:1'), block('40-257', '', color('stub')), block('', '', ' grow:2')),
-    top: bar(cut('Bridge'), seg('04-7', size('m') + color('accent')), seg('', size('s') + color('stub')), seg(), seg('04-7', size('m') + color('block')), seg('04-7', size('m') + color('accent'))),
+    top: bar(cut('Bridge'), seg('06-3', size('m') + color('accent')), seg('', size('s') + color('stub')), seg(), seg('31-08', size('m') + color('block')), seg('52-6', size('m') + color('accent'))),
     field: `<div class="lcars-stack">${sign('Condition green')}${codes(CODES)}</div>`,
   }),
   deck({
@@ -77,7 +76,7 @@ export const bridge = (id = 'bridge') => screen([
     sidebar: side(block('36', 'Engineering'), block('', '', `${color('frame')} grow`), block('51-9', '', color('stub'))),
     far: mirror(block('36-11'), block('', '', `${color('frame')} grow`)),
     top: bar(cut('Engineering'), seg('', size('s') + color('stub')), seg(), seg('62-1', size('l') + color('block'))),
-    field: `<div class="lcars-split" data-lcars-even>${leak(read([['Warp core', '98%', 'Nominal'], ['Impulse', '82%', 'Nominal'], ['Coolant', '12%', 'Leak'], ['Plasma', '41%', 'Nominal']], ' data-lcars-numbered'))}<div class="lcars-stack">${gauge('Core pressure', 88, [60, 85])}</div></div>`,
+    field: `<div class="lcars-split" data-lcars-even>${read([['Warp core', '98%', 'Nominal'], ['Impulse', '82%', 'Nominal'], ['Coolant', '91%', 'Nominal'], ['Plasma', '41%', 'Nominal']], ' data-lcars-numbered')}<div class="lcars-stack">${gauge('Core pressure', 41, [60, 85])}</div></div>`,
   }),
 ].join('\n'), ` data-lcars-side="both" id="${id}"`);
 
@@ -90,7 +89,7 @@ export const operations = (id = 'ops') => screen([
       block('', '', `${color('frame')} grow:3`), block('71-2240', '', color('stub')), block('', '', `${color('frame')} grow:1`), block('10-31'),
     ].join('')}</div>`,
     far: mirror(block('22-47', '', color('stub')), block('08-114'), block('', '', `${color('frame')} grow:2`), block('33-08', '', color('accent')), block('', '', `${color('frame')} grow:1`)),
-    top: bar(seg('04-7', size('l')), seg('04-7', size('m') + color('block')), seg('', size('s') + color('accent')), seg(), seg('11-203', size('l') + color('block')), seg('', size('s') + color('stub')), end()),
+    top: bar(seg('09-41', size('l')), seg('27-5', size('m') + color('block')), seg('', size('s') + color('accent')), seg(), seg('11-203', size('l') + color('block')), seg('', size('s') + color('stub')), end()),
     field: `<div class="lcars-split">
 <h2 class="lcars-title">Operations 4077</h2>
 ${codes(CODES, ' lcars-wide')}
@@ -102,20 +101,20 @@ ${read([['Power', '82%', 'Online'], ['Shields', '64%', 'Raised'], ['Cabin', '46%
     label: 'Control',
     sidebar: side(block('05', 'Bridge'), block('06', 'Aux', color('accent')), block('', '', ' grow')),
     far: mirror(block('19-55', '', color('accent')), block('', '', ' grow')),
-    top: bar(cut('Control'), seg('', size('s') + color('stub')), seg('02-9', size('m') + color('block')), seg(), seg('04-7', size('m') + color('accent')), seg('20-118', size('l') + color('block')), end()),
+    top: bar(cut('Control'), seg('', size('s') + color('stub')), seg('02-9', size('m') + color('block')), seg(), seg('14-83', size('m') + color('accent')), seg('20-118', size('l') + color('block')), end()),
     field: `<div class="lcars-bank">${[['Power', 82, [25, 50, 82, 100]], ['Shields', 64, [0, 32, 64, 100]], ['Cabin', 46, [30, 46, 60, 75]], ['Impulse', 25, [0, 25, 50, 100]], ['Lights', 50, [0, 20, 50, 100]], ['Comms', 75, [0, 40, 75, 100]]].map(([n, now, v], i) => set(id, n, now, v, i > 3 ? 'frame' : 'accent')).join('')}</div>`,
   }),
 ].join('\n'), ` data-lcars-side="start" id="${id}"`);
 
 export const parts = [
-  { id: 'bar', title: 'Bar and heading', note: 'A run of segments. Cut a heading into it, and end it in a cap.', html: screen(bar(cut('Sensors'), seg('04-7', size('m') + color('accent')), seg('', size('s') + color('stub')), seg(), seg('11-203', size('l') + color('block')), end('09'))) },
+  { id: 'bar', title: 'Bar and heading', note: 'A run of segments. Cut a heading into it, and end it in a cap.', html: screen(bar(cut('Sensors'), seg('40-2', size('m') + color('accent')), seg('', size('s') + color('stub')), seg(), seg('11-203', size('l') + color('block')), end('09'))) },
   { id: 'block', title: 'Block', note: 'A square label or button in a sidebar.', html: screen(`<div class="lcars-side" style="width:var(--lcars-side)">${block('02', 'Helm')}${block('14', 'Relay', color('accent'))}${block('71-20', '', color('stub'))}${block('', '', color('frame'))}<button class="lcars-block" type="button" aria-pressed="true"><span>03</span><span class="lcars-name">Tactical</span></button></div>`) },
   { id: 'button', title: 'Button', note: 'Works on a button, a link, or a label round a radio or checkbox.', html: screen(`<div style="display:flex;flex-wrap:wrap;gap:var(--lcars-gap)"><button class="lcars-button" type="button"><span>Engage</span></button><button class="lcars-button" type="button" aria-pressed="true"><span>Pressed</span></button><a class="lcars-button" href="#button"${color('accent')}><span>A link</span></a><label class="lcars-button"${color('frame')}><input type="checkbox" checked><span>Checkbox</span></label></div>`) },
   { id: 'pill', title: 'Pill', note: 'One labeled reading, for status lines.', html: screen(`<div style="display:flex;flex-wrap:wrap;gap:0.8rem">${pill('Warp', '6.2')}${pill('Deck', 'Sealed', color('block'))}${pill('Aux', 'Standby', color('stub'))}</div>`) },
   ...['start', 'end', 'both'].map((where) => ({
     id: `deck-${where}`, title: { start: 'Deck', end: 'Deck, far side', both: 'Deck, bracket' }[where], note: 'A sidebar and a bar joined by an elbow. Stack two and their bars run side by side.',
     html: screen([
-      deck({ label: `Upper deck, ${where}`, at: 'bottom', sidebar: side(block('01', 'Conn', color('accent')), block('02', 'Ops')), far: mirror(block('44-02', '', color('accent')), block('18-70')), top: bar(seg('04-7', size('l')), seg('', size('s') + color('accent')), seg(), end()), field: read([['Heading', '047', 'Mark 3'], ['Speed', '6.2', 'Warp']]) }),
+      deck({ label: `Upper deck, ${where}`, at: 'bottom', sidebar: side(block('01', 'Conn', color('accent')), block('02', 'Ops')), far: mirror(block('44-02', '', color('accent')), block('18-70')), top: bar(seg('63-7', size('l')), seg('', size('s') + color('accent')), seg(), end()), field: read([['Heading', '047', 'Mark 3'], ['Speed', '6.2', 'Warp']]) }),
       deck({ label: `Lower deck, ${where}`, sidebar: side(block('03', 'Aux')), far: mirror(block('36-11')), top: bar(cut('Relay', 'h3'), seg(), seg('', size('m') + color('block')), end()), field: read([['Signal', '98%', 'Clear']]) }),
     ].join('\n'), ` data-lcars-side="${where}"`),
   })),

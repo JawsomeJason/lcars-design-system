@@ -1,6 +1,6 @@
 {
   "name": "lcars-design-system",
-  "version": "0.7.0",
+  "version": "0.9.0",
   "description": "LCARS-inspired design system: design tokens, CSS parts and component specs. dist/tokens.json is the resolved form for consumers.",
   "main": "./dist/tokens.json",
   "exports": {

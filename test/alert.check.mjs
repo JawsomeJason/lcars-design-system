@@ -18,6 +18,9 @@ test('an alert covers one deck or the whole screen, and readings keep their colo
   expect(await color(frames(page).nth(1), 'backgroundColor')).toBe('rgb(255, 34, 0)');
   expect(await color(reading, 'color')).toBe(value);
   await expect(page.locator('#bridge .lcars-sign')).toContainText('Red alert');
+  await expect(page.locator('#bridge')).toContainText('Leak');
+  await page.locator('.conditions input[value="normal"]').check();
+  await expect(page.locator('#bridge')).not.toContainText(/Leak|Alert/i);
 });
 
 test('nothing flashes more than once a second, in any state', async ({ page }) => {

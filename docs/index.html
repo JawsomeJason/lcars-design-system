@@ -31,7 +31,7 @@
 <body>
 <div class="frame">
   <div class="elbow"></div>
-  <header class="top bar"><h1 class="cut">LCARS Design System</h1><span class="seg"></span><span class="seg stub"></span><span class="seg"></span><span class="seg cap"><span>V0.7.0</span></span></header>
+  <header class="top bar"><h1 class="cut">LCARS Design System</h1><span class="seg"></span><span class="seg stub"></span><span class="seg"></span><span class="seg cap"><span>V0.9.0</span></span></header>
   <div class="side"><div class="side-inner">
     <span class="block accent" aria-hidden="true"><span>DS-09</span></span>
     <nav aria-label="Sections"><a class="block" href="#primer"><span>01 Primer</span></a><a class="block" href="#anatomy"><span>02 Anatomy</span></a><a class="block" href="#eras"><span>03 Eras</span></a><a class="block" href="#color"><span>04 Color</span></a><a class="block" href="#modes"><span>05 Modes</span></a><a class="block" href="#type"><span>06 Type</span></a><a class="block" href="#pill"><span>07 Pill</span></a><a class="block" href="#use"><span>08 Use it</span></a><a class="block" href="#sources"><span>09 Sources</span></a></nav>
@@ -172,7 +172,7 @@
       <h3><span>Voyager · 1995–2001</span></h3>
       <p>The same grammar, repainted in pastels: frost-blue frames, gold blocks and peach headings. Measured from screen captures, which run far softer than the fan palettes.</p>
       <div class="strip" data-theme="voy" data-mode="dark" data-follow="mode" aria-hidden="true"><span style="--c:var(--lcars-frame)"></span><span style="--c:var(--lcars-block)"></span><span style="--c:var(--lcars-accent)"></span><span style="--c:var(--lcars-stub)"></span><span style="--c:var(--lcars-text)"></span><span style="--c:var(--lcars-meter-on)"></span><span style="--c:var(--lcars-meter-off)"></span><span style="--c:var(--lcars-alert)"></span><span style="--c:var(--lcars-alert-pale)"></span><span style="--c:var(--lcars-yellow)"></span><span style="--c:var(--lcars-focus)"></span><span style="--c:var(--lcars-data)"></span></div>
-      <p class="muted"><strong>Source:</strong> Measured from Voyager screen captures on Memory Alpha (DVD era); panel-true values snapped to web-safe or doubled-nibble hex; screen-true values. Alert red and its pale blocks are measured from the &quot;Alert: Condition Red&quot; screen in &quot;Cathexis&quot; (https://memory-alpha.fandom.com/wiki/File:Vehicle_status,_condition_red.jpg). <strong>Stand-in:</strong> yellow #eebb55 is a stand-in: the Enterprise-D panel measured for TNG. No Voyager yellow alert frame found.</p>
+      <p class="muted"><strong>Source:</strong> Measured from Voyager screen captures on Memory Alpha (DVD era); panel-true values snapped to web-safe or doubled-nibble hex; screen-true values. Alert red and its pale blocks come from the &quot;Alert: Condition Red&quot; screen in &quot;Cathexis&quot; (https://memory-alpha.fandom.com/wiki/File:Vehicle_status,_condition_red.jpg), a step brighter than the #af5038 and #d3e393 measured there. <strong>Stand-in:</strong> yellow #eebb55 is a stand-in: the Enterprise-D panel measured for TNG. No Voyager yellow alert frame found.</p>
       <button class="btn" type="button" data-set-theme="voy" aria-pressed="false"><span>Show this page in VOY</span></button>
     </article>
 <article class="era">
@@ -386,7 +386,7 @@
   <h3><span>From JavaScript</span></h3>
   <p>Pin a release straight from GitHub; the package is not on npm.</p>
   <pre><code>"devDependencies": {
-  "lcars-design-system": "github:JawsomeJason/lcars-design-system#semver:^0.7.0"
+  "lcars-design-system": "github:JawsomeJason/lcars-design-system#semver:^0.9.0"
 }</code></pre>
   <pre><code>const tokens = require('lcars-design-system'); // dist/tokens.json
 const { theme, mode } = tokens.default;        // 'tng', 'dark'
