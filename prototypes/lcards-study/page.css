@@ -1,0 +1,32 @@
+.sheet { --overrun: calc(var(--bar) * 0.6); --tab: calc(var(--overrun) - var(--gap)); max-width: 1500px; margin-inline: auto; padding: var(--bar-s) max(16px, env(safe-area-inset-left)) var(--bar); }
+.pick { display: flex; flex-wrap: wrap; align-items: center; gap: var(--gap); margin: 0; padding: 0; border: 0; min-width: 0; }
+.pick legend { float: left; padding: 0; margin-inline-end: calc(var(--gap) * 2); font: 400 calc(var(--row) * 0.8 / var(--cap-ratio)) / 1 var(--display); color: var(--lcars-display); text-transform: uppercase; letter-spacing: -0.05em; }
+.pick .btn { position: relative; }
+.pick .btn > input { position: absolute; opacity: 0; pointer-events: none; }
+.pick .btn:has(:checked) { background: var(--lcars-stub); }
+.pick .btn:has(:focus-visible) { outline: calc(2 * var(--u)) solid var(--lcars-focus); outline-offset: var(--gap); }
+.pair { display: grid; gap: var(--bar-s); margin-top: var(--bar-s); }
+.pair > div { min-width: 0; }
+.pair h3 { margin-top: 0; }
+@media (min-width: 64rem) {
+  .pair-screen { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pair-screen > :first-child { grid-column: 1 / -1; }
+  .pair-live, .pair-condition { grid-template-columns: minmax(0, 5fr) minmax(0, 11fr); }
+}
+
+.lcars-main { display: grid; gap: var(--arm); }
+.lcars-sidecar { display: grid; gap: var(--arm); align-content: start; }
+.lcars-headline { margin: 0 0 calc(var(--gap) * 2); }
+.lcars-desk { display: grid; gap: calc(var(--arm) * 1.5); }
+.lcars-pad { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: calc(var(--gap) * 3); align-content: start; }
+.lcars-pad > output { grid-column: 1 / -1; min-height: var(--row); }
+.lcars-stack { display: grid; gap: calc(var(--arm) * 1.1); align-content: start; }
+.lcars-value { display: flex; align-items: center; gap: calc(var(--gap) * 2); }
+.lcars-control.upright { grid-template-columns: 1fr; }
+@container lcars (min-width: 46rem) {
+  .lcars-main { grid-template: "show title" auto "show sidecar" 1fr / minmax(0, 1fr) calc(262 * var(--u)); }
+  .lcars-show { grid-area: show; display: grid; grid-template-rows: auto 1fr auto; }
+  .lcars-show > .lcars-levels { height: auto; }
+  .lcars-desk { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+}
+[data-today-alert="none"] :is(.only-red, .only-yellow), [data-today-alert="yellow"] :is(.only-red, .only-none), [data-today-alert="red"] :is(.only-yellow, .only-none) { display: none; }
