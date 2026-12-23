@@ -8,6 +8,10 @@
     "./tokens.json": "./dist/tokens.json",
     "./css": "./css/index.css",
     "./css/*": "./css/*",
+    "./js": {
+      "types": "./js/lcars.d.ts",
+      "default": "./js/lcars.js"
+    },
     "./fonts/*": "./fonts/*",
     "./tokens/*": "./tokens/*",
     "./spec/*": "./spec/*",
@@ -16,6 +20,7 @@
   "files": [
     "dist",
     "css",
+    "js",
     "fonts",
     "tokens",
     "spec",

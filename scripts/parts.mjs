@@ -26,7 +26,7 @@ const HISTORY = {
 };
 const hour = (i) => (i === 23 ? 'Now' : `${String(i).padStart(2, '0')}00`);
 const levels = (values) => `<ol class="lcars-levels">${values.map((v, i) => `<li style="--lcars-at:${v}"><span>${hour(i)} · ${v}%</span></li>`).join('')}</ol>`;
-const chart = (name) => `<figure class="lcars-chart">
+const chart = (name, attrs = '') => `<figure class="lcars-chart"${attrs}>
 <figcaption class="lcars-chart-head"><span>${name}, 24 hours</span></figcaption>
 <div class="lcars-scale" aria-hidden="true"><span>100</span><span>75</span><span>50</span><span>25</span><span>0</span></div>
 ${levels(HISTORY[name])}
@@ -43,6 +43,26 @@ const tail = (rows, n) => rows.map((r) => r.split(' ').slice(0, n).join(' '));
 
 const pill = (label, value, attrs = '') => `<span class="lcars-pill"${attrs}><span>${label}</span><span>${value}</span></span>`;
 
+const WORDS = { normal: 'Nominal', caution: 'Caution', alert: 'Alert' };
+const stateOf = (v, [caution, alert]) => (v >= alert ? 'alert' : v >= caution ? 'caution' : 'normal');
+const limits = (v, zones) => `style="--lcars-at:${v}${zones ? `;--lcars-caution-at:${zones[0]};--lcars-alert-at:${zones[1]}` : ''}"${zones ? ` data-lcars-state="${stateOf(v, zones)}"` : ''}`;
+const value = (v, zones, id) => `<span class="lcars-value">${zones ? `<span class="lcars-word">${WORDS[stateOf(v, zones)]}</span>` : ''}<output${id ? ` for="${id}"` : ''}>${v}</output></span>`;
+const bands = (zones) => (zones ? '<div class="lcars-bands" aria-hidden="true"></div>' : '');
+const slider = (id, name, v, zones, attrs = '') => `<div class="lcars-control"${attrs} ${limits(v, zones)}><label for="${id}">${name}</label>${value(v, zones, id)}<input class="lcars-slider" id="${id}" type="range" value="${v}">${bands(zones)}</div>`;
+const gauge = (name, v, zones, attrs = '') => `<div class="lcars-control"${attrs} ${limits(v, zones)}><span class="lcars-label">${name}</span>${value(v, zones)}<div class="lcars-gauge"><meter min="0" max="100" value="${v}" aria-label="${name}">${v}%</meter></div>${bands(zones)}</div>`;
+const UPRIGHT = ' data-lcars-upright';
+
+export const transporter = (id = 'tr') => screen(deck({
+  label: 'Transporter room 3',
+  sidebar: side(block('03', 'Transporter', color('accent')), block('14', 'Pattern'), block('15', 'Buffer'), block('', '', `${color('frame')} grow:2`), block('88-4', '', color('stub')), block('', '', ' grow:1'), block('16', 'Pad')),
+  top: bar(cut('Transporter'), seg('', size('s') + color('stub')), seg('04-7', size('m') + color('accent')), seg(), seg('31-406', size('l') + color('block')), end()),
+  field: `<div class="lcars-split" data-lcars-even>
+<div class="lcars-stack"><div class="lcars-triple">${['Phase', 'Matter', 'Buffer'].map((n) => slider(`${id}-${n}`, n, 100, null, UPRIGHT).replace('--lcars-at', '--lcars-length:calc(196 * var(--lcars-u));--lcars-at')).join('')}</div>
+<output class="lcars-block"${color('accent')} data-pattern><span>Ready to energize</span></output></div>
+<div class="lcars-stack">${slider(`${id}-shield`, 'Shield power', 64, [75, 90])}${slider(`${id}-core`, 'Core temperature', 81, [70, 88])}${gauge('Hull stress', 93, [60, 85])}${read([['Pad 1', '0.02', 'Clear'], ['Pad 2', '0.02', 'Clear'], ['Biofilter', '99.8', 'Active']], ' data-lcars-numbered')}</div>
+</div>`,
+}));
+
 export const operations = (id = 'ops') => screen([
   deck({
     label: 'Main display', at: 'bottom',
@@ -56,7 +76,7 @@ export const operations = (id = 'ops') => screen([
     field: `<div class="lcars-split">
 <h2 class="lcars-title">Operations 4077</h2>
 ${codes(CODES, ' lcars-wide')}
-${chart('Power')}
+${chart('Power')}${chart('Shields', ' hidden')}${chart('Cabin', ' hidden')}
 ${read([['Power', '82%', 'Online'], ['Shields', '64%', 'Raised'], ['Cabin', '46%', 'Nominal'], ['Impulse', '25%', 'Standby'], ['Deck 4', '18.5', 'Sealed'], ['Deck 5', '18.2', 'Open'], ['Relay 12', '0.98', 'Linked'], ['Bay 2', '0', 'Clear']], ' data-lcars-numbered')}
 </div>`,
   }),
@@ -87,4 +107,8 @@ export const parts = [
   { id: 'read', title: 'Readings', note: 'A list of names, values and words.', html: screen(read([['Warp core', '98%', 'Nominal'], ['Impulse', '82%', 'Nominal'], ['Plasma', '41%', 'Venting']], ' data-lcars-numbered')) },
   { id: 'codes', title: 'Codes', note: 'Number texture for an empty corner. Decoration only.', html: screen(codes(tail(CODES, 5))) },
   { id: 'chart', title: 'Chart', note: 'Twenty-four columns of light. Point at one to read it.', html: screen(chart('Shields')) },
+  { id: 'slider', title: 'Slider', note: 'A range input. Drag it past the marks and its color and word change.', html: screen(`<div class="lcars-stack">${slider('s-normal', 'Shield power', 64, [75, 90])}${slider('s-caution', 'Core temperature', 81, [70, 88])}${slider('s-alert', 'Hull stress', 93, [60, 85])}</div>`) },
+  { id: 'upright', title: 'Upright slider', note: 'The same input, standing up.', html: screen(`<div class="lcars-triple">${slider('u-1', 'Phase', 100, null, UPRIGHT)}${slider('u-2', 'Matter', 60, [75, 90], UPRIGHT)}${slider('u-3', 'Buffer', 0, null, UPRIGHT)}</div>`) },
+  { id: 'gauge', title: 'Gauge', note: 'Shows a value and cannot be moved. It wraps a meter element.', html: screen(`<div class="lcars-stack">${gauge('Plasma', 41, [60, 85])}${gauge('Coolant', 72, [60, 85])}${gauge('Pressure', 96, [60, 85])}</div>`) },
+  { id: 'state', title: 'State', note: 'One setting, three words: normal, caution, alert. Every part reads it.', html: screen(`<div class="lcars-stack">${['normal', 'caution', 'alert'].map((st) => `<div style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--lcars-gap)"><div class="lcars-block" data-lcars-state="${st}"><span>02</span><span class="lcars-name">Block</span></div><button class="lcars-button" type="button" data-lcars-state="${st}"><span>Button</span></button>${pill('Pill', WORDS[st], ` data-lcars-state="${st}"`)}<span class="lcars-word" data-lcars-state="${st}">${WORDS[st]}</span></div>`).join('')}${read([['Warp core', '98%', 'Nominal'], ['Coolant', '31%', 'Low'], ['Plasma', '4%', 'Leak']]).replace(/<div>(?=<dt>Coolant)/, '<div data-lcars-state="caution">').replace(/<div>(?=<dt>Plasma)/, '<div data-lcars-state="alert">')}</div>`) },
 ];

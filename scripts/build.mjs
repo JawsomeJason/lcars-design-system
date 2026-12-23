@@ -224,8 +224,8 @@ const outputs = {
 };
 
 // Pages serves docs/ alone, so the site gets its own copy of what the package ships to browsers.
-for (const dir of ['css', 'fonts']) {
-  for (const f of readdirSync(join(root, dir), { recursive: true }).filter((f) => /\.(css|woff2|txt)$/.test(f))) {
+for (const dir of ['css', 'js', 'fonts']) {
+  for (const f of readdirSync(join(root, dir), { recursive: true }).filter((f) => /\.(css|js|woff2|txt)$/.test(f))) {
     outputs[`docs/${dir}/${f}`] = outputs[`${dir}/${f}`] ?? readFileSync(join(root, dir, f));
   }
 }

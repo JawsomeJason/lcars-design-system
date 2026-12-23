@@ -27,6 +27,8 @@
     --lcars-on-block: var(--lcars-ink);
     --lcars-on-accent: var(--lcars-ink);
     --lcars-on-stub: var(--lcars-ink);
+    --lcars-state: var(--lcars-meter-on);
+    --lcars-state-ink: var(--lcars-ink);
     display: grid;
     gap: var(--lcars-gap);
     background: var(--lcars-bg);
@@ -37,6 +39,8 @@
     text-transform: uppercase;
   }
   .lcars-sr { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  [class^="lcars-"][hidden], [class*=" lcars-"][hidden] { display: none; }
 
   /* Your own reading text inside a screen. */
   .lcars-prose { font: 400 1rem / 1.5556 var(--lcars-font-body); letter-spacing: 0; text-transform: none; }
@@ -180,6 +184,7 @@
   /* Inside a field: one column when narrow, a wide one and a side one when there is room. */
   .lcars-split { display: grid; gap: var(--lcars-arm) calc(var(--lcars-arm) * 1.5); }
   .lcars-split > * { min-width: 0; }
+  .lcars-triple { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: calc(var(--lcars-gap) * 3); }
   .lcars-stack { display: grid; gap: var(--lcars-arm); align-content: start; }
   .lcars-title { margin: 0; padding-inline-end: 0.045em; font: 400 min(13cqi, calc(var(--lcars-arm) * 1.9 / var(--lcars-cap))) / 1 var(--lcars-font-display); letter-spacing: -0.045em; text-align: end; white-space: nowrap; color: var(--lcars-display); }
 
@@ -227,6 +232,53 @@
 }
 
 @layer lcars.parts {
+  /* A control: a name, a live number and word, a slider or a gauge, and bands that show where caution and
+     alert begin. Set --lcars-at, --lcars-caution-at and --lcars-alert-at on it, from 0 to 100. */
+  .lcars-control { --lcars-caution-at: 100; --lcars-alert-at: 100; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: calc(var(--lcars-gap) * 1.6) var(--lcars-gap); align-items: end; min-width: 0; }
+  .lcars-control > :is(.lcars-slider, .lcars-gauge, .lcars-bands) { grid-column: 1 / -1; }
+  .lcars-control > label, .lcars-control > .lcars-label { font: var(--lcars-label); color: var(--lcars-display); }
+  .lcars-value { display: flex; align-items: center; justify-content: flex-end; gap: calc(var(--lcars-gap) * 2); }
+  .lcars-value > output { font: 400 max(1.5rem, calc(26 * var(--lcars-u))) / 1 var(--lcars-font-display); letter-spacing: -0.04em; font-variant-numeric: tabular-nums; color: var(--lcars-data); }
+  .lcars-bands { height: calc(4 * var(--lcars-u)); background: var(--lcars-zones); }
+  .lcars-control, .lcars-control > * {
+    --lcars-zones: linear-gradient(var(--lcars-dir, to right), var(--lcars-meter-on) calc(var(--lcars-caution-at) * 1% - var(--lcars-u)), var(--lcars-bg) 0 calc(var(--lcars-caution-at) * 1%), var(--lcars-yellow) 0 calc(var(--lcars-alert-at) * 1% - var(--lcars-u)), var(--lcars-bg) 0 calc(var(--lcars-alert-at) * 1%), var(--lcars-alert) 0);
+    --lcars-segments: repeating-linear-gradient(var(--lcars-dir, to right), transparent 0 calc(2.5% - var(--lcars-u)), var(--lcars-bg) calc(2.5% - var(--lcars-u)) 2.5%);
+  }
+
+  /* The slider is a range input. Without the script its track shows the zones, so the thumb still says how things
+     are. With it, the track fills to the thumb in the color of the state. */
+  .lcars-slider {
+    --lcars-thumb: calc(9 * var(--lcars-u));
+    appearance: none;
+    display: block;
+    width: 100%; height: max(32px, calc(22 * var(--lcars-u)));
+    margin: 0; padding: 0; border: 0; border-radius: 0;
+    background: var(--lcars-segments), var(--lcars-zones);
+    cursor: pointer;
+  }
+  [data-lcars-live] > .lcars-slider { background: var(--lcars-segments), linear-gradient(var(--lcars-dir, to right), var(--lcars-state) calc(var(--lcars-thumb) / 2 + var(--lcars-at) / 100 * (100% - var(--lcars-thumb))), var(--lcars-unlit) 0); }
+  .lcars-control:has(> .lcars-slider):not([data-lcars-live]) > .lcars-value { visibility: hidden; }
+  .lcars-slider:dir(rtl) { --lcars-dir: to left; }
+  .lcars-slider:focus-visible { outline: calc(2 * var(--lcars-u)) solid var(--lcars-focus); outline-offset: calc(2 * var(--lcars-u)); }
+  .lcars-slider::-webkit-slider-runnable-track { appearance: none; height: 100%; background: none; }
+  .lcars-slider::-webkit-slider-thumb { appearance: none; width: var(--lcars-thumb); height: 100%; border: 0; border-radius: 0; background: var(--lcars-data-hi); box-shadow: 0 0 0 var(--lcars-gap) var(--lcars-bg); }
+  .lcars-slider::-moz-range-track { height: 100%; background: none; }
+  .lcars-slider::-moz-range-thumb { width: var(--lcars-thumb); height: 100%; border: 0; border-radius: 0; background: var(--lcars-data-hi); box-shadow: 0 0 0 var(--lcars-gap) var(--lcars-bg); }
+
+  /* A gauge only shows a value. Put a meter element inside it; the gauge draws it and hides the original. */
+  .lcars-gauge { height: calc(14 * var(--lcars-u)); background: var(--lcars-segments), linear-gradient(var(--lcars-dir, to right), var(--lcars-state) calc(var(--lcars-at) * 1%), var(--lcars-unlit) 0); }
+  .lcars-gauge > meter { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+  .lcars-control[data-lcars-upright] { --lcars-length: calc(150 * var(--lcars-u)); grid-template-columns: minmax(0, 1fr); align-self: end; }
+  .lcars-control[data-lcars-upright] > .lcars-value { justify-content: flex-start; }
+  .lcars-control[data-lcars-upright] > * { --lcars-dir: to top; }
+  .lcars-control[data-lcars-upright] > .lcars-gauge { height: var(--lcars-length); }
+  .lcars-control[data-lcars-upright] > .lcars-slider { writing-mode: vertical-lr; direction: rtl; height: var(--lcars-length); }
+  .lcars-control[data-lcars-upright] > .lcars-slider::-webkit-slider-runnable-track { width: 100%; height: auto; }
+  .lcars-control[data-lcars-upright] > .lcars-slider::-webkit-slider-thumb { width: 100%; height: var(--lcars-thumb); }
+  .lcars-control[data-lcars-upright] > .lcars-slider::-moz-range-track { width: 100%; height: 100%; }
+  .lcars-control[data-lcars-upright] > .lcars-slider::-moz-range-thumb { width: 100%; height: var(--lcars-thumb); }
+
   @keyframes lcars-row { 0% { color: var(--lcars-data-hi); } 12.5% { color: inherit; } }
 
   @container lcars (min-width: 46rem) {
@@ -250,7 +302,25 @@
     [data-lcars-side="both"] > .lcars-deck > .lcars-field { padding-inline-end: calc(var(--lcars-gap) * 3); }
   }
 
+  @container lcars (max-width: 24rem) {
+    .lcars-seg > span { display: none; }
+    .lcars-seg[data-lcars-size] { flex-shrink: 1; }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .lcars-codes > span { animation: none; }
   }
+}
+
+/* data-lcars-state says how a part is doing: normal, caution or alert. Every part reads it. */
+@layer lcars.state {
+  [data-lcars-state="normal"] { --lcars-state: var(--lcars-meter-on); --lcars-state-ink: var(--lcars-ink); }
+  [data-lcars-state="caution"] { --lcars-state: var(--lcars-yellow); --lcars-state-ink: var(--lcars-ink); }
+  [data-lcars-state="alert"] { --lcars-state: var(--lcars-alert); --lcars-state-ink: var(--lcars-alert-ink); }
+  :is(.lcars-block, .lcars-button, .lcars-seg, .lcars-pill):is([data-lcars-state="caution"], [data-lcars-state="alert"]) { --lcars-fill: var(--lcars-state); --lcars-fill-ink: var(--lcars-state-ink); }
+  .lcars-levels > li:is([data-lcars-state="caution"], [data-lcars-state="alert"]) { --lcars-on: var(--lcars-state); }
+
+  /* The word is what tells people who cannot see the color. It sits on a plate, so it reads in every era. */
+  .lcars-word { color: var(--lcars-ok-text); }
+  :is(.lcars-control, .lcars-read > div):is([data-lcars-state="caution"], [data-lcars-state="alert"]) :is(.lcars-word, dd:last-child), .lcars-word:is([data-lcars-state="caution"], [data-lcars-state="alert"]) { justify-self: end; min-width: 0; margin-block: -0.14em; padding: 0.14em 0.4em; background: var(--lcars-state); color: var(--lcars-state-ink); }
 }
