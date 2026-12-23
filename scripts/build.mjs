@@ -221,9 +221,11 @@ const outputs = {
   ...site({ themes, roles, type: resolvedType(), version: readJson('package.json').version, dimmed, blinkSeconds, dim, snap, header }),
 };
 
-// Pages serves docs/ alone, so the site gets its own copy of the package's CSS.
-for (const f of readdirSync(join(root, 'css'), { recursive: true }).filter((f) => f.endsWith('.css'))) {
-  outputs[`docs/css/${f}`] = outputs[`css/${f}`] ?? readFileSync(join(root, 'css', f), 'utf8');
+// Pages serves docs/ alone, so the site gets its own copy of what the package ships to browsers.
+for (const dir of ['css', 'fonts']) {
+  for (const f of readdirSync(join(root, dir), { recursive: true }).filter((f) => /\.(css|woff2|txt)$/.test(f))) {
+    outputs[`docs/${dir}/${f}`] = outputs[`${dir}/${f}`] ?? readFileSync(join(root, dir, f));
+  }
 }
 
 const check = process.argv.includes('--check');
@@ -231,8 +233,8 @@ let stale = 0;
 for (const [path, body] of Object.entries(outputs)) {
   const full = join(root, path);
   let current = null;
-  try { current = readFileSync(full, 'utf8'); } catch {}
-  if (current === body) continue;
+  try { current = readFileSync(full); } catch {}
+  if (current?.equals(Buffer.from(body))) continue;
   if (check) { console.error(`stale: ${path}`); stale++; }
   else { mkdirSync(dirname(full), { recursive: true }); writeFileSync(full, body); console.log(`wrote ${path}`); }
 }

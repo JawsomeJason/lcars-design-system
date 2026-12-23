@@ -1,28 +1,36 @@
 {
   "name": "lcars-design-system",
   "version": "0.7.0",
-  "description": "LCARS-inspired design system: design tokens, component specs and a docs site. dist/tokens.json is the resolved form for consumers.",
+  "description": "LCARS-inspired design system: design tokens, CSS parts and component specs. dist/tokens.json is the resolved form for consumers.",
   "main": "./dist/tokens.json",
   "exports": {
     ".": "./dist/tokens.json",
     "./tokens.json": "./dist/tokens.json",
+    "./css": "./css/index.css",
+    "./css/*": "./css/*",
+    "./fonts/*": "./fonts/*",
     "./tokens/*": "./tokens/*",
     "./spec/*": "./spec/*",
-    "./package.json": "./package.json",
-    "./docs/*": "./docs/*"
+    "./package.json": "./package.json"
   },
   "files": [
     "dist",
+    "css",
+    "fonts",
     "tokens",
     "spec",
-    "docs",
     "impl",
     "README.md",
+    "MIGRATING.md",
     "CHANGELOG.md"
   ],
   "scripts": {
     "build": "node scripts/build.mjs",
-    "test": "sh test/run.sh"
+    "test": "sh test/run.sh && playwright test --project=checks"
   },
-  "repository": "github:JawsomeJason/lcars-design-system"
+  "repository": "github:JawsomeJason/lcars-design-system",
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.1"
+  }
 }

@@ -2,6 +2,25 @@
 
 Versions follow the rules in the README's "Versions" section.
 
+## Unreleased
+
+Breaking, below 1.0: [MIGRATING.md](MIGRATING.md) has the two-line fix and the table of new names.
+
+- **`docs/` leaves the package.** `lcars-design-system/docs/lcars.css` and `docs/roles.css` no longer
+  resolve. The same class names and attributes are in `css/compat/`, without the rules that restyled
+  bare elements such as `h3`, `a` and `table`.
+- **New CSS** in `css/`: every class, variable and attribute starts with `lcars-`, every rule sits in a
+  cascade layer, and sizes follow the box a screen is in. Loading it changes nothing on a page that
+  does not use it, and a test proves that.
+- **Colors change.** TNG `accent` and `meter-on` go from `#8899ff` to `#9571c6`, the violet measured
+  from episode frames. VOY `alert` goes from `#873421` to `#bb5533`, measured from "Cathexis".
+- **`warning` now follows the new `yellow` role** instead of `stub`, so a warning no longer looks like a
+  pressed button. **`removed` follows `alert-text`** instead of `alert`.
+- New roles: `yellow`, `alert-ink`, `alert-pale`, `frame-ink`, `ok-text`, `warning-text`, `muted-text`.
+  `alert-text` has its own value in VOY, FC and NEM. Text on the page and ink on every fill reach
+  4.5:1 in every theme and mode, and a test holds that. Fills stay as the screen shows them.
+- The two fonts ship in `fonts/`, with their licenses, and `css/fonts.css` loads them.
+
 ## 0.7.0
 
 - **Lower Decks theme**, `ld`: thelcars.com's Lower Decks colors (butter, daybreak, harvest gold,

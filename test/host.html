@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>A plain page that knows nothing about LCARS</title>
+<style>
+  :root { --gap: 10px; --row: 11px; --bar: 12px; --display: serif; --frame: red; }
+  body { font: 17px/1.4 Georgia, serif; color: #223; background: #fdfcf8; margin: 24px; }
+  h2 { color: #146; border-bottom: 1px solid; }
+  a { color: #b03; }
+  .frame { padding: 7px; border: 3px double #999; }
+  .panel, .block, .bar, .row, .btn, .pill, .meter, .note, .cut, .elbow, .top, .side, .field, .read { outline: 1px dotted #777; gap: var(--gap); }
+</style>
+<header><h1>Host page</h1><nav><ul><li><a href="#x">Link</a></li><li><a href="#y" aria-current="page">Here</a></li></ul></nav></header>
+<main>
+  <section><h2>Heading</h2><h3>Smaller</h3><h4>Smaller still</h4><p>Text with <em>em</em>, <strong>strong</strong>, <code>code</code>, <small>small</small> and <mark>mark</mark>.</p>
+    <blockquote><p>A quote.</p><footer>Someone</footer></blockquote><pre>pre</pre><hr>
+    <ol><li>One</li></ol><dl><dt>Term</dt><dd>Meaning</dd></dl>
+    <table><caption>Table</caption><thead><tr><th>A</th></tr></thead><tbody><tr><td>1</td></tr></tbody></table>
+    <figure><svg width="20" height="20"><rect width="20" height="20"/></svg><figcaption>Figure</figcaption></figure></section>
+  <form><fieldset><legend>Form</legend><label>Name <input value="x"></label><input type="range"><input type="checkbox" checked><input type="radio"><select><option>One</option></select><textarea>t</textarea><meter value=".5">half</meter><progress value=".5"></progress><output>4</output><button type="button">Press</button></fieldset></form>
+  <details open><summary>More</summary>Body</details><dialog open>Dialog</dialog>
+  <div class="frame"><div class="panel"><div class="elbow"></div><div class="top bar"><span class="cut">T</span></div><div class="side"><span class="block">B</span></div><div class="field"><dl class="read"><dt>a</dt><dd>b</dd></dl></div></div><div class="row"><span class="pill">P</span><button class="btn">B</button><div class="meter"><i></i></div><div class="note">N</div></div></div>
+</main>
+</html>

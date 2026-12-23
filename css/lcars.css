@@ -1,0 +1,117 @@
+/* The LCARS parts. Load roles.css first and put data-lcars-theme on the box.
+
+   Nothing here touches a page that does not use it: every selector starts from an lcars- class, every
+   variable and animation is prefixed, and everything sits in a layer, so your own unlayered CSS wins.
+   Lengths are multiples of --lcars-u, which follows the box, not the window. */
+@layer lcars.parts, lcars.state;
+
+@layer lcars.parts {
+  .lcars-box { container: lcars / inline-size; }
+  :where([class^="lcars-"], [class*=" lcars-"]), :where([class^="lcars-"], [class*=" lcars-"])::before, :where([class^="lcars-"], [class*=" lcars-"])::after { box-sizing: border-box; }
+  .lcars-screen {
+    --lcars-u: clamp(1px, 0.55px + 0.075cqi, 1.6px);
+    --lcars-gap: calc(3 * var(--lcars-u));
+    --lcars-arm: calc(22 * var(--lcars-u));
+    --lcars-side: calc(112.8 * var(--lcars-u));
+    --lcars-r-in: var(--lcars-arm);
+    --lcars-r-out: calc(var(--lcars-arm) * 2.2);
+    --lcars-run: calc(var(--lcars-r-in) + 2 * var(--lcars-gap));
+    --lcars-row: max(32px, calc(20 * var(--lcars-u)));
+    --lcars-pad: calc(5.5 * var(--lcars-u));
+    --lcars-cap: 0.859375;
+    --lcars-font-display: Antonio, "Arial Narrow", "Avenir Next Condensed", sans-serif;
+    --lcars-font-body: Lato, "Helvetica Neue", Arial, sans-serif;
+    --lcars-label: 400 max(0.875rem, calc(11 * var(--lcars-u))) / 1 var(--lcars-font-display);
+    --lcars-small: 400 max(0.75rem, calc(8 * var(--lcars-u))) / 1 var(--lcars-font-display);
+    --lcars-on-frame: var(--lcars-frame-ink);
+    --lcars-on-block: var(--lcars-ink);
+    --lcars-on-accent: var(--lcars-ink);
+    --lcars-on-stub: var(--lcars-ink);
+    display: grid;
+    gap: var(--lcars-gap);
+    background: var(--lcars-bg);
+    color: var(--lcars-text);
+    font: var(--lcars-label);
+    letter-spacing: -0.02em;
+    text-align: start;
+    text-transform: uppercase;
+  }
+  .lcars-sr { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  /* Your own reading text inside a screen. */
+  .lcars-prose { font: 400 1rem / 1.5556 var(--lcars-font-body); letter-spacing: 0; text-transform: none; }
+
+  /* Caps meet the bar above and below. Browsers without text-box trim by Antonio's metrics. */
+  .lcars-cut, .lcars-title, .lcars-block > span, .lcars-button > span, .lcars-seg > span, .lcars-number { text-box: trim-both cap alphabetic; }
+  @supports not (text-box: trim-both cap alphabetic) {
+    .lcars-cut, .lcars-title, .lcars-block > span, .lcars-button > span, .lcars-seg > span, .lcars-number { margin-block: calc(-304em / 2048) calc(16em / 2048); }
+  }
+
+  /* Any filled shape. data-lcars-color picks the role, and the ink that reads on it comes along. */
+  .lcars-block, .lcars-button, .lcars-seg {
+    --lcars-fill: var(--lcars-block);
+    --lcars-fill-ink: var(--lcars-on-block);
+    background: var(--lcars-fill);
+    color: var(--lcars-fill-ink);
+  }
+  .lcars-seg, .lcars-screen [data-lcars-color="frame"] { --lcars-fill: var(--lcars-frame); --lcars-fill-ink: var(--lcars-on-frame); }
+  .lcars-screen [data-lcars-color="block"] { --lcars-fill: var(--lcars-block); --lcars-fill-ink: var(--lcars-on-block); }
+  .lcars-screen [data-lcars-color="accent"] { --lcars-fill: var(--lcars-accent); --lcars-fill-ink: var(--lcars-on-accent); }
+  .lcars-screen [data-lcars-color="stub"] { --lcars-fill: var(--lcars-stub); --lcars-fill-ink: var(--lcars-on-stub); }
+  .lcars-screen [data-lcars-color="unlit"] { --lcars-fill: var(--lcars-unlit); --lcars-fill-ink: var(--lcars-text); }
+
+  /* A block: square, label at the bottom right. */
+  .lcars-block {
+    position: relative;
+    display: flex; align-items: flex-end; justify-content: flex-end; gap: 0.4em;
+    min-height: calc(var(--lcars-row) * 1.25);
+    padding: 0 var(--lcars-pad) calc(var(--lcars-pad) * 0.8);
+    text-align: end; text-decoration: none;
+  }
+
+  /* A button: half round at both ends. Put it on a button, a link, or a label round a radio or checkbox. */
+  .lcars-button {
+    position: relative;
+    display: inline-flex; align-items: flex-end; justify-content: flex-end;
+    min-height: var(--lcars-row);
+    margin: 0;
+    padding: 0 calc(var(--lcars-row) * 0.42) calc(var(--lcars-pad) * 0.9);
+    border: 0;
+    border-radius: 100vmax;
+    font: var(--lcars-label);
+    letter-spacing: -0.02em;
+    text-decoration: none; text-transform: uppercase;
+  }
+  :is(.lcars-block, .lcars-button):is(button, a, label) { cursor: pointer; }
+  :is(.lcars-block, .lcars-button):is(button, a, label):hover { background: color-mix(in srgb, var(--lcars-fill), white 14%); }
+  :is(.lcars-block, .lcars-button):is([aria-pressed="true"], [aria-current]:not([aria-current="false"]), :has(> :checked)) { --lcars-fill: var(--lcars-stub); --lcars-fill-ink: var(--lcars-on-stub); }
+  :is(.lcars-block, .lcars-button) > input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  :is(.lcars-block, .lcars-button):is(:focus-visible, :has(> :focus-visible)) {
+    outline: calc(2 * var(--lcars-u)) solid var(--lcars-focus);
+    outline-offset: calc(-3.5 * var(--lcars-u));
+    box-shadow: inset 0 0 0 calc(3.5 * var(--lcars-u)) var(--lcars-bg);
+  }
+
+  /* A bar: segments a gap apart, with room for a heading cut into it. */
+  .lcars-bar { display: flex; gap: var(--lcars-gap); min-width: 0; height: var(--lcars-arm); }
+  .lcars-seg { display: flex; align-items: flex-end; justify-content: flex-end; flex: 1 1 0; min-width: var(--lcars-gap); padding: 0 calc(var(--lcars-pad) * 0.7) calc(var(--lcars-pad) * 0.6); overflow: clip; font: var(--lcars-small); white-space: nowrap; }
+  .lcars-seg[data-lcars-size="s"] { flex: 0 0 var(--lcars-arm); }
+  .lcars-seg[data-lcars-size="m"] { flex: 0 0 calc(var(--lcars-arm) * 1.8); }
+  .lcars-seg[data-lcars-size="l"] { flex: 0 0 calc(var(--lcars-arm) * 3.4); }
+  .lcars-end { flex: 0 0 calc(var(--lcars-arm) * 1.5); padding-inline-end: calc(var(--lcars-arm) * 0.5); border-start-end-radius: 100vmax; border-end-end-radius: 100vmax; }
+  .lcars-cut {
+    flex: none;
+    margin: 0;
+    padding-inline-end: 0.05em;
+    font: 400 calc(var(--lcars-arm) / var(--lcars-cap)) / 1 var(--lcars-font-display);
+    letter-spacing: -0.05em;
+    white-space: nowrap;
+    color: var(--lcars-display);
+  }
+
+  /* A labeled reading: spec/pill.md. */
+  .lcars-pill { --lcars-h: calc(var(--lcars-row) * 0.8); --lcars-fill: var(--lcars-accent); --lcars-fill-ink: var(--lcars-on-accent); display: inline-flex; align-items: center; height: var(--lcars-h); font: 400 calc(var(--lcars-h) * 0.62) / 1 var(--lcars-font-display); white-space: nowrap; }
+  .lcars-pill > :first-child { display: flex; align-items: center; height: 100%; padding-inline: calc(var(--lcars-h) * 0.5); border-start-start-radius: 100vmax; border-end-start-radius: 100vmax; background: var(--lcars-fill); color: var(--lcars-fill-ink); font-weight: 700; letter-spacing: 0.04em; }
+  .lcars-pill > :last-child { padding-inline: calc(var(--lcars-h) * 0.5); color: var(--lcars-value); }
+  .lcars-pill::after { content: ""; width: calc(var(--lcars-h) * 0.5); height: 100%; border-start-end-radius: 100vmax; border-end-end-radius: 100vmax; background: var(--lcars-fill); }
+}

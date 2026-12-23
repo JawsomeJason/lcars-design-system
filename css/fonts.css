@@ -1,0 +1,4 @@
+/* Optional. The two faces, latin only, under the SIL Open Font License (see fonts/). */
+@font-face { font-family: Antonio; font-weight: 400 700; font-display: swap; src: url("../fonts/Antonio.woff2") format("woff2"); }
+@font-face { font-family: Lato; font-weight: 400; font-display: swap; src: url("../fonts/Lato-400.woff2") format("woff2"); }
+@font-face { font-family: Lato; font-weight: 700; font-display: swap; src: url("../fonts/Lato-700.woff2") format("woff2"); }
