@@ -1,5 +1,5 @@
 {
-  "$description": "The Next Generation, classic warm. Fan reconstruction (thelcars.com Classic, https://www.thelcars.com/colors.php). No production hex values exist for TNG.",
+  "$description": "The Next Generation, classic warm. Fan reconstruction (thelcars.com Classic, https://www.thelcars.com/colors.php). No production hex values exist for TNG. Accent and meter are the violet measured from remastered episode frames. Yellow is measured from the bridge alert panel (https://memory-alpha.fandom.com/wiki/File:Galaxy_alert_status_indicators.jpg).",
   "$extensions": {
     "lcars.theme": {
       "name": "TNG",
@@ -56,11 +56,11 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          0.5333,
-          0.6,
-          1.0
+          0.5843,
+          0.4431,
+          0.7765
         ],
-        "hex": "#8899ff"
+        "hex": "#9571c6"
       }
     },
     "stub": {
@@ -89,11 +89,11 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          0.5333,
-          0.6,
-          1.0
+          0.5843,
+          0.4431,
+          0.7765
         ],
-        "hex": "#8899ff"
+        "hex": "#9571c6"
       }
     },
     "meter-off": {
@@ -149,6 +149,17 @@
           1.0
         ],
         "hex": "#ffffff"
+      }
+    },
+    "yellow": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9333,
+          0.7333,
+          0.3333
+        ],
+        "hex": "#eebb55"
       }
     }
   }

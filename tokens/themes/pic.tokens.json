@@ -3,7 +3,8 @@
   "$extensions": {
     "lcars.theme": {
       "name": "PIC",
-      "era": "Picard season 1"
+      "era": "Picard season 1",
+      "standIn": "yellow #eebb55 is a stand-in: the Enterprise-D panel measured for TNG. No Picard yellow alert frame found."
     }
   },
   "role": {
@@ -149,6 +150,28 @@
           0.9686
         ],
         "hex": "#f3f4f7"
+      }
+    },
+    "frame-ink": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "hex": "#ffffff"
+      }
+    },
+    "muted-text": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.6196,
+          0.6471,
+          0.7294
+        ],
+        "hex": "#9ea5ba"
       }
     }
   }

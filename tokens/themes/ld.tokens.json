@@ -3,7 +3,8 @@
   "$extensions": {
     "lcars.theme": {
       "name": "LD",
-      "era": "Lower Decks, hand-drawn TNG era"
+      "era": "Lower Decks, hand-drawn TNG era",
+      "standIn": "yellow #eebb55 is a stand-in: the Enterprise-D panel measured for TNG. No Lower Decks yellow alert frame found."
     }
   },
   "role": {

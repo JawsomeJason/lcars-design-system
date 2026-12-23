@@ -1,10 +1,10 @@
 {
-  "$description": "Voyager, pastel. Measured from Voyager screen captures on Memory Alpha (DVD era); panel-true values snapped to web-safe or doubled-nibble hex; screen-true values.",
+  "$description": "Voyager, pastel. Measured from Voyager screen captures on Memory Alpha (DVD era); panel-true values snapped to web-safe or doubled-nibble hex; screen-true values. Alert red and its pale blocks are measured from the \"Alert: Condition Red\" screen in \"Cathexis\" (https://memory-alpha.fandom.com/wiki/File:Vehicle_status,_condition_red.jpg).",
   "$extensions": {
     "lcars.theme": {
       "name": "VOY",
       "era": "Voyager, pastel",
-      "standIn": "alert #873421 is a stand-in: the rust elbow of the Juggernaut display. No red-alert frame measured yet."
+      "standIn": "yellow #eebb55 is a stand-in: the Enterprise-D panel measured for TNG. No Voyager yellow alert frame found."
     }
   },
   "role": {
@@ -112,11 +112,11 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          0.5294,
-          0.2039,
-          0.1294
+          0.7333,
+          0.3333,
+          0.2
         ],
-        "hex": "#873421"
+        "hex": "#bb5533"
       }
     },
     "focus": {
@@ -154,6 +154,39 @@
     },
     "ok": {
       "$value": "{role.meter-on}"
+    },
+    "alert-ink": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "hex": "#ffffff"
+      }
+    },
+    "alert-pale": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.8667,
+          0.8667,
+          0.6
+        ],
+        "hex": "#dddd99"
+      }
+    },
+    "alert-text": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.7412,
+          0.3529,
+          0.2235
+        ],
+        "hex": "#bd5a39"
+      }
     }
   },
   "mode": {

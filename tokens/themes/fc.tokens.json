@@ -3,7 +3,8 @@
   "$extensions": {
     "lcars.theme": {
       "name": "FC",
-      "era": "First Contact, Enterprise-E ops"
+      "era": "First Contact, Enterprise-E ops",
+      "standIn": "alert-pale #99ee99 is a stand-in: the same ship's red alert screen in Nemesis. yellow #eebb55 is a stand-in: the Enterprise-D panel measured for TNG. No First Contact yellow alert frame found."
     }
   },
   "role": {
@@ -149,6 +150,39 @@
           1.0
         ],
         "hex": "#ffffff"
+      }
+    },
+    "alert-ink": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "hex": "#ffffff"
+      }
+    },
+    "alert-pale": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.6,
+          0.9333,
+          0.6
+        ],
+        "hex": "#99ee99"
+      }
+    },
+    "alert-text": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.8667,
+          0.2,
+          0.3333
+        ],
+        "hex": "#dd3355"
       }
     }
   },

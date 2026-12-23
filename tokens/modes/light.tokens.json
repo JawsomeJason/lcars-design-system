@@ -1,5 +1,5 @@
 {
-  "$description": "Light scheme shared by every theme: a pale page and dark text. Display and alert text are derived per theme by mixing frame and alert toward black (45% and 40%) unless a theme measures its own; data mixes 45% toward black likewise.",
+  "$description": "Light scheme shared by every theme: a pale page and dark text. Display and alert text are derived per theme by mixing frame and alert toward black (45% and 40%) unless a theme measures its own; data mixes 45% toward black likewise. Status text derives the same way, by 45 to 50%.",
   "$extensions": {
     "lcars.mode": {
       "derive": {
@@ -14,6 +14,18 @@
         "data": [
           "data",
           0.45
+        ],
+        "muted-text": [
+          "muted-text",
+          0.45
+        ],
+        "ok-text": [
+          "ok-text",
+          0.5
+        ],
+        "warning-text": [
+          "warning-text",
+          0.5
         ]
       }
     }
@@ -73,6 +85,17 @@
           0.8
         ],
         "hex": "#cccccc"
+      }
+    },
+    "alert-pale": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.8667,
+          0.8667,
+          0.6
+        ],
+        "hex": "#dddd99"
       }
     }
   }

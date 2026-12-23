@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Generates every committed output from tokens/: dist/tokens.json, impl/shell/palette.sh,
-// impl/shell/palette.zsh, docs/index.html and docs/roles.css. `node scripts/build.mjs --check` exits 1 when a committed output is stale.
+// impl/shell/palette.zsh, css/roles.css, the docs page, and the copy of css/ that GitHub Pages serves. `node scripts/build.mjs --check` exits 1 when a committed output is stale.
 import { readFileSync, writeFileSync, readdirSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -220,6 +220,11 @@ const outputs = {
   'impl/shell/palette.zsh': paletteZsh(),
   ...site({ themes, roles, type: resolvedType(), version: readJson('package.json').version, dimmed, blinkSeconds, dim, snap, header }),
 };
+
+// Pages serves docs/ alone, so the site gets its own copy of the package's CSS.
+for (const f of readdirSync(join(root, 'css'), { recursive: true }).filter((f) => f.endsWith('.css'))) {
+  outputs[`docs/css/${f}`] = outputs[`css/${f}`] ?? readFileSync(join(root, 'css', f), 'utf8');
+}
 
 const check = process.argv.includes('--check');
 let stale = 0;

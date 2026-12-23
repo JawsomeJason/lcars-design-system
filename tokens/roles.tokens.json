@@ -14,6 +14,10 @@
       "$description": "Elbows, top and bottom bars. Never carries text.",
       "$value": "{theme}"
     },
+    "frame-ink": {
+      "$description": "Text on the frame, such as an end cap code.",
+      "$value": "{role.ink}"
+    },
     "block": {
       "$description": "Sidebar blocks and buttons. Carries ink.",
       "$value": "{theme}"
@@ -41,6 +45,34 @@
     "alert": {
       "$description": "Error state only, always paired with text.",
       "$value": "{theme}"
+    },
+    "alert-ink": {
+      "$description": "Text on an alert fill.",
+      "$value": "{role.ink}"
+    },
+    "alert-pale": {
+      "$description": "The few blocks and the headings that stay pale while a screen is on red alert.",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "hex": "#ffffff"
+      }
+    },
+    "yellow": {
+      "$description": "Yellow alert, and any reading that needs care. A fill; its text is ink.",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9333,
+          0.7333,
+          0.3333
+        ],
+        "hex": "#eebb55"
+      }
     },
     "focus": {
       "$description": "The lit focus ring in the gap.",
@@ -90,13 +122,25 @@
       "$description": "Value color of an off component, and low-priority readouts.",
       "$value": "{role.meter-off}"
     },
+    "muted-text": {
+      "$description": "Quiet text on the page: captions and notes.",
+      "$value": "{role.muted}"
+    },
     "ok": {
       "$description": "Healthy, approved or passing. Never green.",
       "$value": "{role.accent}"
     },
+    "ok-text": {
+      "$description": "A healthy value set as text on the page.",
+      "$value": "{role.ok}"
+    },
     "warning": {
       "$description": "Something is approaching a limit.",
-      "$value": "{role.stub}"
+      "$value": "{role.yellow}"
+    },
+    "warning-text": {
+      "$description": "A value that needs care, set as text on the page.",
+      "$value": "{role.warning}"
     },
     "added": {
       "$description": "A count of additions.",
@@ -104,7 +148,7 @@
     },
     "removed": {
       "$description": "A count of removals.",
-      "$value": "{role.alert}"
+      "$value": "{role.alert-text}"
     },
     "accent-2": {
       "$description": "Second identity color.",

@@ -45,7 +45,9 @@ DIMACC=$(node -e 'console.log(process.argv[1].split(";").map((c) => Math.round(c
 
 # Values measured in the LCARS lab, checked against the resolved tokens
 spot() { eq "$(node -e 'const t=require("./dist/tokens.json"); console.log(t.themes[process.argv[1]].modes[process.argv[2]][process.argv[3]])' "$1" "$2" "$3")" "$4"; }
-t "VOY alert is the screen-true Juggernaut stand-in" spot voy dark alert '#873421'
+t "VOY alert is measured from Cathexis"             spot voy dark alert '#bb5533'
+t "TNG accent is the episode violet"               spot tng dark accent '#9571c6'
+t "TNG yellow is measured from the alert panel"    spot tng dark yellow '#eebb55'
 t "VOY points ok at its meter blue"               spot voy dark ok '#88bbdd'
 t "VOY light display is measured, not derived"     spot voy light display '#555566'
 t "NEM keeps its canon meter yellow in light mode"   spot nem light meter-on '#ffff99'
@@ -107,7 +109,7 @@ t "R;G;B and #hex literals match names" eq \
 t "unknown color returns 1 and renders nothing" eq \
   "$(render sh ansi tng 0 "lcars_pill nope A b; echo \" rc=\$?\"")" " rc=1"
 t "LCARS_THEME=voy switches roles" eq \
-  "$(LCARS_THEME=voy sh -c ". ./$SH/palette.sh; printf '%s' \"\$lcars_alert\"")" "135;52;33"
+  "$(LCARS_THEME=voy sh -c ". ./$SH/palette.sh; printf '%s' \"\$lcars_alert\"")" "187;85;51"
 t "LCARS_PALETTE still selects a theme" eq \
   "$(LCARS_PALETTE=voy sh -c ". ./$SH/palette.sh; printf '%s' \"\$lcars_theme\"")" "voy"
 t "unknown LCARS_PALETTE falls back to tng" eq \
@@ -119,7 +121,7 @@ t "demo renders every color in every state" sh -c \
 site_check() {
   node -e '
     const fs = require("fs"); const t = require("./dist/tokens.json");
-    const css = fs.readFileSync("docs/roles.css", "utf8"), html = fs.readFileSync("docs/index.html", "utf8");
+    const css = fs.readFileSync("css/compat/roles.css", "utf8"), html = fs.readFileSync("docs/index.html", "utf8");
     const bad = [];
     for (const [id, th] of Object.entries(t.themes)) {
       if (!html.includes(`data-set-theme="${id}"`)) bad.push(`no ${id} button`);
@@ -131,6 +133,7 @@ site_check() {
     if (bad.length) { console.log("     " + bad.slice(0, 5).join(", ")); process.exit(1); }'
 }
 t "docs site covers every theme, mode and role" site_check
+t "text reads at 4.5:1 on the page, and ink on every fill" node test/contrast.mjs
 
 echo "$n tests, $([ $fail = 0 ] && echo all passed || echo FAILURES)"
 exit $fail

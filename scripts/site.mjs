@@ -1,11 +1,11 @@
-// The docs site: docs/index.html and docs/roles.css, generated from the resolved themes by build.mjs.
-// docs/lcars.css is hand-written; it draws the grammar and reads the role variables written here.
+// The docs site and the role variables, generated from the resolved themes by build.mjs. docs/site.css and the
+// other files in css/ are hand-written and read the variables written here.
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
 // Site copy per era, in air order. Colors and sources come from the theme files.
 const ERAS = {
-  tng: { show: 'The Next Generation', years: '1987–1994', stardate: ['Stardate', '41153.7'], blurb: 'Okuda’s original: almond, butterscotch, violet and bluey shapes on black. No production hex values survive, so this theme is the thelcars.com Classic reconstruction.' },
+  tng: { show: 'The Next Generation', years: '1987–1994', stardate: ['Stardate', '41153.7'], blurb: 'Okuda’s original: almond, butterscotch, violet and bluey shapes on black. No production hex values survive, so this theme starts from the thelcars.com Classic reconstruction, with the violet and the yellow alert measured from episode frames.' },
   voy: { show: 'Voyager', years: '1995–2001', stardate: ['Stardate', '48315.6'], blurb: 'The same grammar, repainted in pastels: frost-blue frames, gold blocks and peach headings. Measured from screen captures, which run far softer than the fan palettes.' },
   fc: { show: 'First Contact', years: '1996', stardate: ['Stardate', '50893.5'], blurb: 'The Enterprise-E arrives with darker, film-graded panels: bronze frames, lavender blocks, pale cyan headings and a deep red alert. Measured from the 2023 Blu-ray.' },
   nem: { show: 'Nemesis', years: '2002', stardate: ['Stardate', '56844.9'], blurb: 'The Enterprise-E regraded toward blue: deep blue frames, cyan headings, a hard red alert. Measured from the 2023 Blu-ray with the blue grade cast removed.' },
@@ -59,12 +59,13 @@ export function site({ themes, roles, type, version, dimmed, blinkSeconds, dim, 
   const structural = roleNames.filter((n) => !aliasOf(n) && n !== 'unlit');
   const semantic = roleNames.filter((n) => aliasOf(n));
 
-  // --- roles.css ---------------------------------------------------------------------------------
-  function rolesCss() {
-    const out = [`/* ${header('').trim()} */`, '/* Every theme in every mode: --lcars-<role> and its blink dim, --lcars-<role>-dim. */', '[data-theme] { --blink: ' + blinkSeconds * 2 + 's; }'];
+  // --- roles.css: the package's, and the v0.7.0 one with its unprefixed attributes ----------------
+  function rolesCss({ theme, modeAttr, blink, note }) {
+    const out = [`/* ${header('').trim()} */`, note, `[${theme}] { ${blink}: ${blinkSeconds * 2}s; }`];
     for (const t of themes) {
       for (const [mode, hex] of Object.entries(t.modes)) {
-        out.push(`[data-theme="${t.id}"][data-mode="${mode}"] {`, `  color-scheme: ${mode === 'dark' ? 'dark' : 'light'};`);
+        const dark = mode === 'dark' && theme.startsWith('data-lcars');
+        out.push(`[${theme}="${t.id}"]${dark ? '' : `[${modeAttr}="${mode}"]`} {`, `  color-scheme: ${mode === 'dark' ? 'dark' : 'light'};`);
         for (const [n, h] of Object.entries(hex)) out.push(`  --lcars-${n}: ${h}; --lcars-${n}-dim: ${dimmed(h)};`);
         out.push('}');
       }
@@ -182,7 +183,7 @@ export function site({ themes, roles, type, version, dimmed, blinkSeconds, dim, 
     <li><strong>Specs.</strong> <a href="${REPO}/blob/main/spec/anatomy.md">Anatomy</a>, <a href="${REPO}/blob/main/spec/type.md">type</a>, the <a href="${REPO}/blob/main/spec/pill.md">pill</a> and the <a href="${REPO}/blob/main/spec/guidelines.md">guidelines</a>, written without reference to any medium.</li>
     <li><strong>Implementations.</strong> Terminal pills in <code>impl/shell</code>, the CSS behind this page, and an Obsidian theme in <a href="https://jawsomejason.github.io/lcars-mainframe/">LCARS Mainframe</a>.</li>
   </ul>
-  <p><strong>Canon comes first.</strong> Every color is what the screen shows, measured from frames or reconstructed from them. None is adjusted to meet a contrast target. Where a value is a stand-in, its theme says so.</p>
+  <p><strong>Canon comes first.</strong> Every color is what the screen shows, measured from frames or reconstructed from them. Fills stay as the screen shows them. Text has roles of its own, such as <code>alert-text</code>, that reach 4.5:1 on the page. Where a value is a stand-in, its theme says so.</p>
 </section>`;
 
   const anatomy = `<section id="anatomy">${sh(1)}
@@ -251,14 +252,14 @@ export function site({ themes, roles, type, version, dimmed, blinkSeconds, dim, 
     <tbody>${semantic.map((n) => `<tr><th scope="row"><code>${n}</code></th><td>${esc(roleDoc(n).$description)}</td><td><code>${aliasOf(n)}</code></td>${eras.map((t) => hexCell(t, n)).join('')}</tr>`).join('\n')}</tbody>
   </table></div>
   ${h3('No green')}
-  <p>No LCARS era uses green for success, so <code>ok</code> is a blue in every theme. Green would read as a different design language. Red appears only for alerts, and an alert always comes with words.</p>
+  <p>No LCARS era uses green for success, so <code>ok</code> is violet, blue or cream, never green. Green would read as a different design language. Red appears only for alerts, and an alert always comes with words.</p>
   ${h3('Escalation')}
   <p>Like a ship going from normal operations to red alert, escalate in steps, and only as far as the situation needs. Identity colors (<code>accent</code> to <code>accent-5</code>) say what a pill is; status colors say how it is.</p>
   <div class="scroll"><table><tbody>
-    <tr><th scope="row">1 · Normal</th><td>${pill('Shields', '100%', { c: 'accent', v: 'ok' })}</td><td>Lit, value in <code>value</code> or <code>ok</code>.</td></tr>
-    <tr><th scope="row">2 · Approaching</th><td>${pill('Shields', '38%', { c: 'accent', v: 'warning' })}</td><td>The value turns <code>warning</code>, or the block does.</td></tr>
-    <tr><th scope="row">3 · Critical</th><td>${pill('Shields', '9%', { c: 'alert', v: 'alert-text', ink: 'emphasis-ink' })}</td><td>The value or the block turns <code>alert</code>.</td></tr>
-    <tr><th scope="row">4 · Act now</th><td>${pill('Shields', 'down', { c: 'alert', v: 'alert-text', ink: 'emphasis-ink', state: 'blink' })}</td><td>The pill blinks. Keep blinking pills rare; two at once compete.</td></tr>
+    <tr><th scope="row">1 · Normal</th><td>${pill('Shields', '100%', { c: 'accent', v: 'ok-text' })}</td><td>Lit, value in <code>value</code> or <code>ok</code>.</td></tr>
+    <tr><th scope="row">2 · Approaching</th><td>${pill('Shields', '38%', { c: 'accent', v: 'warning-text' })}</td><td>The value turns <code>warning</code>, or the block does.</td></tr>
+    <tr><th scope="row">3 · Critical</th><td>${pill('Shields', '9%', { c: 'alert', v: 'alert-text', ink: 'alert-ink' })}</td><td>The value or the block turns <code>alert</code>.</td></tr>
+    <tr><th scope="row">4 · Act now</th><td>${pill('Shields', 'down', { c: 'alert', v: 'alert-text', ink: 'alert-ink', state: 'blink' })}</td><td>The pill blinks. Keep blinking pills rare; two at once compete.</td></tr>
   </tbody></table></div>
   <p>The reverse holds too: a reading with nothing to say goes off rather than disappearing, when its absence would itself confuse.</p>
 </section>`;
@@ -307,9 +308,9 @@ export function site({ themes, roles, type, version, dimmed, blinkSeconds, dim, 
   <p class="muted">Off is an unlit button: present, readable and quiet. Blink alternates lit and dimmed every ${blinkSeconds}s, where dimmed is each channel × ${dim}, snapped to the 0x${snap.toString(16)} grid. With reduced motion it holds lit and marks the end cap with a dashed outline.</p>
   ${h3('In use')}
   <p class="muted">A system readout:</p>
-  <div class="row">${pill('CTX', '42%', { c: 'accent-4', v: 'ok' })}${pill('5H', '8%')}${pill('7D', '91% ↻Tue', { v: 'alert', state: 'blink' })}${pill('Disk', '▓▓▓▓▓▓░░░░ 120G free', { c: 'ok' })}${pill('Model', 'Opus', { c: 'accent-3' })}${pill('BR', 'main', { c: 'accent-2' })}${pill('Diff', 'clean', { c: 'muted', state: 'off' })}</div>
+  <div class="row">${pill('CTX', '42%', { c: 'accent-4', v: 'ok-text' })}${pill('5H', '8%')}${pill('7D', '91% ↻Tue', { v: 'alert-text', state: 'blink' })}${pill('Disk', '▓▓▓▓▓▓░░░░ 120G free', { c: 'ok' })}${pill('Model', 'Opus', { c: 'accent-3' })}${pill('BR', 'main', { c: 'accent-2' })}${pill('Diff', 'clean', { c: 'muted', state: 'off' })}</div>
   <p class="muted">A navigation row with an alert indicator:</p>
-  <div class="row">${pill('Path', '~/code/lcars')}${pill('BR', 'feature', { c: 'accent-2' })}${pill('PR', '#12 APPR', { c: 'accent-4', v: 'ok' })}${pill('Diff', `${span('added', '+12')} ${span('removed', '-3')}`, { c: 'muted' })}${pill('Err', '1', { c: 'alert', ink: 'emphasis-ink' })}</div>
+  <div class="row">${pill('Path', '~/code/lcars')}${pill('BR', 'feature', { c: 'accent-2' })}${pill('PR', '#12 APPR', { c: 'accent-4', v: 'ok-text' })}${pill('Diff', `${span('added', '+12')} ${span('removed', '-3')}`, { c: 'muted' })}${pill('Err', '1', { c: 'alert', ink: 'alert-ink' })}</div>
   <p>Terminals draw the caps with the Nerd Font half-circle glyphs U+E0B6 and U+E0B4; see <a href="${REPO}/blob/main/impl/shell/README.md"><code>impl/shell</code></a>.</p>
 </section>`;
 
@@ -329,9 +330,9 @@ tokens.type.capRatio;                           // ${type.capRatio}</code></pre>
   <pre><code>tokens.themes.tng.modes.dark = ${esc(jsonSample)}</code></pre>
   <p>The DTCG source is exported too (<code>lcars-design-system/tokens/*</code>), but read the resolved file: it has no aliases to follow.</p>
   ${h3('From CSS')}
-  <p>This page runs on two stylesheets you can copy: <a href="roles.css"><code>roles.css</code></a>, generated, sets <code>--lcars-&lt;role&gt;</code> for any element with <code>data-theme</code> and <code>data-mode</code>; <a href="lcars.css"><code>lcars.css</code></a> draws frames, elbows, cut headings, blocks and pills from them. Both ship in the package under <code>docs/</code>.</p>
-  <pre><code>&lt;html data-theme="voy" data-mode="dark"&gt;
-  &lt;div class="frame"&gt;&lt;div class="elbow"&gt;&lt;/div&gt;…&lt;/div&gt;</code></pre>
+  <p>The package ships two stylesheets that leave the rest of your page alone: <a href="css/roles.css"><code>css/roles.css</code></a>, generated, sets <code>--lcars-&lt;role&gt;</code> for any element with <code>data-lcars-theme</code>; <a href="css/lcars.css"><code>css/lcars.css</code></a> draws the parts from them.</p>
+  <pre><code>&lt;div class="lcars-box" data-lcars-theme="voy"&gt;
+  &lt;div class="lcars-screen"&gt;…&lt;/div&gt;</code></pre>
   ${h3('From a shell')}
   <pre><code>LCARS_DS=\${LCARS_DS:-$HOME/code/lcars-design-system}
 . "$LCARS_DS/impl/shell/palette.sh"
@@ -366,13 +367,14 @@ lcars_pill accent PATH "$PWD" &amp;&amp; printf '%s\\n' "$lcars_pill_out"</code>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;700&family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="roles.css">
-<link rel="stylesheet" href="lcars.css">
+<link rel="stylesheet" href="css/compat/roles.css">
+<link rel="stylesheet" href="css/compat/lcars.css">
+<link rel="stylesheet" href="site.css">
 <style>
   .dia { width: 100%; height: auto; max-width: 52rem; overflow: visible; }
   .dia .f-frame { fill: var(--lcars-frame); } .dia .f-block { fill: var(--lcars-block); } .dia .f-accent { fill: var(--lcars-accent); }
   .dia .f-stub { fill: var(--lcars-stub); } .dia .f-text { fill: var(--lcars-text); } .dia .f-ink { fill: var(--lcars-ink); }
-  .dia .f-display { fill: var(--lcars-display); } .dia .f-muted { fill: var(--lcars-muted); } .dia .f-value { fill: var(--lcars-value); }
+  .dia .f-display { fill: var(--lcars-display); } .dia .f-muted { fill: var(--lcars-muted-text); } .dia .f-value { fill: var(--lcars-value); }
   .dia .f-meter-on { fill: var(--lcars-meter-on); } .dia .f-meter-off { fill: var(--lcars-meter-off); }
   .dia text { font-family: var(--display); text-transform: uppercase; }
   .dia .t-title { font-size: 41.9px; font-weight: 700; } .dia .t-head { font-size: 25.6px; } .dia .t-label { font-size: 11px; }
@@ -439,5 +441,9 @@ lcars_pill accent PATH "$PWD" &amp;&amp; printf '%s\\n' "$lcars_pill_out"</code>
 </html>
 `;
 
-  return { 'docs/index.html': indexHtml, 'docs/roles.css': rolesCss() };
+  return {
+    'docs/index.html': indexHtml,
+    'css/roles.css': rolesCss({ theme: 'data-lcars-theme', modeAttr: 'data-lcars-mode', blink: '--lcars-blink', note: '/* Every theme in every mode: --lcars-<role> and its blink dim, --lcars-<role>-dim. Dark needs no mode. */' }),
+    'css/compat/roles.css': rolesCss({ theme: 'data-theme', modeAttr: 'data-mode', blink: '--blink', note: '/* The attributes of v0.7.0. See MIGRATING.md. */' }),
+  };
 }
