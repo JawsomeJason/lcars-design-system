@@ -31,7 +31,9 @@
   ],
   "scripts": {
     "build": "node scripts/build.mjs",
-    "test": "sh test/run.sh && playwright test --project=checks"
+    "test": "sh test/run.sh && playwright test --project=checks",
+    "test:pictures": "playwright test --project=pictures",
+    "test:full": "playwright test --project='full *'"
   },
   "repository": "github:JawsomeJason/lcars-design-system",
   "devDependencies": {

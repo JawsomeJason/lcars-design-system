@@ -21,11 +21,18 @@ test('an upright slider rises with the up arrow', async ({ page }) => {
   await expect(page.locator('#u-3')).toHaveValue('1');
 });
 
+test('every slider and gauge is as wide as its control', async ({ page }) => {
+  await open(page);
+  const thin = await page.evaluate(() => [...document.querySelectorAll('.lcars-slider, .lcars-gauge')].filter((el) => Math.abs(el.getBoundingClientRect().width - el.parentElement.clientWidth) > 1).map((el) => el.id || el.className));
+  expect(thin).toEqual([]);
+});
+
 test('a bank button sets the big number, by mouse and by keyboard', async ({ page }) => {
   await open(page);
   const set = page.locator('#bank .lcars-set').first();
   await set.getByRole('radio', { name: '25' }).click();
   await expect(set.locator('output')).toHaveText('25');
+  await set.getByRole('radio', { name: '25' }).focus();
   await page.keyboard.press('ArrowRight');
   await expect(set.locator('output')).toHaveText('50');
 });

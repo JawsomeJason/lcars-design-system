@@ -269,11 +269,12 @@
   .lcars-gauge { height: calc(14 * var(--lcars-u)); background: var(--lcars-segments), linear-gradient(var(--lcars-dir, to right), var(--lcars-state) calc(var(--lcars-at) * 1%), var(--lcars-unlit) 0); }
   .lcars-gauge > meter { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
-  .lcars-control[data-lcars-upright] { --lcars-length: calc(150 * var(--lcars-u)); grid-template-columns: minmax(0, 1fr); align-self: end; }
+  .lcars-control[data-lcars-upright] { --lcars-length: calc(150 * var(--lcars-u)); container-type: inline-size; grid-template: auto auto round(var(--lcars-length), 40px) / minmax(0, 1fr); align-self: end; }
   .lcars-control[data-lcars-upright] > .lcars-value { justify-content: flex-start; }
   .lcars-control[data-lcars-upright] > * { --lcars-dir: to top; }
-  .lcars-control[data-lcars-upright] > .lcars-gauge { height: var(--lcars-length); }
-  .lcars-control[data-lcars-upright] > .lcars-slider { writing-mode: vertical-lr; direction: rtl; height: var(--lcars-length); }
+  .lcars-control[data-lcars-upright] > .lcars-gauge { height: 100%; }
+  /* cqw and a fixed row, because Safari sizes a vertical input to nothing from 100% or an auto row. */
+  .lcars-control[data-lcars-upright] > .lcars-slider { writing-mode: vertical-lr; direction: rtl; width: 100cqw; height: 100%; }
   .lcars-control[data-lcars-upright] > .lcars-slider::-webkit-slider-runnable-track { width: 100%; height: auto; }
   .lcars-control[data-lcars-upright] > .lcars-slider::-webkit-slider-thumb { width: 100%; height: var(--lcars-thumb); }
   .lcars-control[data-lcars-upright] > .lcars-slider::-moz-range-track { width: 100%; height: 100%; }
@@ -292,6 +293,8 @@
   @container lcars (min-width: 46rem) {
     .lcars-split { grid-template-columns: minmax(0, 1fr) calc(262 * var(--lcars-u)); }
     .lcars-split > .lcars-title { grid-area: 1 / 2; }
+    .lcars-field:has(> .lcars-split:only-child) { display: grid; }
+    .lcars-split:has(> .lcars-title) { grid-template-rows: auto 1fr; }
     .lcars-split[data-lcars-even] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 
@@ -351,7 +354,7 @@
       --lcars-condition: var(--lcars-yellow);
       --lcars-condition-ink: var(--lcars-ink);
       --lcars-condition-dim: color-mix(in oklab, var(--lcars-yellow), black 50%);
-      --lcars-condition-pale: color-mix(in oklab, var(--lcars-yellow), white 70%);
+      --lcars-condition-pale: light-dark(color-mix(in oklab, var(--lcars-yellow), white 40%), color-mix(in oklab, var(--lcars-yellow), white 70%));
       --lcars-display: light-dark(var(--lcars-warning-text), var(--lcars-data-hi));
     }
     :is(.lcars-screen, .lcars-deck)[data-lcars-state="alert"] {
@@ -363,6 +366,9 @@
     }
     [data-lcars-mode="print"] :is(.lcars-screen, .lcars-deck) { --lcars-condition-pale: var(--lcars-yellow); }
   }
+
+  /* On paper every fill is black, so what is pressed is an outline instead. */
+  [data-lcars-mode="print"] :is(.lcars-block, .lcars-button):is([aria-pressed="true"], [aria-current]:not([aria-current="false"]), :has(> :checked)) { --lcars-fill: var(--lcars-bg); --lcars-fill-ink: var(--lcars-text); box-shadow: inset 0 0 0 calc(2 * var(--lcars-u)) var(--lcars-frame); }
 
   /* Each bar lights once in 2 seconds on red alert and once in 4 on yellow, in hard cuts. Three flashes in one
      second is the limit for safety. */
@@ -379,6 +385,7 @@
 
   /* High contrast modes: the reader's own colors, with the shapes kept. */
   @media (forced-colors: active) {
+    .lcars-screen .lcars-sign > i, .lcars-codes > span { animation: none; }
     .lcars-screen {
       forced-color-adjust: none;
       --lcars-bg: Canvas; --lcars-ink: Canvas; --lcars-frame-ink: Canvas; --lcars-alert-ink: Canvas;

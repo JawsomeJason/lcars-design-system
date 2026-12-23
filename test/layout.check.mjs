@@ -22,6 +22,14 @@ const covered = (page) => page.evaluate(() => {
       if (top && paints(top, ...at) && !(top.contains(el) || el.contains(top) || top.matches('.lcars-button > input, .lcars-block > input') && top.parentElement.contains(el))) { bad.push(`${node.data.trim()}: under ${top.className || top.localName}`); break; }
     }
   }
+  for (const box of document.querySelectorAll('.lcars-control, .lcars-stack, .lcars-triple, .lcars-split, .lcars-field, .lcars-side, .lcars-set, .lcars-chart')) {
+    const outer = box.getBoundingClientRect();
+    for (const child of box.children) {
+      if (!child.checkVisibility() || child.matches('.lcars-sr')) continue;
+      const inner = child.getBoundingClientRect();
+      if (inner.bottom > outer.bottom + 2 || inner.right > outer.right + 2) bad.push(`${child.className} spills out of ${box.className}`);
+    }
+  }
   return bad;
 });
 
