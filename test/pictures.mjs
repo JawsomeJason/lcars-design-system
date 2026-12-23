@@ -21,7 +21,7 @@ async function open(page, { era, state = 'normal', mode = 'dark', width = 820 })
   }, [era, state, mode]);
 }
 const picture = (page, id) => page.locator(`#${id} .lcars-box`);
-const same = { animations: 'disabled', maxDiffPixels: 12, threshold: 0.1 };
+const same = { animations: 'disabled', maxDiffPixels: 12, threshold: 0.02 };
 
 for (const era of eras) {
   for (const state of states) {
@@ -48,7 +48,7 @@ for (const width of [390, 500, 1440]) {
 
 test.describe('the pictures notice', () => {
   const breaks = {
-    'a corner that is a little rounder': ['deck-start', '.lcars-screen { --lcars-r-out: calc(var(--lcars-arm) * 2.4) }'],
+    'a corner that is a little tighter': ['deck-start', '.lcars-screen { --lcars-r-out: calc(var(--lcars-arm) * 2) }'],
     'a color that is a little off': ['bar', '[data-lcars-theme="tng"] { --lcars-frame: #dd9c72 }'],
     'a gap that is one unit wider': ['bank', '.lcars-screen { --lcars-gap: calc(4 * var(--lcars-u)) }'],
     'a missing label': ['read', '.lcars-read dt { visibility: hidden }'],
