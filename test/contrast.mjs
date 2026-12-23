@@ -1,4 +1,3 @@
-// Every text role on the page, and the ink on every fill, reaches 4.5:1 in every theme and mode.
 import { readFileSync } from 'node:fs';
 const { themes } = JSON.parse(readFileSync(new URL('../dist/tokens.json', import.meta.url)));
 const linear = (c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);

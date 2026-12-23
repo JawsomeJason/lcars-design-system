@@ -1,4 +1,3 @@
-// docs/parts.html: every part live in every era, with the markup to copy.
 import { parts, operations, transporter, bridge } from './parts.mjs';
 const esc = (s) => s.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
 export const partsPage = ({ themes, header }) => `<!doctype html>

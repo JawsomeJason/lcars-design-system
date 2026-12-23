@@ -1,5 +1,3 @@
-// Sample markup for every part. The parts page shows it, the tests photograph it, and it is the
-// markup to copy.
 const block = (code, name = '', attrs = '') =>
   `<div class="lcars-block${attrs.includes('grow') ? ' lcars-grow' : ''}"${attrs.replace(/ ?grow(:([\d.]+))?/, (_, __, n) => (n ? ` style="--lcars-grow:${n}"` : ''))}>${code ? `<span${code.length > 2 ? ' class="lcars-wide"' : ''}>${code}</span>` : ''}${name ? `<span class="lcars-name">${name}</span>` : ''}</div>`;
 const color = (c) => ` data-lcars-color="${c}"`;
@@ -109,7 +107,6 @@ ${read([['Power', '82%', 'Online'], ['Shields', '64%', 'Raised'], ['Cabin', '46%
   }),
 ].join('\n'), ` data-lcars-side="start" id="${id}"`);
 
-// Each part on its own: id, title, one line on when to use it, markup.
 export const parts = [
   { id: 'bar', title: 'Bar and heading', note: 'A run of segments. Cut a heading into it, and end it in a cap.', html: screen(bar(cut('Sensors'), seg('04-7', size('m') + color('accent')), seg('', size('s') + color('stub')), seg(), seg('11-203', size('l') + color('block')), end('09'))) },
   { id: 'block', title: 'Block', note: 'A square label or button in a sidebar.', html: screen(`<div class="lcars-side" style="width:var(--lcars-side)">${block('02', 'Helm')}${block('14', 'Relay', color('accent'))}${block('71-20', '', color('stub'))}${block('', '', color('frame'))}<button class="lcars-block" type="button" aria-pressed="true"><span>03</span><span class="lcars-name">Tactical</span></button></div>`) },

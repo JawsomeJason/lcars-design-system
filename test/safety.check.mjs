@@ -1,4 +1,3 @@
-// The package must not change a page that loads it.
 import { test, expect } from './fixtures.mjs';
 
 const computed = (page) => page.evaluate(() => [...document.querySelectorAll('html, body, body *')].flatMap((el, i) =>

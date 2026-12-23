@@ -1,4 +1,3 @@
-// Serves the repo at http://lcars.test/ from disk, so no test needs a server or a port.
 import { test as base } from '@playwright/test';
 import { fileURLToPath } from 'node:url';
 export { expect } from '@playwright/test';

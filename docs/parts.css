@@ -1,4 +1,3 @@
-/* The parts page only. */
 body { margin: 0; background: var(--lcars-bg); color: var(--lcars-text); font: 1.0625rem/1.5 Lato, "Helvetica Neue", Arial, sans-serif; }
 main { max-width: 90rem; margin: 0 auto; padding: 1rem; }
 [data-part] { margin-top: 4rem; }

@@ -1,4 +1,3 @@
-// The heavy pass, before a release: axe on every part in every era, state and mode.
 import { test, expect } from './fixtures.mjs';
 import AxeBuilder from '@axe-core/playwright';
 const eras = ['tng', 'voy', 'fc', 'nem', 'pic', 'ld'];

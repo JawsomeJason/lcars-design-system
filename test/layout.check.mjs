@@ -1,4 +1,3 @@
-// No label is painted over, cut off or pushed off the screen at any width, with or without the script.
 import { test, expect } from './fixtures.mjs';
 
 const WIDTHS = [320, 360, 390, 430, 500, 620, 760, 900, 1100, 1440, 1920];

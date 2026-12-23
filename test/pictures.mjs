@@ -1,5 +1,3 @@
-// A picture of every part in every era and state. `npm run test:pictures` compares, and
-// `npm run test:pictures -- --update-snapshots=all` retakes them after a change you meant. Look at each one.
 import { test, expect } from './fixtures.mjs';
 import { readFileSync } from 'node:fs';
 import { parts } from '../scripts/parts.mjs';
