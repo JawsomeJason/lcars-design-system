@@ -148,8 +148,9 @@
   .lcars-elbow::after {
     content: "";
     position: absolute;
-    inset-block: var(--lcars-arm) 0;
-    inset-inline: var(--lcars-side) 0;
+    /* 1px into the gap, or a hairline of the frame shows at 125% zoom. */
+    inset-block: var(--lcars-arm) -1px;
+    inset-inline: var(--lcars-side) -1px;
     background: var(--lcars-bg);
     border-start-start-radius: var(--lcars-r-in);
   }
@@ -157,14 +158,14 @@
   .lcars-field { min-width: 0; padding: calc(var(--lcars-arm) * 0.8) 0 calc(var(--lcars-arm) * 0.8) calc(var(--lcars-run) + var(--lcars-gap)); }
 
   [data-lcars-bar="bottom"] > .lcars-elbow { border-radius: 0; border-end-start-radius: var(--lcars-r-out); }
-  [data-lcars-bar="bottom"] > .lcars-elbow::after { inset-block: 0 var(--lcars-arm); border-radius: 0; border-end-start-radius: var(--lcars-r-in); }
+  [data-lcars-bar="bottom"] > .lcars-elbow::after { inset-block: -1px var(--lcars-arm); border-radius: 0; border-end-start-radius: var(--lcars-r-in); }
   [data-lcars-bar="bottom"] > .lcars-bar { align-self: end; }
 
   .lcars-mirror { display: none; }
   [data-lcars-side="end"] > .lcars-deck { grid-template: "bar elbow" auto "field side" 1fr / minmax(0, 1fr) var(--lcars-side); }
   [data-lcars-side="end"] > .lcars-deck[data-lcars-bar="bottom"] { grid-template: "field side" 1fr "bar elbow" auto / minmax(0, 1fr) var(--lcars-side); }
   [data-lcars-side="end"] > .lcars-deck > .lcars-elbow, .lcars-elbow.lcars-mirror { margin-inline: calc(-1 * var(--lcars-run) - var(--lcars-gap)) 0; border-radius: 0; border-start-end-radius: var(--lcars-r-out); }
-  [data-lcars-side="end"] > .lcars-deck > .lcars-elbow::after, .lcars-elbow.lcars-mirror::after { inset-inline: 0 var(--lcars-side); border-radius: 0; border-start-end-radius: var(--lcars-r-in); }
+  [data-lcars-side="end"] > .lcars-deck > .lcars-elbow::after, .lcars-elbow.lcars-mirror::after { inset-inline: -1px var(--lcars-side); border-radius: 0; border-start-end-radius: var(--lcars-r-in); }
   [data-lcars-side="end"] > .lcars-deck[data-lcars-bar="bottom"] > .lcars-elbow, [data-lcars-bar="bottom"] > .lcars-elbow.lcars-mirror { border-radius: 0; border-end-end-radius: var(--lcars-r-out); }
   [data-lcars-side="end"] > .lcars-deck[data-lcars-bar="bottom"] > .lcars-elbow::after, [data-lcars-bar="bottom"] > .lcars-elbow.lcars-mirror::after { border-radius: 0; border-end-end-radius: var(--lcars-r-in); }
   [data-lcars-side="end"] > .lcars-deck > .lcars-bar { flex-direction: row-reverse; padding-inline: 0 calc(var(--lcars-run) + var(--lcars-gap)); }

@@ -73,7 +73,7 @@
 .elbow::after {
   content: "";
   position: absolute;
-  inset: var(--bar) 0 0 var(--sidebar);
+  inset: var(--bar) -1px -1px var(--sidebar);
   background: var(--lcars-bg);
   border-start-start-radius: var(--r-in);
 }
