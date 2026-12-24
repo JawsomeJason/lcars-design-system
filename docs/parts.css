@@ -6,6 +6,7 @@ h2:not([class]) { margin: 0; font: 400 1.75rem/1.2 Antonio, "Arial Narrow", sans
 summary { margin-top: 1rem; cursor: pointer; color: var(--lcars-muted-text); }
 pre { overflow-x: auto; margin: 0.5rem 0 0; padding: 1rem; border: 1px solid var(--lcars-muted); font-size: 0.8125rem; white-space: pre-wrap; overflow-wrap: anywhere; }
 .pick { display: flex; flex-wrap: wrap; align-items: end; gap: var(--lcars-gap); margin: 1rem 0 0; padding: 0; border: 0; }
+nav.pick { margin-top: 1.25rem; }
 .pick legend { float: left; margin-inline-end: 0.75rem; padding: 0; line-height: var(--lcars-row); color: var(--lcars-display); }
 .pick .lcars-button { min-width: 5rem; }
 .conditions { display: flex; flex-wrap: wrap; gap: 0 2rem; margin-bottom: 1.5rem; }

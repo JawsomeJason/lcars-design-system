@@ -16,8 +16,8 @@ export const partsPage = ({ themes, header }) => `<!doctype html>
 <body>
 <main>
 <div class="lcars-box"><div class="lcars-screen">
-<div class="lcars-bar"><h1 class="lcars-cut">LCARS parts</h1><span class="lcars-seg"></span><span class="lcars-seg" data-lcars-size="s" data-lcars-color="accent"></span><span class="lcars-seg lcars-end"></span></div>
-<nav class="pick" aria-label="Site"><a class="lcars-button" data-lcars-color="accent" href="index.html"><span>Home</span></a><a class="lcars-button" href="index.html#guide"><span>Guide</span></a></nav>
+<div><div class="lcars-bar"><h1 class="lcars-cut">LCARS parts</h1><span class="lcars-seg"></span><span class="lcars-seg" data-lcars-size="s" data-lcars-color="accent"></span><span class="lcars-seg lcars-end"></span></div>
+<nav class="pick" aria-label="Site"><a class="lcars-button" data-lcars-color="accent" href="index.html"><span>Home</span></a><a class="lcars-button" href="index.html#guide"><span>Guide</span></a></nav></div>
 <fieldset class="pick" data-set="theme"><legend>Era</legend>${themes.map((t, i) => `<label class="lcars-button"><input type="radio" name="theme" value="${t.id}"${i ? '' : ' checked'}><span>${t.title}</span></label>`).join('')}</fieldset>
 <fieldset class="pick" data-set="mode"><legend>Mode</legend>${['dark', 'light', 'print'].map((m, i) => `<label class="lcars-button"><input type="radio" name="mode" value="${m}"${i ? '' : ' checked'}><span>${m}</span></label>`).join('')}</fieldset>
 </div></div>
