@@ -1,4 +1,3 @@
-// The dev server adds its reload script to the page it serves. The built docs/ must never hold it.
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { readFileSync, readdirSync } from 'node:fs';

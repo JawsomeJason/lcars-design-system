@@ -1,6 +1,4 @@
 #!/usr/bin/env node
-// Serves docs/ on localhost, rebuilds when a source changes, and reloads the open page.
-// `PORT=6100 npm run dev` fixes the port. The reload script is added to each page as it is served, never written to docs/.
 import { execFile } from 'node:child_process';
 import { watch } from 'node:fs';
 import { readFile } from 'node:fs/promises';

@@ -71,7 +71,6 @@ blockquote footer { color: var(--lcars-muted-text); font-size: 0.9em; }
 }
 .frame :focus-visible { outline: calc(2 * var(--u)) solid var(--lcars-focus); outline-offset: var(--gap); }
 
-/* The home screen: the package's own parts, with only their arrangement set here. */
 .home { padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) calc(var(--bar) * 1.5) max(16px, env(safe-area-inset-left)); }
 .home-head { display: flex; justify-content: space-between; align-items: start; gap: calc(var(--lcars-arm) * 2); margin-bottom: var(--lcars-arm); }
 .home-head > .lcars-codes { flex: 0 1 34rem; }
