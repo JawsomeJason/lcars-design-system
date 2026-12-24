@@ -148,6 +148,13 @@ The first run needs `npm install` and `npx playwright install`. After a change y
 ## Credit
 
 LCARS (Library Computer Access/Retrieval System) was designed by Michael Okuda for Star Trek: The
-Next Generation and is the property of Paramount. This is a fan project, not affiliated with or
-endorsed by Paramount. Theme colors come from the thejase.com LCARS lab: measured from screen
+Next Generation. Theme colors come from the thejase.com LCARS lab: measured from screen
 captures and Blu-ray frames, or reconstructed by thelcars.com; each theme file cites its sources.
+
+## License
+
+The code is under the [MIT License](LICENSE). The bundled fonts keep their own SIL Open Font License:
+[Antonio](fonts/OFL-antonio.txt) and [Lato](fonts/OFL-lato.txt).
+
+LCARS and Star Trek belong to CBS Studios. This is an unofficial fan project, not affiliated with or
+endorsed by CBS Studios or Paramount.

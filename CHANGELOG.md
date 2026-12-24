@@ -2,6 +2,11 @@
 
 Versions follow the rules in the README's "Versions" section.
 
+## Unreleased
+
+- **The code is now under the [MIT License](LICENSE).** Antonio and Lato keep their own SIL Open Font
+  License.
+
 ## 0.9.0
 
 0.8.0 was never released. It was a draft with a different look, and this version replaces it.

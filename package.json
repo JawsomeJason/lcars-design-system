@@ -35,6 +35,7 @@
     "test:pictures": "playwright test --project=pictures",
     "test:full": "playwright test --project='full *'"
   },
+  "license": "MIT",
   "repository": "github:JawsomeJason/lcars-design-system",
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
