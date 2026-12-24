@@ -128,6 +128,7 @@ Edit `tokens/` or `scripts/build.mjs`, then:
 
 ```sh
 node scripts/build.mjs   # regenerate outputs
+npm run dev              # the site on localhost: rebuilds and reloads when you save
 npm test                 # tokens, terminal, host page safety, layout, controls (seconds)
 npm run test:pictures    # a picture of every part in every era and state (seconds, Mac only)
 npm run test:full        # axe, keyboard, motion and contrast in three browsers (about a minute)

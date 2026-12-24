@@ -106,6 +106,36 @@ ${read([['Power', '82%', 'Online'], ['Shields', '64%', 'Raised'], ['Cabin', '46%
   }),
 ].join('\n'), ` data-lcars-side="start" id="${id}"`);
 
+const pick = (key, name, options, c) => `<fieldset class="lcars-set"><legend class="lcars-sr">${name}</legend><div class="lcars-block"${color(c)} aria-hidden="true"><span>${name}</span></div>${options.map(([id, label, title = label], i) => `<label class="lcars-button"><input type="radio" name="home-${key}" value="${id}" data-set-${key}="${id}" aria-label="${title}"${i ? '' : ' checked'}><span>${label}</span></label>`).join('')}</fieldset>`;
+
+export const home = ({ eras, links, version }) => screen([
+  deck({
+    label: 'Main display', at: 'bottom',
+    sidebar: `<div class="lcars-side" role="radiogroup" aria-label="System on the main display">${[
+      block('47', 'Display', color('accent')),
+      ...Object.keys(HISTORY).map((n, i) => choice('home-system', n, `<span>0${i + 1}</span><span class="lcars-name">${n}</span>`, i === 0, 'lcars-block')),
+      block('', '', `${color('frame')} grow:3`), block('71-2240', '', color('stub')), block('', '', `${color('frame')} grow:1`),
+    ].join('')}</div>`,
+    top: bar(seg('09-41', size('l')), seg('27-5', size('m') + color('block')), seg('', size('s') + color('accent')), seg(), seg('11-203', size('l') + color('block')), seg('', size('s') + color('stub')), end()),
+    field: `<div class="home-head">${codes(CODES, ' lcars-wide')}<h1 class="lcars-title">LCARS <span>Design System</span></h1></div>
+<div class="lcars-split">
+<div>${Object.keys(HISTORY).map((n, i) => chart(n, i ? ' hidden' : '')).join('')}</div>
+${read([['Condition', 'Green', 'Nominal'], ['Power', '82%', 'Online'], ['Shields', '64%', 'Raised'], ['Cabin', '46%', 'Nominal'], ['Impulse', '25%', 'Standby'], ['Deck 4', '18.5', 'Sealed'], ['Relay 12', '0.98', 'Linked'], ['Bay 2', '0', 'Clear']], ' data-lcars-numbered')}
+</div>`,
+  }),
+  deck({
+    label: 'Control',
+    sidebar: `<nav class="lcars-side" aria-label="Site">${links.map(([href, label], i) => `<a class="lcars-block" href="${href}"${i === 1 ? color('accent') : ''}><span>0${i + 4}</span><span class="lcars-name">${label}</span></a>`).join('')}${block('', '', `${color('frame')} grow`)}</nav>`,
+    top: bar(cut('Control'), seg('', size('s') + color('stub')), seg('02-9', size('m') + color('block')), seg(), seg('14-83', size('m') + color('accent')), seg(`V${version}`, size('l') + color('block')), end()),
+    field: `<div class="lcars-split" data-lcars-even>
+<div class="home-picks">${pick('theme', 'Era', eras, 'accent')}${pick('mode', 'Mode', [['dark', 'Dark'], ['light', 'Light'], ['print', 'Print']], 'accent')}${pick('condition', 'Alert', [['normal', 'Off', 'Off, condition green'], ['caution', 'Yellow', 'Yellow alert'], ['alert', 'Red', 'Red alert']], 'frame')}
+<p class="lcars-prose">The computer screens of Star Trek’s Next Generation era, as color tokens, CSS parts and specs you can build with.</p>
+<div class="home-go"><a class="lcars-button"${color('accent')} href="parts.html"><span>See every part</span></a><a class="lcars-button" href="#guide"><span>Read the guide</span></a></div></div>
+<div class="home-levels">${slider('home-Power', 'Power', 82, [88, 96])}${slider('home-Shields', 'Shields', 64, [75, 90])}${slider('home-Cabin', 'Cabin', 46, [70, 88])}</div>
+</div>`,
+  }),
+].join('\n'), ' data-lcars-side="start" id="home"');
+
 export const parts = [
   { id: 'bar', title: 'Bar and heading', note: 'A run of segments. Cut a heading into it, and end it in a cap.', html: screen(bar(cut('Sensors'), seg('40-2', size('m') + color('accent')), seg('', size('s') + color('stub')), seg(), seg('11-203', size('l') + color('block')), end('09'))) },
   { id: 'block', title: 'Block', note: 'A square label or button in a sidebar.', html: screen(`<div class="lcars-side" style="width:var(--lcars-side)">${block('02', 'Helm')}${block('14', 'Relay', color('accent'))}${block('71-20', '', color('stub'))}${block('', '', color('frame'))}<button class="lcars-block" type="button" aria-pressed="true"><span>03</span><span class="lcars-name">Tactical</span></button></div>`) },

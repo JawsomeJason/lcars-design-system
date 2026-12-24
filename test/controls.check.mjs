@@ -64,3 +64,20 @@ test.describe('without scripts', () => {
     await page.locator('#slider').screenshot({ path: 'node_modules/.cache/no-script.png' });
   });
 });
+
+test('the home screen drives its own readings and the page colors', async ({ page }) => {
+  await page.goto('http://lcars.test/docs/index.html');
+  const home = page.locator('#home');
+  const row = (name) => home.locator('.lcars-read > div', { has: page.locator(`dt:text-is("${name}")`) });
+  await home.getByRole('slider', { name: 'Shields' }).fill('95');
+  await expect(row('Shields')).toHaveText(/95%Alert/);
+  await expect(home.locator('.lcars-chart:visible')).toContainText('Now · 95%');
+  await expect(home.getByRole('radio', { name: /Shields/ })).toBeChecked();
+  await home.getByRole('radio', { name: 'Red alert' }).check();
+  await expect(home).toHaveAttribute('data-lcars-state', 'alert');
+  await expect(row('Condition')).toHaveText(/RedAlert/);
+  await home.getByRole('radio', { name: 'VOY, Voyager' }).check();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'voy');
+  await page.reload();
+  await expect(home.locator('[data-set-theme="voy"]')).toBeChecked();
+});

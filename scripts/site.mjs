@@ -1,3 +1,5 @@
+import { home } from './parts.mjs';
+
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
 // Site copy per era, in air order. Colors and sources come from the theme files.
@@ -170,7 +172,7 @@ export function site({ themes, roles, type, version, dimmed, blinkSeconds, dim, 
   <p>Roddenberry also asked, as Wikipedia puts it, that the panels not have a great deal of activity on them. So motion is a garnish: a blink is a hard step, never a fade.</p>
   <div class="note"><span class="block accent"><span>47</span></span><div>
     ${h3('Codes and 47')}
-    <p>The small print on LCARS is codes, not prose: section numbers, readings, crew initials. Many are in-jokes, and the number 47 most of all: writer Joe Menosky started it, and the staff and art department spread it across the franchise. This site numbers its sections the way the screens do, and its sidebar code, DS-09, counts the rows it heads.</p>
+    <p>The small print on LCARS is codes, not prose: section numbers, readings, crew initials. Many are in-jokes, and the number 47 most of all: writer Joe Menosky started it, and the staff and art department spread it across the franchise. This site numbers its sections the way the screens do, and its sidebar code, DS-${code(SECTIONS.length)}, counts the rows it heads.</p>
   </div></div>
   ${h3('What this system is')}
   <p>A design system distilled from those screens, in three layers:</p>
@@ -347,13 +349,13 @@ lcars_pill accent PATH "$PWD" &amp;&amp; printf '%s\\n' "$lcars_pill_out"</code>
   const sources = `<section id="sources">${sh(8)}
   <p>The history and measurements on this page come from these sources, gathered in the thejase.com LCARS lab. Each theme file cites its own.</p>
   <ul>${SOURCES.map(([t, u]) => `<li><a href="${u}">${esc(t)}</a></li>`).join('')}</ul>
-  <p class="muted">LCARS was designed by Michael Okuda for <cite>Star Trek: The Next Generation</cite> and is the property of Paramount. This is a fan project, not affiliated with or endorsed by Paramount. Antonio and Lato are under the SIL Open Font License.</p>
+  <p class="muted">LCARS was designed by Michael Okuda for <cite>Star Trek: The Next Generation</cite>. LCARS and Star Trek belong to CBS Studios. This is an unofficial fan project, not affiliated with or endorsed by CBS Studios or Paramount. Antonio and Lato are under the SIL Open Font License.</p>
 </section>`;
 
   const themeIds = themes.map((t) => t.id);
   const indexHtml = `<!doctype html>
 <!-- ${header('').trim()} -->
-<html lang="en" data-theme="${def.id}" data-mode="dark">
+<html lang="en" data-theme="${def.id}" data-mode="dark" data-lcars-mode="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -365,7 +367,9 @@ lcars_pill accent PATH "$PWD" &amp;&amp; printf '%s\\n' "$lcars_pill_out"</code>
 <link href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;700&family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/compat/roles.css">
 <link rel="stylesheet" href="css/compat/lcars.css">
+<link rel="stylesheet" href="css/lcars.css">
 <link rel="stylesheet" href="site.css">
+<script type="module" src="home.js"></script>
 <style>
   .dia { width: 100%; height: auto; max-width: 52rem; overflow: visible; }
   .dia .f-frame { fill: var(--lcars-frame); } .dia .f-block { fill: var(--lcars-block); } .dia .f-accent { fill: var(--lcars-accent); }
@@ -382,20 +386,17 @@ lcars_pill accent PATH "$PWD" &amp;&amp; printf '%s\\n' "$lcars_pill_out"</code>
 </style>
 </head>
 <body>
-<div class="frame">
+<header class="home">${home({ eras: eras.map((t) => [t.id, t.title, ERAS[t.id] ? `${t.title}, ${ERAS[t.id].show}` : t.title]), version, links: [['#guide', 'Guide'], ['parts.html', 'Parts'], ['#use', 'Use it'], [REPO, 'Source']] })}</header>
+<div class="frame" id="guide">
   <div class="elbow"></div>
-  <header class="top bar"><h1 class="cut">LCARS Design System</h1><span class="seg"></span><span class="seg stub"></span><span class="seg"></span><span class="seg cap"><span>V${esc(version)}</span></span></header>
+  <div class="top bar"><span class="cut">Guide</span><span class="seg"></span><span class="seg stub"></span><span class="seg"></span><span class="seg cap"><span>V${esc(version)}</span></span></div>
   <div class="side"><div class="side-inner">
-    <span class="block accent" aria-hidden="true"><span>DS-${String(SECTIONS.length).padStart(2, '0')}</span></span>
-    <nav aria-label="Sections">${SECTIONS.map(([id, label], i) => `<a class="block" href="#${id}"><span>${code(i)} ${esc(label)}</span></a>`).join('')}</nav>
+    <span class="block accent" aria-hidden="true"><span>DS-${code(SECTIONS.length)}</span></span>
+    <nav aria-label="Sections">${SECTIONS.map(([id, label], i) => `<a class="block" href="#${id}"><span>${code(i)} ${esc(label)}</span></a>`).join('')}<a class="block accent" href="parts.html"><span>${code(SECTIONS.length)} Parts</span></a></nav>
     <span class="block grow" aria-hidden="true"><span>47</span></span>
   </div></div>
   <main>
-    <div class="controls">
-      <div role="group" aria-label="Era"><span class="k">Era</span>${eras.map((t) => `<button class="btn" type="button" data-set-theme="${t.id}" aria-pressed="${t.id === def.id}"><span>${esc(t.title)}</span></button>`).join('')}</div>
-      <div role="group" aria-label="Mode"><span class="k">Mode</span>${['dark', 'light', 'print'].map((m) => `<button class="btn" type="button" data-set-mode="${m}" aria-pressed="${m === 'dark'}"><span>${m}</span></button>`).join('')}</div>
-    </div>
-    <nav class="mnav" aria-label="Sections">${SECTIONS.map(([id, label], i) => `<a class="btn right" href="#${id}"><span>${code(i)} ${esc(label)}</span></a>`).join('')}</nav>
+    <nav class="mnav" aria-label="Sections">${SECTIONS.map(([id, label], i) => `<a class="btn right" href="#${id}"><span>${code(i)} ${esc(label)}</span></a>`).join('')}<a class="btn right" href="parts.html"><span>${code(SECTIONS.length)} Parts</span></a></nav>
     ${[primer, anatomy, erasSection, color, modes, typeSection, pillSection, use, sources].join('\n')}
   </main>
 </div>
@@ -408,16 +409,19 @@ lcars_pill accent PATH "$PWD" &amp;&amp; printf '%s\\n' "$lcars_pill_out"</code>
   function set(key, value, keep = true) {
     if (!valid[key].includes(value)) return;
     root.dataset[key] = value;
+    if (key === 'mode') root.dataset.lcarsMode = value;
+    const radio = document.querySelector('input[data-set-' + key + '="' + value + '"]');
+    if (radio && !radio.checked) { radio.checked = true; radio.dispatchEvent(new Event('change', { bubbles: true })); }
     for (const el of document.querySelectorAll('[data-follow~="' + key + '"]')) el.dataset[key] = value;
-    for (const b of document.querySelectorAll('[data-set-' + key + ']')) b.setAttribute('aria-pressed', String(b.getAttribute('data-set-' + key) === value));
+    for (const b of document.querySelectorAll('button[data-set-' + key + ']')) b.setAttribute('aria-pressed', String(b.getAttribute('data-set-' + key) === value));
     if (keep) save(key, value);
   }
-  document.addEventListener('click', (e) => {
-    const b = e.target.closest('[data-set-theme], [data-set-mode]');
+  for (const type of ['click', 'change']) document.addEventListener(type, (e) => {
+    const b = e.target.closest(type === 'click' ? 'button[data-set-theme]' : 'input:is([data-set-theme], [data-set-mode])');
     if (!b) return;
     for (const k of ['theme', 'mode']) { const v = b.getAttribute('data-set-' + k); if (v) set(k, v); }
   });
-  for (const k of ['theme', 'mode']) { const v = load(k); if (v) set(k, v, false); }
+  for (const k of ['theme', 'mode']) { set(k, load(k) ?? root.dataset[k], false); }
   let before;
   addEventListener('beforeprint', () => { before = root.dataset.mode; set('mode', 'print', false); });
   addEventListener('afterprint', () => { if (before) set('mode', before, false); });

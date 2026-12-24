@@ -31,8 +31,8 @@ test('axe, the guide, every era and mode', async ({ page, browserName }) => {
   await page.goto('http://lcars.test/docs/index.html');
   const found = [];
   for (const era of eras) for (const mode of ['dark', 'light', 'print']) {
-    await page.locator(`.controls [data-set-theme="${era}"]`).click();
-    await page.locator(`.controls [data-set-mode="${mode}"]`).click();
+    await page.locator(`#home [data-set-theme="${era}"]`).check();
+    await page.locator(`#home [data-set-mode="${mode}"]`).check();
     found.push(...await audit(page, `${era} ${mode}`));
   }
   expect(found).toEqual([]);

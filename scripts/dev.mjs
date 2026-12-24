@@ -15,6 +15,7 @@ const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 
 const client = `<script>{
   const events = new EventSource('/__live');
   events.addEventListener('reload', () => location.reload());
+  events.addEventListener('open', () => events.addEventListener('open', () => location.reload()), { once: true });
   events.addEventListener('failed', (e) => {
     const box = document.querySelector('#live-error') ?? document.body.appendChild(document.createElement('pre'));
     box.id = 'live-error';
@@ -26,31 +27,23 @@ const client = `<script>{
 
 const pages = new Set();
 let failure = '';
-const send = (page, event, data = '') => page.write(`event: ${event}\ndata: ${JSON.stringify(data)}\n\n`);
+const send = (event, data = '', to = pages) => { for (const page of to) page.write(`event: ${event}\ndata: ${JSON.stringify(data)}\n\n`); };
 
 const build = () => new Promise((done) => {
   execFile(process.execPath, [join(root, 'scripts/build.mjs')], (error, stdout, stderr) => {
     const recovered = failure && !error;
     failure = error ? stderr || error.message : '';
-    if (failure) {
-      console.error(failure);
-      for (const page of pages) send(page, 'failed', failure);
-    } else if (recovered || stdout.includes('wrote docs/')) {
-      console.log(stdout.trim() || 'fixed');
-      for (const page of pages) send(page, 'reload');
-    }
+    if (failure) send('failed', failure);
+    if (recovered) send('reload');
+    console.log(failure || stdout.trim() || 'nothing to write');
     done();
   });
 });
 
-let timer, building = false, again = false;
-const rebuild = async () => {
-  if (building) { again = true; return; }
-  building = true;
-  do { again = false; await build(); } while (again);
-  building = false;
-};
-const changed = () => { clearTimeout(timer); timer = setTimeout(rebuild, 60); };
+const soon = (run) => { let timer; return () => { clearTimeout(timer); timer = setTimeout(run, 60); }; };
+let queue = Promise.resolve();
+const rebuild = soon(() => { queue = queue.then(build); });
+const reload = soon(() => { if (!failure) send('reload'); });
 
 const server = createServer(async (req, res) => {
   const { pathname } = new URL(req.url, 'http://localhost');
@@ -59,7 +52,7 @@ const server = createServer(async (req, res) => {
     res.write('retry: 500\n\n');
     pages.add(res);
     req.on('close', () => pages.delete(res));
-    if (failure) send(res, 'failed', failure);
+    if (failure) send('failed', failure, [res]);
     return;
   }
   try {
@@ -74,6 +67,7 @@ const server = createServer(async (req, res) => {
 });
 
 await build();
-for (const dir of ['scripts', 'css', 'js', 'fonts', 'tokens']) watch(join(root, dir), { recursive: true }, changed);
-watch(root, (_, name) => name === 'package.json' && changed());
+for (const dir of ['scripts', 'css', 'js', 'fonts', 'tokens']) watch(join(root, dir), { recursive: true }, rebuild);
+watch(root, (_, name) => { if (name === 'package.json') rebuild(); });
+watch(docs, { recursive: true }, reload);
 server.listen(Number(process.env.PORT ?? 0), '127.0.0.1', () => console.log(`http://localhost:${server.address().port}/`));
