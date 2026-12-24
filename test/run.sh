@@ -22,6 +22,7 @@ render() {
 unzsh() { sed -e 's/%{//g' -e 's/%}//g' -e 's/%%/%/g'; }
 
 t "generated outputs match tokens (build --check)" node scripts/build.mjs --check
+t "the live reload script stays out of docs/" node test/dev.mjs
 
 # Every role of every theme in dark mode (what the shell implements), as "theme role R;G;B"
 expected=$(node -e '
